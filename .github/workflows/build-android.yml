@@ -1,3 +1,4 @@
+cat << 'YMLEOF'
 name: Build signed Android app bundle
 
 on:
@@ -6,11 +7,11 @@ on:
       versionCode:
         description: "Android versionCode (must be higher than your last upload in Play Console)"
         required: true
-        default: "2"
+        default: "6"
       versionName:
-        description: "Version name shown to users, e.g. 1.1.0"
+        description: "Version name shown to users, e.g. 1.1.1"
         required: true
-        default: "1.1.0"
+        default: "1.1.1"
 
 jobs:
   build:
@@ -36,33 +37,4 @@ jobs:
       - name: Add Android platform (Capacitor)
         run: npx cap add android
 
-      - name: Copy web assets into the native project
-        run: npx cap copy android
-
-      - name: Decode keystore
-        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/release.keystore
-
-      - name: Patch build.gradle with signing config + version
-        run: python3 scripts/patch_gradle.py "${{ github.event.inputs.versionCode }}" "${{ github.event.inputs.versionName }}"
-
-      - name: Make gradlew executable
-        run: chmod +x android/gradlew
-
-      - name: Build signed release AAB
-        working-directory: android
-        env:
-          RELEASE_STORE_FILE: release.keystore
-          RELEASE_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          RELEASE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew bundleRelease
-
-      - name: Upload signed AAB
-        uses: actions/upload-artifact@v4
-        with:
-          name: sira-quran-academy-release
-          path: android/app/build/outputs/bundle/release/app-release.aab
-
-      - name: Clean up keystore file
-        if: always()
-        run: rm -f android/app/release.keystore
+… (+40 more rows)
