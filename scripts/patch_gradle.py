@@ -3,7 +3,9 @@
 Run after `npx cap add android`. Injects a release signingConfig into
 android/app/build.gradle that reads the keystore from environment
 variables (set from GitHub Actions secrets) rather than from any file
-committed to the repo, and bumps versionCode/versionName if given.
+committed to the repo, bumps versionCode/versionName if given, and
+raises minSdkVersion to 24 (Play Console requires 24+ for its
+automatic app-signing protections).
 
 Usage: python3 scripts/patch_gradle.py [versionCode] [versionName]
 """
@@ -12,6 +14,7 @@ import sys
 import os
 
 GRADLE_PATH = os.path.join("android", "app", "build.gradle")
+VARIABLES_PATH = os.path.join("android", "variables.gradle")
 
 with open(GRADLE_PATH, "r", encoding="utf-8") as f:
     content = f.read()
@@ -29,10 +32,7 @@ else:
         }
     }
 """
-    # Insert signingConfigs block right after the first "android {" line.
     content = re.sub(r"(android\s*\{)", r"\1" + signing_block, content, count=1)
-
-    # Point the release build type at that signing config.
     content = re.sub(
         r"(buildTypes\s*\{\s*release\s*\{)",
         r"\1\n            signingConfig signingConfigs.release",
@@ -49,4 +49,11 @@ with open(GRADLE_PATH, "w", encoding="utf-8") as f:
     f.write(content)
 
 print("build.gradle patched successfully.")
-print(content)
+
+if os.path.exists(VARIABLES_PATH):
+    with open(VARIABLES_PATH, "r", encoding="utf-8") as f:
+        vcontent = f.read()
+    vcontent = re.sub(r"minSdkVersion\s*=\s*\d+", "minSdkVersion = 24", vcontent)
+    with open(VARIABLES_PATH, "w", encoding="utf-8") as f:
+        f.write(vcontent)
+    print("variables.gradle patched: minSdkVersion raised to 24.")
