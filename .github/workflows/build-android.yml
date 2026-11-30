@@ -1,4 +1,3 @@
-cat << 'YMLEOF'
 name: Build signed Android app bundle
 
 on:
