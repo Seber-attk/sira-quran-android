@@ -1,4 +1,3 @@
-cat << 'SCRIPTEOF'
 #!/usr/bin/env python3
 """
 Run after `npx cap add android`. Injects a release signingConfig into
@@ -37,4 +36,27 @@ else:
     content = re.sub(
         r"(buildTypes\s*\{\s*release\s*\{)",
         r"\1\n            signingConfig signingConfigs.release",
-… (+29 more rows)
+        content,
+        count=1,
+    )
+
+if len(sys.argv) >= 2 and sys.argv[1]:
+    content = re.sub(r"versionCode\s+\d+", f"versionCode {sys.argv[1]}", content)
+if len(sys.argv) >= 3 and sys.argv[2]:
+    content = re.sub(r'versionName\s+"[^"]*"', f'versionName "{sys.argv[2]}"', content)
+
+with open(GRADLE_PATH, "w", encoding="utf-8") as f:
+    f.write(content)
+
+print("build.gradle patched successfully.")
+
+if os.path.exists(VARIABLES_PATH):
+    with open(VARIABLES_PATH, "r", encoding="utf-8") as f:
+        vcontent = f.read()
+    vcontent = re.sub(r"minSdkVersion\s*=\s*\d+", "minSdkVersion = 24", vcontent)
+    vcontent = re.sub(r"compileSdkVersion\s*=\s*\d+", "compileSdkVersion = 36", vcontent)
+    vcontent = re.sub(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 36", vcontent)
+    with open(VARIABLES_PATH, "w", encoding="utf-8") as f:
+        f.write(vcontent)
+    print("variables.gradle patched: minSdk 24, compileSdk/targetSdk 36.")
+    
