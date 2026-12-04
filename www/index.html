@@ -267,7 +267,7 @@
     .xp-badge { background: linear-gradient(135deg,#FFF8E1,#FFECB3); color: #B45309; border: 1px solid #F6D365; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.95rem; box-shadow: 0 3px 0 #E2B93B; display: inline-flex; align-items: center; gap: 6px; transition: transform 0.2s ease; }
     .level-title { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg,#FFFFFF,#FAF7EE); padding: 12px 18px; margin: 28px 0 16px 0; border-radius: 16px; font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.04), inset 0 0 0 1px rgba(231,223,197,0.6); border-left: 5px solid var(--primary); gap: 8px; }
     .lesson-path { position: relative; padding: 12px 0 24px 0; }
-    .lesson-path::before { content: ''; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 8px; background: repeating-linear-gradient(to bottom,#E2D9BC 0,#E2D9BC 10px,transparent 10px,transparent 18px); border-radius: 4px; transform: translateX(-50%); z-index: 0; }
+    .lesson-path::before { content: ''; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 50px; transform: translateX(-50%); z-index: 0; background-repeat: repeat-y; background-position: top center; background-size: 50px 100px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='100' viewBox='0 0 50 100'%3E%3Cpath d='M25 0 C10 20 10 30 25 50 C40 70 40 80 25 100' fill='none' stroke='%23E2D9BC' stroke-width='6' stroke-linecap='round' stroke-dasharray='0.1 15'/%3E%3C/svg%3E"); }
     .path-node { position: relative; display: flex; margin: 18px 0; z-index: 1; }
     .path-node.align-left { justify-content: flex-start; padding-left: 10%; }
     .path-node.align-right { justify-content: flex-end; padding-right: 10%; }
@@ -287,6 +287,18 @@
     .path-stars-pill .star.empty { color: #D1D5DB; }
     .path-sub-tag { font-size: 0.85rem; color: #6B7280; font-weight: 700; }
     .path-sub-tag.redo { font-size: 1rem; font-weight: 800; color: #1B6B45; background: #E3F6EA; border: 2px solid #B7E4C7; padding: 4px 16px; border-radius: 999px; box-shadow: 0 3px 0 #B7E4C7; margin-top: 4px; }
+    /* --- Offline Quran reader (surah list + reader) --- */
+    .quran-surah-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #ECE4CD; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: transform 0.1s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .quran-surah-item:active { transform: scale(0.98); }
+    .quran-surah-num { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg,#38A169,#276749); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+    .quran-surah-info { flex: 1; min-width: 0; }
+    .quran-surah-name-en { font-weight: 800; color: var(--text); font-size: 0.95rem; }
+    .quran-surah-meta { font-size: 0.75rem; color: #888; }
+    .quran-surah-name-ar { font-family: var(--font-arabic); font-size: 1.3rem; color: var(--primary-dark); direction: rtl; flex-shrink: 0; }
+    .quran-continue-card { background: linear-gradient(135deg,#E8F5E9,#D4EEDA); border: 1px solid #B7E4C7; border-radius: 14px; padding: 14px; margin-bottom: 14px; cursor: pointer; font-weight: 700; color: #1B5E3A; }
+    .quran-reader-content { direction: rtl; text-align: right; font-family: var(--font-arabic); line-height: 2.5; padding: 18px 14px; background: #fff; border-radius: 16px; border: 1px solid #ECE4CD; font-size: 1.1rem; }
+    .quran-reader-content .basmalah { display: block; text-align: center; font-size: 1.2em; margin-bottom: 18px; color: var(--primary-dark); }
+    .quran-verse-num { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #FFF3E0; color: #B45309; font-size: 0.55em; font-family: var(--font-sans); font-weight: 800; margin: 0 2px; vertical-align: middle; }
     /* --- end refreshed block --- */
     /* Live session mode: slim top bar, bottom palette, no app header */
     body.live-mode main { padding-left: 6px; padding-right: 6px; max-width: 100%; }
@@ -949,6 +961,42 @@
         <div id="levels-container"></div>
       </div>
 
+      <div id="quran-view" class="view">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <button class="btn btn-outline" onclick="navGoHome()">← ወደ ቤት</button>
+          <span style="font-weight:bold; color:#666;">📖 ቁርኣን</span>
+        </div>
+        <div id="quran-locked-card" class="extra-card warn" style="display:none; text-align:center;">
+          <div style="font-size:2.2rem;">🔒</div>
+          <h3 style="margin-top:4px;">ገና አልተከፈተም</h3>
+          <p style="font-weight:normal;">ቁርኣን ገጽ ለማንበብ ሁሉንም ትምህርቶች መጨረስ እና የመጨረሻውን ፈተና ማለፍ አለብዎት።</p>
+          <div id="quran-locked-progress" style="margin-top:10px; font-weight:700; color:#1B5E3A;"></div>
+          <button class="btn" style="margin-top:12px;" onclick="navGoLessons()">ወደ ትምህርቶች ይመለሱ</button>
+        </div>
+        <div id="quran-unlocked-content" style="display:none;">
+          <div id="quran-surah-list-box">
+            <input type="text" id="quran-search" placeholder="🔍 ሱራ ፈልግ…" oninput="filterSurahList(this.value)" style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid #ECE4CD; margin-bottom:12px; font-size:0.95rem; background:#fff;">
+            <div id="quran-continue-card" class="quran-continue-card" style="display:none;" onclick="resumeLastSurah()"></div>
+            <div id="quran-surah-list"></div>
+          </div>
+          <div id="quran-reader-box" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="closeSurahReader()">← ዝርዝር</button>
+              <div id="quran-reader-title" style="text-align:center; flex:1; font-weight:800; color:var(--primary-dark); font-size:0.95rem;"></div>
+              <div style="display:flex; gap:4px;">
+                <button class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(-1)">A-</button>
+                <button class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(1)">A+</button>
+              </div>
+            </div>
+            <div id="quran-reader-content" class="quran-reader-content"></div>
+            <div style="display:flex; justify-content:space-between; margin-top:16px; gap:10px;">
+              <button class="btn btn-outline" id="quran-prev-surah-btn" onclick="navigateSurah(-1)">‹ የቀድሞ ሱራ</button>
+              <button class="btn btn-outline" id="quran-next-surah-btn" onclick="navigateSurah(1)">ቀጣይ ሱራ ›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div id="help-view" class="view">
         <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="showView('account-view')">← ተመለስ</button>
         <h2>❓ እገዛ</h2>
@@ -1338,6 +1386,7 @@
     <nav class="bottom-nav" id="bottom-nav">
       <button class="bottom-nav-btn" id="nav-home-btn" onclick="navGoHome()"><span class="icon">🏠</span>Home</button>
       <button class="bottom-nav-btn" id="nav-lessons-btn" onclick="navGoLessons()"><span class="icon">📚</span>Lessons</button>
+      <button class="bottom-nav-btn" id="nav-quran-btn" onclick="navGoQuran()"><span class="icon">📖</span>Quran</button>
       <button class="bottom-nav-btn" id="nav-you-btn" onclick="navGoAccount()"><span class="icon">👤</span>You</button>
     </nav>
   </div>
@@ -2723,7 +2772,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
     });
 
     // --- NAVIGATION ---
-    const NAV_VISIBLE_VIEWS = ['student-home', 'lessons-view', 'teacher-view', 'admin-view', 'account-view'];
+    const NAV_VISIBLE_VIEWS = ['student-home', 'lessons-view', 'quran-view', 'teacher-view', 'admin-view', 'account-view'];
     function showView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
@@ -2743,6 +2792,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       }
       if (viewId === 'student-home') renderStudentHome();
       if (viewId === 'lessons-view') renderLessonsView();
+      if (viewId === 'quran-view') renderQuranView();
       if (viewId === 'admin-view') renderAdminPanel();
       if (viewId === 'teacher-view') renderCompletedStudents('teacher-students-list', true);
       if (viewId === 'account-view') renderAccountView();
@@ -2752,6 +2802,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       document.querySelectorAll('.bottom-nav-btn').forEach(b => b.classList.remove('active'));
       if (viewId === 'account-view') document.getElementById('nav-you-btn').classList.add('active');
       else if (viewId === 'lessons-view') document.getElementById('nav-lessons-btn').classList.add('active');
+      else if (viewId === 'quran-view') document.getElementById('nav-quran-btn').classList.add('active');
       else document.getElementById('nav-home-btn').classList.add('active');
     }
 
@@ -2761,7 +2812,146 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
     function navGoLessons() {
       showView('lessons-view');
     }
+    function navGoQuran() {
+      showView('quran-view');
+    }
     function navGoAccount() { showView('account-view'); }
+
+    // --- Quran tab: visible to everyone, locked until every lesson (incl. the
+    // final checkpoint/exam) is cleared. Reuses the same completion chain the
+    // lesson path already uses, so "passed" here means exactly what the path
+    // screen shows as fully cleared.
+    function renderQuranView() {
+      const lockedCard = document.getElementById('quran-locked-card');
+      const unlockedBox = document.getElementById('quran-unlocked-content');
+      const progressNote = document.getElementById('quran-locked-progress');
+      if (!appData.levels || appData.levels.length === 0) {
+        lockedCard.style.display = 'block';
+        unlockedBox.style.display = 'none';
+        progressNote.innerText = '';
+        return;
+      }
+      const stats = computeProgressStats();
+      const passedFinal = stats.totalLessons > 0 && stats.clearedCount >= stats.totalLessons;
+      lockedCard.style.display = passedFinal ? 'none' : 'block';
+      unlockedBox.style.display = passedFinal ? 'block' : 'none';
+      if (!passedFinal) {
+        progressNote.innerText = `${stats.clearedCount} / ${stats.totalLessons} ትምህርቶች ተጠናቅቀዋል`;
+        return;
+      }
+      initQuranReader();
+    }
+
+    // --- Offline Quran reader: 114 surahs / 6236 verses bundled in quran-ar.json
+    // next to index.html, so once unlocked it reads with zero network/data use.
+    let quranData = null;
+    let quranReaderInited = false;
+    let currentSurahNum = null;
+    let quranFontStep = parseInt(localStorage.getItem('quranFontStep') || '0', 10);
+
+    async function ensureQuranData() {
+      if (quranData) return quranData;
+      const res = await fetch('quran-ar.json');
+      if (!res.ok) throw new Error('quran-ar.json fetch failed: ' + res.status);
+      quranData = await res.json();
+      return quranData;
+    }
+
+    async function initQuranReader() {
+      if (quranReaderInited) return;
+      try {
+        await ensureQuranData();
+        quranReaderInited = true;
+        renderSurahList('');
+        const lastNum = parseInt(localStorage.getItem('quranLastSurah') || '0', 10);
+        const continueCard = document.getElementById('quran-continue-card');
+        if (lastNum >= 1 && lastNum <= 114) {
+          const s = quranData.surahs[lastNum - 1];
+          continueCard.style.display = 'block';
+          continueCard.innerHTML = `📖 ንባብዎን ይቀጥሉ — ${s.number}. ${escHtml(s.name)} <span style="font-family:var(--font-arabic); direction:rtl; display:inline-block;">${escHtml(s.nameArabic)}</span>`;
+        } else {
+          continueCard.style.display = 'none';
+        }
+      } catch (e) {
+        console.error('Quran data load failed', e);
+        document.getElementById('quran-surah-list').innerHTML =
+          '<p style="color:#C62828; text-align:center;">ይቅርታ፣ የቁርኣን ጽሑፉን መጫን አልተቻለም። እንደገና ይሞክሩ።</p>';
+      }
+    }
+
+    function resumeLastSurah() {
+      const lastNum = parseInt(localStorage.getItem('quranLastSurah') || '0', 10);
+      if (lastNum >= 1 && lastNum <= 114) openSurah(lastNum);
+    }
+
+    function renderSurahList(filter) {
+      const q = (filter || '').trim().toLowerCase();
+      const list = document.getElementById('quran-surah-list');
+      const rows = quranData.surahs.filter(s =>
+        !q || s.name.toLowerCase().includes(q) || s.nameArabic.includes(filter) || String(s.number) === q
+      );
+      if (rows.length === 0) {
+        list.innerHTML = '<p style="color:#888; text-align:center;">ምንም አልተገኘም</p>';
+        return;
+      }
+      list.innerHTML = rows.map(s => `
+        <div class="quran-surah-item" onclick="openSurah(${s.number})">
+          <div class="quran-surah-num">${s.number}</div>
+          <div class="quran-surah-info">
+            <div class="quran-surah-name-en">${escHtml(s.name)}</div>
+            <div class="quran-surah-meta">${s.place === 'Mecca' ? '🕋 መካ' : '🕌 መዲና'} · ${s.verseCount} አንቀጾች</div>
+          </div>
+          <div class="quran-surah-name-ar">${escHtml(s.nameArabic)}</div>
+        </div>
+      `).join('');
+    }
+
+    function filterSurahList(value) {
+      if (quranData) renderSurahList(value);
+    }
+
+    function openSurah(num) {
+      currentSurahNum = num;
+      localStorage.setItem('quranLastSurah', String(num));
+      document.getElementById('quran-surah-list-box').style.display = 'none';
+      document.getElementById('quran-reader-box').style.display = 'block';
+      renderSurahReader();
+    }
+
+    function closeSurahReader() {
+      document.getElementById('quran-reader-box').style.display = 'none';
+      document.getElementById('quran-surah-list-box').style.display = 'block';
+    }
+
+    function navigateSurah(delta) {
+      const next = currentSurahNum + delta;
+      if (next < 1 || next > 114) return;
+      openSurah(next);
+    }
+
+    function renderSurahReader() {
+      const s = quranData.surahs[currentSurahNum - 1];
+      document.getElementById('quran-reader-title').innerText = `${s.number}. ${s.name} (${s.nameArabic})`;
+      const needsBasmalah = s.number !== 1 && s.number !== 9;
+      const basmalahHtml = needsBasmalah
+        ? `<span class="basmalah">${escHtml(quranData.surahs[0].verses[0])}</span>`
+        : '';
+      const versesHtml = s.verses.map((v, i) =>
+        `${escHtml(v)}<span class="quran-verse-num">${i + 1}</span> `
+      ).join('');
+      document.getElementById('quran-reader-content').innerHTML = basmalahHtml + versesHtml;
+      document.getElementById('quran-reader-content').style.fontSize = (1.1 + quranFontStep * 0.15) + 'rem';
+      document.getElementById('quran-prev-surah-btn').disabled = s.number === 1;
+      document.getElementById('quran-next-surah-btn').disabled = s.number === 114;
+      document.getElementById('quran-reader-box').scrollIntoView({ block: 'start' });
+    }
+
+    function adjustQuranFontSize(delta) {
+      quranFontStep = Math.max(-2, Math.min(4, quranFontStep + delta));
+      localStorage.setItem('quranFontStep', String(quranFontStep));
+      const el = document.getElementById('quran-reader-content');
+      if (el) el.style.fontSize = (1.1 + quranFontStep * 0.15) + 'rem';
+    }
 
 const MASCOT_IMAGES = { boy: {}, girl: {} };
     [10,20,30,40,50,60,70,80,90,100].forEach(st => { MASCOT_IMAGES.boy[st] = `mascot/boy/${st}.jpg`; MASCOT_IMAGES.girl[st] = `mascot/girl/${st}.jpg`; });
