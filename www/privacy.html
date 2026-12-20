@@ -12,6 +12,16 @@
 </style>
 </head>
 <body>
+<div style="margin-bottom:14px;">
+  <button type="button" onclick="goBackFromPrivacy()" style="background:#fff;color:#1B5E3A;border:1px solid #D1D5DB;border-radius:12px;padding:8px 14px;font-weight:700;font-size:0.9rem;cursor:pointer;box-shadow:0 2px 0 #D1D5DB;">← ተመለስ / Back</button>
+</div>
+<script>
+function goBackFromPrivacy() {
+  if (window.opener && !window.opener.closed) { window.close(); }
+  if (window.history.length > 1) { window.history.back(); }
+  else { window.location.href = 'index.html'; }
+}
+</script>
 <h1>Privacy Policy</h1>
 <p><b>Sira Quran Academy</b> &middot; Last updated: October 23, 2026</p>
 <p>Sira Quran Academy helps people learn to read Arabic letters and the Quran, including live one-to-one recitation sessions with a teacher. This policy explains what we collect and why.</p>

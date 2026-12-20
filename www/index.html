@@ -1151,6 +1151,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 10px;
   }
   .reminder-left {
@@ -1173,7 +1174,9 @@
   .reminder-controls {
     display: flex;
     align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
   }
   .reminder-time-input {
     background: #F3EFE6;
@@ -1329,7 +1332,7 @@
       <button id="auth-submit-btn" class="btn" style="width:100%; padding:12px;" onclick="handleAuthSubmit()">ግባ</button>
       <p id="forgot-password-link" style="text-align:center; margin:10px 0 0 0;"><a href="#" onclick="handleForgotPassword(); return false;" style="color:var(--primary); font-size:0.85rem;">የይለፍ ቃል ረስተዋል?</a></p>
       <div id="auth-error" class="auth-error"></div>
-      <div style="text-align:center;margin-top:10px;font-size:.8rem;"><a href="privacy.html" target="_blank" style="color:#888;">🔒 የግላዊነት መመሪያ</a></div>
+      <div style="text-align:center;margin-top:10px;font-size:.8rem;"><a href="privacy.html" target="_blank" onclick="return openPrivacyPolicy(event)" style="color:#888;">🔒 የግላዊነት መመሪያ</a></div>
     </div>
   </div>
 
@@ -1445,7 +1448,7 @@
           </div>
           <div id="quran-reader-box" style="display:none;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="closeSurahReader()">← ዝርዝር</button>
+              <button class="btn btn-outline btn-sm" onclick="closeSurahReader()">← ተመለስ</button>
               <div id="quran-reader-title" style="text-align:center; flex:1; font-weight:800; color:var(--primary-dark); font-size:0.95rem;"></div>
               <div style="display:flex; gap:4px;">
                 <button class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(-1)">A-</button>
@@ -1462,7 +1465,7 @@
       </div>
 
       <div id="help-view" class="view">
-        <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="showView('account-view')">← ተመለስ</button>
+        <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goBack()">← ተመለስ</button>
         <h2>❓ እገዛ</h2>
         <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">የይለፍ ቃሌን ረሳሁ</summary><p style="margin-top:8px;">በመግቢያ ገጹ ላይ «የይለፍ ቃል ረሳሁ» ን ይጫኑ። ኢሜይልዎን ያስገቡ፤ የመቀየሪያ ሊንክ ይላክልዎታል (Spam አቃፊም ይመልከቱ)።</p></details>
 <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">ቀጥታ የቁርኣን ክፍል እንዴት እገባለሁ?</summary><p style="margin-top:8px;">ሁሉንም ፊደላት ሲጨርሱ፣ ወይም ልዩ ፈተናውን ሲያልፉ፣ የቀጥታ ክፍል ካርድ በመነሻ ገጽ ይከፈታል። መምህርዎ ክፍሉን ሲጀምር «ግባ» ይጫኑ።</p></details>
@@ -1506,6 +1509,7 @@
             </div>
             <div class="reminder-controls">
               <input type="time" id="reminder-time" class="reminder-time-input" onchange="saveReminderTime(this.value)">
+              <button type="button" id="set-phone-alarm-btn" class="btn btn-sm btn-outline" onclick="setPhoneAlarm()">⏰ Set Phone Alarm</button>
               <label class="toggle-switch">
                 <input type="checkbox" id="reminder-on" onchange="toggleReminder(this.checked)">
                 <span class="toggle-slider"></span>
@@ -1536,7 +1540,7 @@
           <button class="settings-row" onclick="contactSupport()">
             <span class="settings-row-left">✉️ ድጋፍ ያግኙ (Support)</span><span class="chev">›</span>
           </button>
-          <button class="settings-row" onclick="window.open('privacy.html','_blank')">
+          <button class="settings-row" onclick="openPrivacyPolicy()">
             <span class="settings-row-left">🔒 የግላዊነት መመሪያ</span><span class="chev">›</span>
           </button>
           <button class="settings-row danger" onclick="doLogout()">
@@ -1550,7 +1554,7 @@
 
       <div id="video-view" class="view">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-          <button class="btn btn-outline" onclick="showView('student-home')">← ተመለስ</button>
+          <button class="btn btn-outline" onclick="exitVideoView()">← ተመለስ</button>
           <span id="video-view-title" style="font-weight:bold; color:#666;"></span>
         </div>
         <div id="video-container" class="video-container"></div>
@@ -1558,7 +1562,7 @@
 
       <div id="quiz-view" class="view">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-          <button class="btn btn-outline" onclick="showView('student-home')">← ውጣ</button>
+          <button class="btn btn-outline" onclick="exitActiveLesson()">← ተመለስ</button>
           <span id="quiz-timer" class="timer-pill">⏱ 0:00</span>
           <span id="quiz-progress-num" style="font-weight:bold; color:#666;">Question 1/1</span>
         </div>
@@ -1580,7 +1584,7 @@
 
       <div id="matching-view" class="view">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-          <button class="btn btn-outline" onclick="showView('student-home')">← ውጣ</button>
+          <button class="btn btn-outline" onclick="exitActiveLesson()">← ተመለስ</button>
           <span id="matching-status" style="font-weight:bold; color:#666;"></span>
         </div>
         <div class="quiz-card">
@@ -1646,7 +1650,7 @@
 
       <div id="teacher-view" class="view">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-          <button class="btn btn-outline" onclick="showView('student-home')">← ተመለስ</button>
+          <button class="btn btn-outline" onclick="goBack()">← ተመለስ</button>
           <span style="font-weight:bold; color:#666;">👨‍🏫 Teacher</span>
         </div>
         <div class="admin-card">
@@ -1657,6 +1661,10 @@
       </div>
 
       <div id="completion-view" class="view">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <button class="btn btn-outline" onclick="goBack()">← ተመለስ</button>
+          <span style="font-weight:bold; color:#666;">🏁 ውጤት</span>
+        </div>
         <div class="completion-card">
           <div id="completion-emoji" style="font-size:4rem;">🎉</div>
           <h2 id="completion-title">ትምህርቱ ተጠናቋል!</h2>
@@ -1680,7 +1688,7 @@
       <div id="admin-view" class="view">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
           <h2>Admin Panel</h2>
-          <button class="btn btn-outline" onclick="showView('student-home')">Exit Admin</button>
+          <button class="btn btn-outline" onclick="goBack()">Exit Admin</button>
         </div>
 
         <div class="admin-card">
@@ -2310,6 +2318,7 @@
         </div>`;
         document.body.appendChild(m);
         const close = () => { m.remove(); resolve(); };
+        m._dismissModal = close;
         m.querySelector('button').addEventListener('click', close);
         m.addEventListener('click', (e) => { if (e.target === m) close(); });
       });
@@ -2326,6 +2335,7 @@
         </div>`;
         document.body.appendChild(m);
         const finish = (val) => { m.remove(); resolve(val); };
+        m._dismissModal = () => finish(false);
         m.querySelector('[data-a="yes"]').addEventListener('click', () => finish(true));
         m.querySelector('[data-a="no"]').addEventListener('click', () => finish(false));
       });
@@ -2344,6 +2354,7 @@
         document.body.appendChild(m);
         const input = m.querySelector('input');
         const finish = (val) => { m.remove(); resolve(val); };
+        m._dismissModal = () => finish(null);
         m.querySelector('[data-a="ok"]').addEventListener('click', () => finish(input.value));
         m.querySelector('[data-a="cancel"]').addEventListener('click', () => finish(null));
         input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); finish(input.value); } });
@@ -2376,6 +2387,7 @@
         <button id="pay-submit" class="btn" style="width:100%; margin-bottom:8px;" onclick="submitPaymentRequest()">ክፍያዬን አረጋግጡ</button>
         <button class="btn btn-outline" style="width:100%;" onclick="closePaymentModal()">ተመለስ</button>
       </div>`;
+      m._dismissModal = closePaymentModal;
       document.body.appendChild(m);
     }
 
@@ -2562,6 +2574,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
         <button class="btn" style="width:100%; margin-bottom:8px; background:#c62828;" onclick="confirmEndLiveSession()">አዎ፣ ዝጋ</button>
         <button class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('end-session-modal').remove()">ይቅር</button>
       </div>`;
+      m._dismissModal = () => m.remove();
       document.body.appendChild(m);
     }
 
@@ -2654,6 +2667,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
         <button class="btn" style="width:100%; margin-bottom:8px;" onclick="confirmPageJump()">ሂድ</button>
         <button class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('page-jump-modal').remove()">ይቅር</button>
       </div>`;
+      m._dismissModal = () => m.remove();
       document.body.appendChild(m);
       setTimeout(() => { const el = document.getElementById('page-jump-input'); if (el) { el.focus(); el.select(); } }, 50);
     }
@@ -3286,23 +3300,31 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
 
     // --- NAVIGATION ---
     const NAV_VISIBLE_VIEWS = ['student-home', 'lessons-view', 'quran-view', 'teacher-view', 'admin-view', 'account-view'];
-    function showView(viewId) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
-      document.body.classList.toggle('live-mode', viewId === 'live-quran-view');
+    const TRANSIENT_VIEWS = ['quiz-view', 'matching-view', 'completion-view', 'video-view', 'live-quran-view'];
+    let currentViewId = 'student-home';
+    let viewHistory = [];
 
+    function showView(viewId, opts) {
+      opts = opts || {};
       if (viewId === 'admin-view' && !isAdmin) {
         appAlert("በዚህ መለያ የአስተዳዳሪ መዳረሻ የለዎትም።");
-        document.getElementById('student-home').classList.add('active');
-        document.getElementById('admin-view').classList.remove('active');
         return;
       }
       if (viewId === 'teacher-view' && !isTeacher) {
         appAlert("በዚህ መለያ የመምህር መዳረሻ የለዎትም።");
-        document.getElementById('student-home').classList.add('active');
-        document.getElementById('teacher-view').classList.remove('active');
         return;
       }
+
+      if (!opts.skipHistory && currentViewId && currentViewId !== viewId && !TRANSIENT_VIEWS.includes(currentViewId)) {
+        viewHistory.push(currentViewId);
+        if (viewHistory.length > 20) viewHistory.shift();
+      }
+      currentViewId = viewId;
+
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      document.body.classList.toggle('live-mode', viewId === 'live-quran-view');
+
       if (viewId === 'student-home') renderStudentHome();
       if (viewId === 'lessons-view') renderLessonsView();
       if (viewId === 'quran-view') renderQuranView();
@@ -3319,8 +3341,40 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       else document.getElementById('nav-home-btn').classList.add('active');
     }
 
+    function goBack() {
+      const prev = viewHistory.pop();
+      if (prev && prev !== currentViewId) {
+        showView(prev, { skipHistory: true });
+      } else {
+        showView('student-home', { skipHistory: true });
+      }
+    }
+
+    function exitActiveLesson() {
+      stopQuestionTimer();
+      if (activeAudio) { try { activeAudio.pause(); } catch (e) {} activeAudio = null; }
+      goBack();
+    }
+
+    function exitVideoView() {
+      const vc = document.getElementById('video-container');
+      if (vc) vc.innerHTML = '';
+      goBack();
+    }
+
+    function openPrivacyPolicy(e) {
+      if (e) e.preventDefault();
+      if (isNativeApp()) {
+        window.location.href = 'privacy.html';
+      } else {
+        window.open('privacy.html', '_blank');
+      }
+      return false;
+    }
+
     function navGoHome() {
-      showView('student-home');
+      viewHistory = [];
+      showView('student-home', { skipHistory: true });
     }
     function navGoLessons() {
       showView('lessons-view');
@@ -4543,6 +4597,7 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
         <p style="color:#666;">ልዩ ፈተና ወስደው ካለፉ በቀጥታ ወደ ቁርኣን ክፍል መግባት ይችላሉ።</p>
         <button class="btn" style="width:100%;margin-bottom:8px;" onclick="closePlacementModal();startLesson('${pl.id}')">አዎ፣ ፈተና ልውሰድ</button>
         <button class="btn btn-outline" style="width:100%;" onclick="closePlacementModal()">አይ፣ ከመጀመሪያው ልጀምር</button></div>`;
+      m._dismissModal = closePlacementModal;
       document.body.appendChild(m);
     }
     function closePlacementModal() { const m = document.getElementById('placement-modal'); if (m) m.remove(); }
@@ -4607,6 +4662,70 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       const r = getReminder(); r.time = v || '18:00'; setReminder(r);
       if (r.on && isNativeApp()) await scheduleNativeReminder(r.time);
     }
+    async function setPhoneAlarm() {
+      const timeVal = (document.getElementById('reminder-time') && document.getElementById('reminder-time').value) || getReminder().time || '18:00';
+      const [hStr, mStr] = timeVal.split(':');
+      const hour = parseInt(hStr, 10);
+      const minutes = parseInt(mStr, 10);
+      if (Number.isNaN(hour) || Number.isNaN(minutes)) {
+        appAlert('እባክዎ መጀመሪያ ትክክለኛ ሰዓት ይምረጡ።');
+        return;
+      }
+      const AlarmPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Alarm;
+      if (isNativeApp() && AlarmPlugin && typeof AlarmPlugin.setAlarm === 'function') {
+        try {
+          await AlarmPlugin.setAlarm({ hour, minutes, message: 'Sira Quran Study' });
+          showInfoToast('⏰', 'ማንቂያ ተከፍቷል', `ለ ${timeVal} በስልክዎ Clock መተግበሪያ ውስጥ ያረጋግጡ።`);
+        } catch (e) {
+          console.error('Failed to open phone alarm:', e);
+          appAlert('የስልክዎን Clock መተግበሪያ መክፈት አልተቻለም። እባክዎ በእጅዎ ያዘጋጁ።');
+        }
+      } else {
+        appAlert(`የስልክ ሰዓት ማንቂያ (Set Phone Alarm) የሚሰራው በAndroid መተግበሪያው ውስጥ ነው።\n\nበአሳሽ ውስጥ ከላይ ያለውን «ዕለታዊ ማስታወሻ» ያብሩ ወይም በስልክዎ Clock መተግበሪያ ውስጥ ለ ${timeVal} ማንቂያ ያዘጋጁ።`);
+      }
+    }
+
+    let backButtonBound = false;
+    function handleHardwareBack() {
+      const modals = document.querySelectorAll('.modal-back');
+      if (modals.length > 0) {
+        const top = modals[modals.length - 1];
+        if (typeof top._dismissModal === 'function') top._dismissModal();
+        return;
+      }
+      const appRoot = document.getElementById('app-root');
+      const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (!appRoot || appRoot.style.display === 'none') {
+        if (AppPlugin && AppPlugin.exitApp) AppPlugin.exitApp();
+        return;
+      }
+      const quranView = document.getElementById('quran-view');
+      const readerBox = document.getElementById('quran-reader-box');
+      if (quranView && quranView.classList.contains('active') && readerBox && readerBox.style.display !== 'none') {
+        closeSurahReader();
+        return;
+      }
+      if (currentViewId === 'live-quran-view') { leaveLiveQuranView(); return; }
+      if (currentViewId === 'video-view') { exitVideoView(); return; }
+      if (currentViewId === 'quiz-view' || currentViewId === 'matching-view') { exitActiveLesson(); return; }
+      if (viewHistory.length > 0 || currentViewId !== 'student-home') {
+        goBack();
+        return;
+      }
+      if (AppPlugin && AppPlugin.exitApp) AppPlugin.exitApp();
+    }
+    function initCapacitorBackButton() {
+      if (backButtonBound) return;
+      try {
+        const AppPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (AppPlugin && typeof AppPlugin.addListener === 'function') {
+          AppPlugin.addListener('backButton', handleHardwareBack);
+          backButtonBound = true;
+        }
+      } catch (e) { console.warn('Capacitor backButton listener unavailable:', e); }
+    }
+    initCapacitorBackButton();
+    window.addEventListener('DOMContentLoaded', initCapacitorBackButton);
     function checkReminder() {
       if (isNativeApp()) return; // native OS scheduler handles firing; no JS polling needed (and won't run while app is closed anyway)
       const r = getReminder();
