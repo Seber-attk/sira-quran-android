@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Sira Quran Academy</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1B5E3A">
+  <meta name="theme-color" content="#114A4D">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,24 +14,24 @@
   <meta name="apple-mobile-web-app-title" content="Sira Quran">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" defer></script>
   <style>
     :root {
-      --primary: #2E7D4F;
-      --primary-dark: #1B5E3A;
-      --gold: #C89B3C;
-      --coral: #FF6F5E;
-      --secondary: #3B7DD8;
-      --warning: #FF9800;
-      --danger: #E53935;
-      --bg: #F7F3EA;
+      --primary: #1B6B6E;
+      --primary-dark: #114A4D;
+      --gold: #B88635;
+      --coral: #D96B5A;
+      --secondary: #3A6EA5;
+      --warning: #D97706;
+      --danger: #C53030;
+      --bg: #F6F4EE;
       --card-bg: #FFFFFF;
-      --text: #2B2B28;
+      --text: #182324;
       --font-sans: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
-      --font-arabic: 'Amiri Quran', 'KFGQPC Uthmanic Script HAFS', 'Amiri', 'Traditional Arabic', serif;
+      --font-arabic: 'Amiri Quran', 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
     }
     * { box-sizing: border-box; font-family: var(--font-sans); }
     html, body, * {
@@ -88,16 +88,16 @@
     /* .path-node-inner.locked .path-bubble merged with the rule further below */
 
     /* Bottom navigation */
-    .bottom-nav-btn.active { color: var(--primary); }
+    .bottom-nav-btn.active { color: var(--primary-dark); background: rgba(27, 107, 110, 0.10); border-radius: 14px; }
 
     /* Streaks & achievements */
     .streak-card { text-align: center; }
-    .streak-flame { font-size: 1.3rem; font-weight: 800; color: #D84315; margin-bottom: 14px; }
+    .streak-flame { font-size: 1.25rem; font-weight: 800; color: var(--gold); margin-bottom: 14px; }
     .streak-week-row { display: flex; justify-content: space-between; gap: 4px; }
     .streak-day { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
     .streak-day-label { font-size: 0.7rem; color: #6b6b6b; font-weight: 700; }
-    .streak-day-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; background: #EFE9D8; color: #bbb; font-weight: 800; }
-    .streak-day-dot.active { background: linear-gradient(160deg, #FF8A65, #D84315); color: white; box-shadow: 0 3px 8px rgba(216,67,21,0.35); }
+    .streak-day-dot { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; background: #EFECE4; color: #B4B0A4; font-weight: 800; }
+    .streak-day-dot.active { background: linear-gradient(160deg, #D9AD5B, #B88635); color: white; box-shadow: 0 3px 8px rgba(184,134,53,0.32); }
     .streak-day-dot.future { background: none; }
     .badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 12px; }
     .badge-tile { text-align: center; padding: 12px 6px; border-radius: 14px; background: #FAF7EE; }
@@ -115,8 +115,8 @@
 
     .progress-card { background: var(--card-bg); padding: 20px; border-radius: 16px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .progress-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
-    .progress-bar-bg { background: #EFE9D8; height: 16px; border-radius: 8px; overflow: hidden; margin-top: 10px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.08); }
-    .progress-bar-fill { background: linear-gradient(90deg, var(--primary-dark), var(--primary)); height: 100%; width: 0%; transition: width 0.4s ease; box-shadow: 0 0 10px rgba(46,125,79,0.5); }
+    .progress-bar-bg { background: #EAE6DC; height: 14px; border-radius: 999px; overflow: hidden; margin-top: 10px; box-shadow: inset 0 1px 2px rgba(17,74,77,0.08); }
+    .progress-bar-fill { background: linear-gradient(90deg, var(--primary-dark), var(--primary) 78%, var(--gold)); height: 100%; width: 0%; transition: width 0.4s ease; }
 
     .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; }
     .lesson-card { background: var(--card-bg); padding: 18px; border-radius: 16px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.05); cursor: pointer; border: 3px solid transparent; transition: transform 0.18s ease, box-shadow 0.18s ease; position: relative; }
@@ -216,7 +216,8 @@
     .quran-controls-divider { width: 1px; align-self: stretch; background: #e0dccb; margin: 0 4px; }
 
     .quran-page-nav { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
-    .quran-page { background:#fffdf5; border:1px solid #ecdfb8; border-radius:10px; padding:18px 14px; direction:rtl; text-align:justify; text-align-last:right; word-spacing:0; font-family:var(--font-arabic); font-size:1.65rem; line-height:1.75; box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 10px 24px rgba(163,130,50,0.12), inset 0 0 0 6px #fffef9; }
+    .quran-page { background:#FFFDF6; border:1px solid #DFD5BA; border-radius:12px; padding:18px 14px; direction:rtl; text-align:justify; text-align-last:right; word-spacing:0; font-family:'Amiri Quran', 'Amiri', serif; font-weight:400; font-size:1.72rem; line-height:2.4; box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 10px 24px rgba(17,74,77,0.08), inset 0 0 0 6px #FFF9EA; }
+    .quran-page span:not(.quran-ayah-end) { font-family:'Amiri Quran', 'Amiri', serif; }
     /* .quran-word.point/.mistake/.good are defined once, further below, with !important (needed to beat inline marking styles) */
     .quran-mark-legend { display:flex; gap:10px; flex-wrap:wrap; margin:14px 0; }
     .quran-mark-legend span { display:inline-flex; align-items:center; gap:7px; font-size:0.8rem; font-weight:700; color:#555; background:#fff; padding:6px 12px; border-radius:20px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
@@ -237,39 +238,51 @@
     .modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
     .modal-card{background:#fff;border-radius:20px;padding:22px;max-width:360px;width:100%;text-align:center}
     /* --- Premium 3D Buttons & Header Polish --- */
-    .level-title { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg,#FFFFFF,#FAF7EE); padding: 12px 18px; margin: 28px 0 16px 0; border-radius: 16px; font-size: 1.1rem; font-weight: 800; color: var(--primary-dark); box-shadow: 0 4px 14px rgba(0,0,0,0.04), inset 0 0 0 1px rgba(231,223,197,0.6); border-left: 5px solid var(--primary); gap: 8px; }
-    .lesson-path { position: relative; padding: 12px 0 24px 0; }
-    .lesson-path::before { content: ''; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 50px; transform: translateX(-50%); z-index: 0; background-repeat: repeat-y; background-position: top center; background-size: 50px 100px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='100' viewBox='0 0 50 100'%3E%3Cpath d='M25 0 C10 20 10 30 25 50 C40 70 40 80 25 100' fill='none' stroke='%23E2D9BC' stroke-width='6' stroke-linecap='round' stroke-dasharray='0.1 15'/%3E%3C/svg%3E"); }
-    .path-node { position: relative; display: flex; margin: 18px 0; z-index: 1; }
-    .path-node.align-left { justify-content: flex-start; padding-left: 10%; }
-    .path-node.align-right { justify-content: flex-end; padding-right: 10%; }
-    .path-node-inner { display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; width: 120px; text-align: center; user-select: none; }
-    .path-bubble { width: 74px; height: 74px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 6px 0 #D5CBB0, 0 10px 16px rgba(0,0,0,0.08); border: 3px solid #ECE4CD; transition: transform 0.1s ease, box-shadow 0.1s ease; position: relative; }
-    .path-node-inner:active .path-bubble { transform: translateY(4px); box-shadow: 0 2px 0 #D5CBB0, 0 4px 8px rgba(0,0,0,0.08); }
-    .path-node-inner.completed .path-bubble { background: linear-gradient(180deg,#38A169,#276749); border-color: #48BB78; color: #FFFFFF; box-shadow: 0 6px 0 #1C4D35, 0 10px 18px rgba(39,103,73,0.35); }
-    .path-node-inner.completed:active .path-bubble { transform: translateY(4px); box-shadow: 0 2px 0 #1C4D35; }
-    .path-node-inner.current .path-bubble { background: linear-gradient(180deg,#FFD166,#E09F3E); border-color: #FFF3BF; color: #FFFFFF; box-shadow: 0 6px 0 #B57922, 0 0 0 6px rgba(224,159,62,0.25); animation: activePulse 2s infinite ease-in-out; }
-    @keyframes activePulse { 0%,100% { box-shadow: 0 6px 0 #B57922, 0 0 0 5px rgba(224,159,62,0.3); } 50% { box-shadow: 0 6px 0 #B57922, 0 0 0 10px rgba(224,159,62,0.12); } }
-    .path-node-inner.checkpoint .path-bubble { width: 84px; height: 84px; background: linear-gradient(180deg,#FBD38D,#DD6B20); border-color: #FEEBC8; box-shadow: 0 7px 0 #9C4221, 0 12px 22px rgba(221,107,32,0.35); font-size: 2.3rem; }
-    .path-node-inner.locked .path-bubble { opacity: 0.55; filter: grayscale(0.5); }
-    .path-label { font-family: var(--font-arabic), var(--font-sans); font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-top: 2px; }
-    .path-stars-pill { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; padding: 3px 10px; border-radius: 999px; border: 1px solid #ECE4CD; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-top: 2px; gap: 2px; }
+    .level-title { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); padding: 13px 16px; margin: 24px 0 14px 0; border-radius: 18px; font-size: 1.05rem; font-weight: 800; color: #FFFFFF; box-shadow: 0 6px 18px rgba(17,74,77,0.14); border-left: none; gap: 10px; }
+    .level-title-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+    .level-title-sub { font-size: 0.74rem; font-weight: 700; color: rgba(255,253,248,0.82); }
+    .lesson-path { position: relative; padding: 10px 0 20px 0; display: flex; flex-direction: column; align-items: center; }
+    .lesson-path::before { content: ''; position: absolute; left: 50%; top: 44px; bottom: 44px; width: 4px; transform: translateX(-50%); z-index: 0; background: linear-gradient(180deg, rgba(27,107,110,0.28), rgba(184,134,53,0.32)); border-radius: 999px; }
+    .path-node { position: relative; display: flex; justify-content: center; margin: 12px 0; z-index: 2; width: 100%; }
+    .path-node.align-left, .path-node.align-right { justify-content: center; padding-left: 0; padding-right: 0; }
+    .path-node-inner { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; width: 132px; text-align: center; user-select: none; position: relative; }
+    .path-start-tag { background: var(--card-bg); color: var(--primary-dark); border: 1.5px solid rgba(184,134,53,0.45); border-radius: 999px; padding: 2px 11px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 3px 8px rgba(17,74,77,0.10); margin-bottom: 2px; }
+    .path-bubble { width: 74px; height: 74px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; box-shadow: 0 5px 0 #CFC8B4, 0 10px 16px rgba(17,74,77,0.08); border: 3px solid #E8E1CF; transition: transform 0.1s ease, box-shadow 0.1s ease; position: relative; }
+    .path-node-inner:active .path-bubble { transform: translateY(3px); box-shadow: 0 2px 0 #CFC8B4, 0 4px 8px rgba(17,74,77,0.08); }
+    .path-node-inner.completed .path-bubble { background: linear-gradient(180deg, var(--primary), var(--primary-dark)); border-color: #88CFC9; color: #FFFFFF; box-shadow: 0 5px 0 #0B3436, 0 10px 18px rgba(17,74,77,0.24); }
+    .path-node-inner.completed:active .path-bubble { transform: translateY(3px); box-shadow: 0 2px 0 #0B3436; }
+    .path-node-inner.current .path-bubble { background: linear-gradient(180deg, #DFB15B, #B88635); border-color: #FAF0D7; color: #FFFFFF; box-shadow: 0 5px 0 #8A611C, 0 0 0 6px rgba(184,134,53,0.22); animation: activePulse 2s infinite ease-in-out; }
+    @keyframes activePulse { 0%,100% { box-shadow: 0 5px 0 #8A611C, 0 0 0 5px rgba(184,134,53,0.26); } 50% { box-shadow: 0 5px 0 #8A611C, 0 0 0 10px rgba(184,134,53,0.10); } }
+    .path-node-inner.checkpoint .path-bubble { width: 84px; height: 84px; background: linear-gradient(180deg, #DFB15B, #A47224); border-color: #FAF0D7; box-shadow: 0 6px 0 #785114, 0 12px 22px rgba(164,114,36,0.28); font-size: 2.2rem; }
+    .path-node-inner.locked .path-bubble { opacity: 0.58; filter: grayscale(0.5); }
+    .path-mascot-companion { position: absolute; top: 20px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; text-align: center; max-width: 96px; }
+    .path-mascot-companion.centered { top: 50%; transform: translateY(-50%); }
+    .path-mascot-companion.side-right { right: 4px; }
+    .path-mascot-companion.side-left { left: 4px; }
+    .path-mascot-companion.locked { opacity: 0.62; filter: grayscale(0.28); }
+    .path-mascot-frame { border-radius: 50%; padding: 3px; background: linear-gradient(145deg, #D9B467, #B88635); box-shadow: 0 6px 16px rgba(17,74,77,0.14); overflow: hidden; }
+    .path-mascot-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; background: #F6F4EE; }
+    .path-mascot-badge { background: rgba(255,255,255,0.92); border: 1px solid rgba(184,134,53,0.35); color: var(--primary-dark); border-radius: 999px; padding: 2px 9px; font-size: 0.68rem; font-weight: 800; box-shadow: 0 2px 6px rgba(17,74,77,0.08); white-space: nowrap; }
+    .path-label { font-family: 'Amiri', 'Noto Naskh Arabic', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-top: 2px; background: var(--bg); padding: 2px 10px; border-radius: 10px; direction: rtl; unicode-bidi: isolate; }
+    .path-stars-pill { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; padding: 3px 10px; border-radius: 999px; border: 1px solid #E4DDD0; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-top: 2px; gap: 2px; }
     .path-stars-pill .star { font-size: 1.05rem; line-height: 1; }
-    .path-stars-pill .star.filled { color: #F59E0B; text-shadow: 0 1px 2px rgba(245,158,11,0.3); }
+    .path-stars-pill .star.filled { color: #D49A2A; text-shadow: 0 1px 2px rgba(212,154,42,0.28); }
     .path-stars-pill .star.empty { color: #D1D5DB; }
     .path-sub-tag { font-size: 0.85rem; color: #6B7280; font-weight: 700; }
-    .path-sub-tag.redo { font-size: 1rem; font-weight: 800; color: #1B6B45; background: #E3F6EA; border: 2px solid #B7E4C7; padding: 4px 16px; border-radius: 999px; box-shadow: 0 3px 0 #B7E4C7; margin-top: 4px; }
-    /* --- Offline Quran reader (surah list + reader) --- */
-    .quran-surah-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid #ECE4CD; border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: transform 0.1s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+    .path-sub-tag.redo { font-size: 0.88rem; font-weight: 800; color: var(--primary-dark); background: #E3F1EF; border: 1.5px solid #B6D7D5; padding: 3px 14px; border-radius: 999px; margin-top: 4px; }
+    /* --- Offline Quran reader (surah list + authentic Mushaf reader) --- */
+    .quran-surah-item { display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid rgba(17,74,77,0.11); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: transform 0.1s ease; box-shadow: 0 2px 8px rgba(17,74,77,0.03); }
     .quran-surah-item:active { transform: scale(0.98); }
-    .quran-surah-num { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg,#38A169,#276749); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+    .quran-surah-num { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, var(--primary), var(--primary-dark)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
     .quran-surah-info { flex: 1; min-width: 0; }
     .quran-surah-name-en { font-weight: 800; color: var(--text); font-size: 0.95rem; }
-    .quran-surah-meta { font-size: 0.75rem; color: #888; }
-    .quran-surah-name-ar { font-family: var(--font-arabic); font-size: 1.3rem; color: var(--primary-dark); direction: rtl; flex-shrink: 0; }
-    .quran-continue-card { background: linear-gradient(135deg,#E8F5E9,#D4EEDA); border: 1px solid #B7E4C7; border-radius: 14px; padding: 14px; margin-bottom: 14px; cursor: pointer; font-weight: 700; color: #1B5E3A; }
-    .quran-reader-content { direction: rtl; text-align: right; font-family: var(--font-arabic); line-height: 2.5; padding: 18px 14px; background: #fff; border-radius: 16px; border: 1px solid #ECE4CD; font-size: 1.1rem; }
-    .quran-reader-content .basmalah { display: block; text-align: center; font-size: 1.2em; margin-bottom: 18px; color: var(--primary-dark); }
+    .quran-surah-meta { font-size: 0.75rem; color: #6B7B7C; }
+    .quran-surah-name-ar { font-family: var(--font-arabic); font-weight: 400; font-size: 1.45rem; color: var(--primary-dark); direction: rtl; flex-shrink: 0; }
+    .quran-continue-card { background: linear-gradient(135deg,#E3F1EF,#D1E7E4); border: 1px solid #B2D4D0; border-radius: 14px; padding: 14px; margin-bottom: 14px; cursor: pointer; font-weight: 700; color: var(--primary-dark); }
+    .quran-reader-content { direction: rtl; text-align: justify; text-align-last: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; line-height: 2.4; padding: 20px 16px; background: #FFFDF6; border-radius: 16px; border: 1px solid #DFD5BA; box-shadow: 0 2px 4px rgba(0,0,0,0.03), 0 10px 24px rgba(17,74,77,0.06), inset 0 0 0 6px #FFF9EA; font-size: 1.45rem; color: #182324; }
+    .quran-reader-content span { font-family: 'Amiri Quran', 'Amiri', serif; }
+    .mushaf-surah-banner { text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.25em; color: var(--primary-dark); background: linear-gradient(135deg, #FBF6E8, #F4E9C9); border: 1px solid #D9C38C; border-radius: 12px; padding: 6px 14px; margin: 0 auto 14px auto; }
+    .quran-reader-content .basmalah { display: block; text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.15em; line-height: 2.4; margin-bottom: 14px; color: var(--primary-dark); }
     .quran-verse-num { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #FFF3E0; color: #B45309; font-size: 0.55em; font-family: var(--font-sans); font-weight: 800; margin: 0 2px; vertical-align: middle; }
     /* --- end refreshed block --- */
     /* Live session mode: slim top bar, bottom palette, no app header */
@@ -463,14 +476,14 @@
     .option-btn.correct { background: #ECFDF5; border-color: #10B981; color: #065F46; box-shadow: 0 5px 0 #059669; }
     .option-btn.wrong { background: #FEF2F2; border-color: #EF4444; color: #991B1B; box-shadow: 0 5px 0 #DC2626; }
     .bottom-nav { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; z-index: 60; border-radius: 24px; box-shadow: 0 8px 26px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.05); padding: 6px 12px; }
-    .bottom-nav-btn { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 6px 0; font-size: 0.72rem; font-weight: 800; color: #9CA3AF; transition: color 0.15s ease; }
+    .bottom-nav-btn { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 6px 4px; border-radius: 14px; font-size: 0.72rem; font-weight: 800; color: #7C8788; transition: color 0.15s ease, background 0.15s ease; }
     .bottom-nav-btn .icon { font-size: 1.4rem; transition: transform 0.15s ease; }
     .bottom-nav-btn.active .icon { transform: scale(1.15); }
     @keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
     .star-pop{display:inline-block;font-size:2.2rem;animation:starPop .5s both}.star-pop.off{color:#D9D9D9}.star-pop.on{color:#E0A800}
     .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
     .res-tile{background:#F7F3EA;border-radius:14px;padding:10px 6px}.res-tile b{display:block;font-size:1.25rem}.res-tile span{font-size:.72rem;color:#888;font-weight:700}
-    .res-msg{background:#E8F5E9;color:#1B5E3A;border-radius:12px;padding:10px;font-weight:700;margin-bottom:10px}
+    .res-msg{background:#E3F1EF;color:#114A4D;border-radius:12px;padding:10px;font-weight:700;margin-bottom:10px}
     .res-list{text-align:left;font-size:.85rem;margin-top:8px}.res-list div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee}
     @keyframes emojiBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.12)}}
     #completion-emoji{display:inline-block;animation:emojiBounce 1.4s ease-in-out infinite}
@@ -526,13 +539,13 @@
     body:not(.live-teacher) .teacher-only { display: none !important; }
     body.live-teacher .student-only { display: none !important; }
     .teacher-bottom-dock { display: none; position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 28px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05); z-index: 150; flex-direction: column; padding: 10px 14px; gap: 8px; }
-    #mushaf-btn.on { background: #1B5E3A !important; color: #fff !important; }
+    #mushaf-btn.on { background: var(--primary-dark) !important; color: #fff !important; }
     .quran-word.stumble { background: #E1BEE7 !important; }
       /* "Mushaf" premium reading UI: pill top bar, two-tier bottom dock, tajweed palette */
 
     /* 1. Islamic Geometric Background & Paper Texture */
     body.live-mode {
-      background-color: #FAF6ED;
+      background-color: #F6F4EE;
       background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d5cbb0' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
 
@@ -549,12 +562,12 @@
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-radius: 999px; /* Pill shape */
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0,0,0,0.02);
+      box-shadow: 0 4px 20px rgba(17, 74, 77, 0.08), 0 0 0 1px rgba(17, 74, 77, 0.06);
     }
 
     .premium-top-bar .live-appname {
       font-weight: 800;
-      color: #1B5E3A;
+      color: var(--primary-dark);
       text-align: center;
       flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       font-size: 0.95rem;
@@ -595,8 +608,8 @@
 
     /* 4. Tools & Palette styling */
     .tajweed-pen { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; box-shadow: none; border: 2px solid transparent; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; font-size: 1.15rem; }
-    .tajweed-pen.selected { border-color: transparent; transform: scale(1.15); box-shadow: 0 6px 14px rgba(46,125,79,0.25); }
-    #pen-hand.selected { background: #D1FAE5; border-color: #10B981; border: 2px solid #10B981; }
+    .tajweed-pen.selected { border-color: transparent; transform: scale(1.15); box-shadow: 0 6px 14px rgba(27,107,110,0.25); }
+    #pen-hand.selected { background: #E3F1EF; border: 2px solid var(--primary); }
 
     .pen-color { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
     #pen-point.selected .pen-color { box-shadow: 0 0 0 4px #BBDEFB; }
@@ -627,11 +640,11 @@
       height: 34px; 
       font-family: var(--font-arabic); 
       font-size: 0.85rem; 
-      font-weight: bold; 
+      font-weight: 400; 
       line-height: 1;
-      color: #2B2B28; 
-      background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><path d='M50 1 C57 13 68 17 84 20 C93 29 98 40 98 50 C98 60 93 71 84 80 C68 83 57 87 50 99 C43 87 32 83 16 80 C7 71 2 60 2 50 C2 40 7 29 16 20 C32 17 43 13 50 1 Z' fill='%23D9B35A' stroke='%238A6A1E' stroke-width='3' stroke-linejoin='round'/><path d='M50 8 C56 17 66 21 79 24 C87 31 91 40 91 50 C91 60 87 69 79 76 C66 79 56 83 50 92 C44 83 34 79 21 76 C13 69 9 60 9 50 C9 40 13 31 21 24 C34 21 44 17 50 8 Z' fill='none' stroke='%23FFF1C2' stroke-width='1.5'/><circle cx='50' cy='50' r='33' fill='%23FFFDF7' stroke='%231F7A4D' stroke-width='9'/><circle cx='50' cy='50' r='38.5' fill='none' stroke='%238A6A1E' stroke-width='1.5'/><circle cx='50' cy='50' r='27.5' fill='none' stroke='%238A6A1E' stroke-width='1.2'/><circle cx='50' cy='11' r='4.5' fill='%23D32F2F' stroke='%238A6A1E' stroke-width='1.2'/><circle cx='50' cy='89' r='4.5' fill='%23D32F2F' stroke='%238A6A1E' stroke-width='1.2'/></svg>") center/contain no-repeat; 
-      margin: 0 2px; 
+      color: #182324; 
+      background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'><path d='M50 1 C57 13 68 17 84 20 C93 29 98 40 98 50 C98 60 93 71 84 80 C68 83 57 87 50 99 C43 87 32 83 16 80 C7 71 2 60 2 50 C2 40 7 29 16 20 C32 17 43 13 50 1 Z' fill='%23D9B35A' stroke='%238A6A1E' stroke-width='3' stroke-linejoin='round'/><path d='M50 8 C56 17 66 21 79 24 C87 31 91 40 91 50 C91 60 87 69 79 76 C66 79 56 83 50 92 C44 83 34 79 21 76 C13 69 9 60 9 50 C9 40 13 31 21 24 C34 21 44 17 50 8 Z' fill='none' stroke='%23FFF1C2' stroke-width='1.5'/><circle cx='50' cy='50' r='33' fill='%23FFFDF7' stroke='%23114A4D' stroke-width='9'/><circle cx='50' cy='50' r='38.5' fill='none' stroke='%238A6A1E' stroke-width='1.5'/><circle cx='50' cy='50' r='27.5' fill='none' stroke='%238A6A1E' stroke-width='1.2'/><circle cx='50' cy='11' r='4.5' fill='%23C53030' stroke='%238A6A1E' stroke-width='1.2'/><circle cx='50' cy='89' r='4.5' fill='%23C53030' stroke='%238A6A1E' stroke-width='1.2'/></svg>") center/contain no-repeat; 
+      margin: 0 3px; 
       vertical-align: middle;
     }
     /* Number is nudged up (-0.3em) because Amiri digits sit low; smaller for 2 and 3 digits */
@@ -640,10 +653,10 @@
     .quran-ayah-end.len3 { font-size: 0.58rem; }
   /* Core Dark Mode Colors */
   body.dark-mode {
-    --bg: #121212;
-    --card-bg: #1E1E1E;
-    --text: #F7F3EA;
-    --primary: #4CAF50;
+    --bg: #0F1516;
+    --card-bg: #172022;
+    --text: #F0EDE6;
+    --primary: #2F9E9B;
   }
   
   /* Force elements to use dark colors */
@@ -768,10 +781,10 @@
   }
   body.dark-mode .level-title {
     background: var(--card-bg) !important;
-    color: #8FD9A8 !important;
-    box-shadow: inset 0 0 0 1px #333;
+    color: #6FD6CE !important;
+    box-shadow: inset 0 0 0 1px #263638;
   }
-  body.dark-mode .tajweed-btn.selected { border-color: #4CAF50; }
+  body.dark-mode .tajweed-btn.selected { border-color: #2F9E9B; }
   body.dark-mode .lesson-card,
   body.dark-mode .lesson-card .lesson-title { color: var(--text); }
 
@@ -781,16 +794,16 @@
 
   /* ================= SIRA QURAN UI UPGRADE ================= */
 
-  /* 1. Compact Single-Row Header */
+  /* 1. Compact Single-Row Editorial Header */
   header {
-    background: rgba(255,255,255,0.85);
+    background: rgba(246, 244, 238, 0.90);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid rgba(0,0,0,0.06);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(17, 74, 77, 0.08);
+    box-shadow: 0 2px 10px rgba(17, 74, 77, 0.03);
     position: sticky;
     top: 0;
     z-index: 50;
@@ -817,7 +830,7 @@
     color: var(--primary-dark);
     letter-spacing: -0.02em;
     cursor: pointer;
-    font-size: 1.05rem !important;
+    font-size: 0.98rem !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -828,48 +841,109 @@
     gap: 6px;
     flex-shrink: 0;
   }
+  .header-stats-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(184, 134, 53, 0.12);
+    border: 1px solid rgba(184, 134, 53, 0.28);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
   .xp-badge {
     border-radius: 999px;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     transition: transform 0.2s ease;
-    background: linear-gradient(135deg, #D4A94A, #C89B3C) !important;
-    color: #FFFFFF !important;
+    background: transparent !important;
+    color: #8A611C !important;
     border: none !important;
-    padding: 5px 10px !important;
+    padding: 0 !important;
     font-size: 0.78rem !important;
-    box-shadow: 0 2px 6px rgba(200, 155, 60, 0.3) !important;
+    box-shadow: none !important;
+  }
+  .xp-badge svg, .header-streak-pill svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .header-stats-sep {
+    width: 1px;
+    height: 13px;
+    background: rgba(184, 134, 53, 0.35);
+    flex-shrink: 0;
   }
   .header-streak-pill {
     display: inline-flex;
     align-items: center;
     gap: 3px;
     font-weight: 800;
-    font-size: 0.85rem;
-    color: var(--text);
-    padding: 4px 6px;
+    font-size: 0.8rem;
+    color: var(--primary-dark);
+    padding: 0;
+  }
+  .header-streak-pill svg {
+    color: #C45B28;
   }
   .theme-toggle-btn, .sound-toggle-btn {
-    padding: 4px !important;
-    font-size: 1.1rem !important;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(17, 74, 77, 0.07) !important;
+    color: var(--primary-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    font-size: 0 !important;
+    opacity: 0.9 !important;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .theme-toggle-btn svg, .sound-toggle-btn svg {
+    width: 17px;
+    height: 17px;
+    display: block;
+  }
+  .theme-toggle-btn:active, .sound-toggle-btn:active {
+    transform: scale(0.92);
   }
 
-  /* 2. Mascot Companion Row (Larger 100px Circular Avatar + Speech Bubble) */
+  /* 2. Hero Greeting Band (Larger 92px Mascot + Clean Calm Card, No Tail) */
+  .home-hero-band {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, rgba(17, 74, 77, 0.07) 0%, rgba(184, 134, 53, 0.07) 65%, rgba(255, 255, 255, 0.55) 100%);
+    border: 1px solid rgba(17, 74, 77, 0.10);
+    border-radius: 22px;
+    padding: 14px 15px;
+    margin-bottom: 14px;
+  }
+  .hero-arch-motif {
+    position: absolute;
+    right: -10px;
+    bottom: -14px;
+    width: 112px;
+    height: 112px;
+    color: rgba(17, 74, 77, 0.06);
+    pointer-events: none;
+  }
   .mascot-companion-row {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 14px;
+    margin-bottom: 0;
   }
   .mascot-avatar-wrap {
-    width: 98px;
-    height: 98px;
-    border-radius: 50%; /* Change to 22px if you prefer the rounded square */
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
     padding: 3px;
-    background: linear-gradient(145deg, #E3C16F, #C89B3C);
-    box-shadow: 0 6px 16px rgba(200, 155, 60, 0.25);
+    background: linear-gradient(145deg, #D9B467, #B88635);
+    box-shadow: 0 6px 18px rgba(17, 74, 77, 0.12);
     flex-shrink: 0;
     overflow: hidden;
   }
@@ -877,144 +951,399 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 50%; /* Match 19px if using rounded square */
+    border-radius: 50%;
     display: block;
+    background: #F6F4EE;
   }
-  .mascot-speech-bubble {
+  .hero-greeting-content {
     flex: 1;
-    background: var(--card-bg);
-    border-radius: 18px;
-    padding: 14px 16px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-    border: 1px solid rgba(200, 155, 60, 0.22);
-    position: relative;
+    min-width: 0;
+    text-align: left;
   }
-  .mascot-speech-bubble::before {
-    content: '';
-    position: absolute;
-    left: -7px;
-    top: 50%;
-    transform: translateY(-50%) rotate(45deg);
-    width: 14px;
-    height: 14px;
-    background: var(--card-bg);
-    border-left: 1px solid rgba(200, 155, 60, 0.22);
-    border-bottom: 1px solid rgba(200, 155, 60, 0.22);
+  .hero-greeting-card {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(17, 74, 77, 0.09);
+    border-radius: 16px;
+    padding: 10px 13px;
+    box-shadow: 0 3px 10px rgba(17, 74, 77, 0.04);
   }
-  .speech-prompt {
-    font-weight: 800;
-    font-size: 1.02rem;
-    color: var(--text);
-    margin: 0 0 4px 0;
-  }
-  .speech-greeting {
-    font-size: 0.88rem;
-    color: #5C5C56;
-    margin: 0;
-    font-weight: 700;
-  }
-  .speech-greeting .ar {
+  .hero-greeting-ar {
     font-family: var(--font-arabic);
-    font-size: 1.08rem;
+    font-size: 1.24rem;
+    line-height: 1.25;
     color: var(--primary-dark);
+    font-weight: 700;
+    margin: 0;
+  }
+  .hero-greeting-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .hero-greeting-name-row svg {
+    width: 15px;
+    height: 15px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .hero-greeting-name-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hero-greeting-sub {
+    margin: 8px 2px 0 2px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #556465;
+    line-height: 1.4;
   }
 
-  /* 3. "Next Up" Hero Card (Star of the Screen) */
+  /* 3. "Continue Learning" Hero Focus Card */
   .next-up-card {
     background: var(--card-bg);
-    border-radius: 22px;
-    padding: 20px;
+    border-radius: 20px;
+    overflow: hidden;
     margin-bottom: 14px;
-    border: 2px solid var(--primary);
-    box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.25), 0 8px 22px rgba(27, 94, 58, 0.08);
+    border: 1px solid rgba(17, 74, 77, 0.13);
+    box-shadow: 0 8px 24px rgba(17, 74, 77, 0.06);
+  }
+  .next-up-banner {
+    background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary) 100%);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #FFFFFF;
+  }
+  .next-up-banner-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    min-width: 0;
+  }
+  .next-up-banner-left svg {
+    width: 17px;
+    height: 17px;
+    color: #EBD49E;
+    flex-shrink: 0;
+  }
+  .next-up-status-pill {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #FFFDF8;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .next-up-body {
+    padding: 16px;
   }
   .next-up-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 12px;
     margin-bottom: 12px;
   }
   .next-up-kicker {
-    font-size: 0.78rem;
+    font-size: 0.73rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #6B7280;
-    margin-bottom: 2px;
+    letter-spacing: 0.05em;
+    color: #6B7B7C;
+    margin-bottom: 3px;
   }
   .next-up-title {
     margin: 0;
-    font-size: 1.28rem;
+    font-size: 1.18rem;
     font-weight: 800;
     color: var(--text);
     line-height: 1.3;
   }
-  .next-up-arabic-mark {
+  .next-up-tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: linear-gradient(155deg, #FBF7EC, #F3EAD2);
+    border: 1px solid rgba(184, 134, 53, 0.30);
+    box-shadow: 0 3px 8px rgba(184, 134, 53, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--primary-dark);
+  }
+  .next-up-tile .ar-glyph {
     font-family: var(--font-arabic);
-    font-size: 2.6rem;
+    font-size: 2rem;
     line-height: 1;
     color: var(--primary-dark);
-    flex-shrink: 0;
+  }
+  .next-up-tile svg {
+    width: 28px;
+    height: 28px;
+    color: var(--primary-dark);
   }
   .next-up-card .progress-bar-bg {
-    height: 10px;
+    height: 9px;
     border-radius: 999px;
-    background: #EFE9D8;
-    margin-top: 4px;
+    background: #EAE6DC;
+    margin-top: 2px;
+    box-shadow: none;
   }
   .next-up-card .progress-bar-fill {
     background: linear-gradient(90deg, var(--primary-dark), var(--primary) 75%, var(--gold));
     box-shadow: none;
   }
   .next-up-meta {
-    margin: 8px 0 16px 0;
-    font-size: 0.85rem;
+    margin: 8px 0 14px 0;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: #5C5C56;
+    color: #556465;
   }
   .next-up-card .continue-btn {
     margin-top: 0;
     background: var(--primary-dark);
     color: #FFFFFF;
-    border-radius: 14px;
-    padding: 14px;
-    font-size: 1rem;
-    box-shadow: 0 4px 0 #124228;
+    border-radius: 13px;
+    padding: 13px 16px;
+    font-size: 0.96rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(17, 74, 77, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    transition: background 0.15s ease, transform 0.12s ease;
+  }
+  .next-up-card .continue-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
   }
   .next-up-card .continue-btn:hover {
     background: var(--primary);
+  }
+  .next-up-card .continue-btn:active {
+    transform: translateY(1px);
   }
   .next-up-card .continue-btn .continue-sub {
     display: none;
   }
 
-  /* 4. Single-Line High-Contrast Stats Row */
+  /* 4. Today's Learning Goal Card */
+  .daily-goal-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(17, 74, 77, 0.11);
+    border-radius: 18px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 14px rgba(17, 74, 77, 0.04);
+  }
+  .daily-goal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .daily-goal-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+  .daily-goal-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: rgba(27, 107, 110, 0.10);
+    border: 1px solid rgba(27, 107, 110, 0.16);
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .daily-goal-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .daily-goal-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .daily-goal-sub {
+    margin: 2px 0 0 0;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: #5E6E6F;
+  }
+  .daily-goal-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .daily-goal-pill {
+    display: inline-block;
+    background: var(--primary-dark);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .daily-goal-pill.done {
+    background: var(--gold);
+  }
+  .daily-goal-status {
+    margin-top: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #6B7B7C;
+  }
+  .daily-goal-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 13px;
+    padding: 0 8px;
+  }
+  .daily-goal-track::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    background: #E5E0D5;
+    border-radius: 999px;
+  }
+  .daily-goal-track-fill {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    height: 3px;
+    width: 0%;
+    max-width: calc(100% - 40px);
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+  .daily-goal-node {
+    position: relative;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #F6F4EE;
+    border: 2px solid #D5CFC2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #8A9494;
+    transition: all 0.25s ease;
+  }
+  .daily-goal-node.done {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(17, 74, 77, 0.24);
+  }
+  .daily-goal-node svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* 5. Quiet Academic Stats Strip */
   .stats-inline-row {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin: 14px 0 22px 0;
-    font-size: 0.94rem;
+    margin: 6px 0 18px 0;
+    padding: 8px 12px;
+    background: rgba(17, 74, 77, 0.04);
+    border: 1px solid rgba(17, 74, 77, 0.08);
+    border-radius: 14px;
+    font-size: 0.84rem;
     font-weight: 800;
-    color: #1F2421;
+    color: var(--text);
+  }
+  .stats-inline-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .stats-inline-item svg {
+    width: 15px;
+    height: 15px;
+    color: var(--primary);
+    flex-shrink: 0;
   }
   .stats-inline-row .dot-sep {
-    color: #B5AD99;
+    color: #B9B2A3;
     font-weight: 900;
   }
 
-  /* 5. Horizontally Scrollable Badges Row */
+  /* 6. Labeled Achievements Strip */
   .badges-section {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
+  }
+  .section-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 2px 10px 2px;
+  }
+  .section-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .section-title-wrap svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+    flex-shrink: 0;
   }
   .section-heading {
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 800;
     color: var(--text);
-    margin: 0 0 10px 2px;
+    margin: 0;
+  }
+  .section-link-btn {
+    background: none;
+    border: none;
+    padding: 4px 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
   }
   .home-badges-row {
     display: flex !important;
@@ -1022,30 +1351,91 @@
     flex-wrap: nowrap !important;
     overflow-x: auto;
     gap: 12px !important;
-    padding: 4px 2px 8px 2px;
+    padding: 4px 2px 6px 2px;
     margin: 0 !important;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
   .home-badges-row::-webkit-scrollbar { display: none; }
-  .home-badge {
-    width: 56px !important;
-    height: 56px !important;
+  .home-badge-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 66px;
     flex-shrink: 0;
-    font-size: 1.65rem !important;
-    background: linear-gradient(160deg, #FFF6E0, #FBEBC0);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+  }
+  .home-badge {
+    width: 54px !important;
+    height: 54px !important;
+    flex-shrink: 0;
+    font-size: 1.5rem !important;
+    background: linear-gradient(160deg, #FBF6E8, #F2E4BE);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 3px 8px rgba(200,155,60,0.25);
-    cursor: pointer;
-    border: 2px solid rgba(200, 155, 60, 0.35);
+    box-shadow: 0 3px 10px rgba(184, 134, 53, 0.18);
+    border: 1.5px solid rgba(184, 134, 53, 0.42);
     transition: transform 0.15s ease;
   }
-  .home-badge:active { transform: scale(0.92); }
+  .home-badge-item:active .home-badge { transform: scale(0.92); }
+  .home-badge-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #465354;
+    line-height: 1.2;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
 
-  /* 6. Lessons Page: Prominent YouTube Pill Button */
+  /* 7. Calm Quote Banner */
+  .home-quote-banner {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #114A4D 0%, #0C3537 100%);
+    color: #F7F4EC;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 20px rgba(17, 74, 77, 0.14);
+  }
+  .home-quote-motif {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(235, 212, 158, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #EBD49E;
+  }
+  .home-quote-motif svg {
+    width: 24px;
+    height: 24px;
+  }
+  .home-quote-text {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.5;
+    font-style: italic;
+    color: rgba(255, 253, 248, 0.94);
+  }
+
+  /* 8. Lessons Page: Prominent YouTube Pill Button */
   .level-video-btn {
     background: #FAF5E8 !important;
     color: #B91C1C !important;
@@ -1072,7 +1462,7 @@
     font-size: 0.55rem;
   }
 
-  /* 7. Profile ("You") Page Redesign */
+  /* 9. Profile ("You") Page Redesign */
   .profile-hero-card {
     display: flex;
     align-items: center;
@@ -1081,15 +1471,15 @@
     border-radius: 20px;
     padding: 16px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(231, 223, 197, 0.7);
+    box-shadow: 0 4px 14px rgba(17, 74, 77, 0.05);
+    border: 1px solid rgba(17, 74, 77, 0.11);
   }
   .profile-avatar-sq {
     width: 74px;
     height: 74px;
     border-radius: 18px;
     padding: 3px;
-    background: linear-gradient(145deg, #E3C16F, #C89B3C);
+    background: linear-gradient(145deg, #D9B467, #B88635);
     flex-shrink: 0;
   }
   .profile-avatar-sq img {
@@ -1112,7 +1502,7 @@
   .profile-info p {
     margin: 0 0 10px 0;
     font-size: 0.82rem;
-    color: #777;
+    color: #6B7B7C;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -1122,7 +1512,7 @@
     flex-wrap: wrap;
   }
   .profile-pill-gold {
-    background: #C89B3C;
+    background: #B88635;
     color: #FFF;
     padding: 4px 10px;
     border-radius: 999px;
@@ -1130,8 +1520,8 @@
     font-weight: 800;
   }
   .profile-pill-green {
-    background: #D8EFE0;
-    color: #1B5E3A;
+    background: #E3F1EF;
+    color: #114A4D;
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 0.76rem;
@@ -1144,8 +1534,8 @@
     border-radius: 18px;
     padding: 14px 16px;
     margin-bottom: 18px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(231, 223, 197, 0.7);
+    box-shadow: 0 4px 12px rgba(17, 74, 77, 0.04);
+    border: 1px solid rgba(17, 74, 77, 0.11);
   }
   .reminder-top {
     display: flex;
@@ -1165,7 +1555,7 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: #F3EFE6;
+    background: #EEF2F1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1179,8 +1569,8 @@
     gap: 8px;
   }
   .reminder-time-input {
-    background: #F3EFE6;
-    border: 1px solid #E5DEC9;
+    background: #F6F4EE;
+    border: 1px solid #DFDAD0;
     border-radius: 10px;
     padding: 5px 8px;
     font-weight: 800;
@@ -1198,7 +1588,7 @@
   .toggle-slider {
     position: absolute;
     inset: 0;
-    background: #D1D5DB;
+    background: #CBD5D5;
     border-radius: 999px;
     cursor: pointer;
     transition: 0.2s;
@@ -1223,15 +1613,15 @@
     background: var(--card-bg);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-    border: 1px solid rgba(231, 223, 197, 0.7);
+    box-shadow: 0 4px 12px rgba(17, 74, 77, 0.04);
+    border: 1px solid rgba(17, 74, 77, 0.11);
     margin-bottom: 20px;
   }
   .settings-row {
     width: 100%;
     background: none;
     border: none;
-    border-bottom: 1px solid #F0EAE0;
+    border-bottom: 1px solid #EFECE4;
     padding: 15px 16px;
     display: flex;
     align-items: center;
@@ -1243,7 +1633,7 @@
     text-align: left;
   }
   .settings-row:last-child { border-bottom: none; }
-  .settings-row:active { background: rgba(0, 0, 0, 0.03); }
+  .settings-row:active { background: rgba(17, 74, 77, 0.04); }
   .settings-row-left {
     display: flex;
     align-items: center;
@@ -1252,14 +1642,14 @@
   .settings-row-left svg {
     width: 20px;
     height: 20px;
-    color: #6B7280;
+    color: #5E6E6F;
     flex-shrink: 0;
   }
-  .settings-row .chev { color: #9CA3AF; font-size: 1.1rem; }
-  .settings-row.danger { color: #DC2626; }
-  .settings-row.danger svg { color: #DC2626; }
+  .settings-row .chev { color: #94A3A4; font-size: 1.1rem; }
+  .settings-row.danger { color: #C53030; }
+  .settings-row.danger svg { color: #C53030; }
 
-  /* 8. Bottom Nav SVG Icons */
+  /* 10. Bottom Nav SVG Icons */
   .bottom-nav-btn svg {
     width: 22px;
     height: 22px;
@@ -1268,42 +1658,92 @@
     transition: transform 0.15s ease;
   }
   .bottom-nav-btn.active svg {
-    transform: scale(1.1);
+    transform: scale(1.08);
   }
 
-  /* 9. Dark Mode Support for All New Elements & Quran Tab */
+  /* 11. Dark Mode Support for All New Elements & Quran Tab */
+  body.dark-mode .bottom-nav-btn.active {
+    color: #6FD6CE;
+    background: rgba(47, 158, 155, 0.16);
+  }
   body.dark-mode .header-brand svg,
-  body.dark-mode .next-up-arabic-mark,
-  body.dark-mode .speech-greeting .ar { color: #6EE7B7; }
-  body.dark-mode .mascot-speech-bubble,
-  body.dark-mode .mascot-speech-bubble::before,
+  body.dark-mode .hero-greeting-ar,
+  body.dark-mode .next-up-tile .ar-glyph,
+  body.dark-mode .next-up-tile svg,
+  body.dark-mode .section-link-btn { color: #6FD6CE; }
+  body.dark-mode .header-stats-pill {
+    background: rgba(212, 164, 76, 0.14);
+    border-color: rgba(212, 164, 76, 0.28);
+  }
+  body.dark-mode .xp-badge { color: #E5BA6B !important; }
+  body.dark-mode .header-streak-pill { color: var(--text); }
+  body.dark-mode .theme-toggle-btn, body.dark-mode .sound-toggle-btn {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08) !important;
+  }
+  body.dark-mode .home-hero-band {
+    background: linear-gradient(135deg, rgba(47, 158, 155, 0.14) 0%, rgba(212, 164, 76, 0.08) 65%, rgba(23, 32, 34, 0.9) 100%);
+    border-color: #253437;
+  }
+  body.dark-mode .hero-greeting-card {
+    background: rgba(23, 32, 34, 0.88);
+    border-color: #28393C;
+  }
+  body.dark-mode .hero-greeting-sub,
+  body.dark-mode .daily-goal-sub,
+  body.dark-mode .daily-goal-status,
+  body.dark-mode .home-badge-label,
+  body.dark-mode .next-up-kicker { color: #A6B3B4; }
   body.dark-mode .next-up-card,
+  body.dark-mode .daily-goal-card,
   body.dark-mode .profile-hero-card,
   body.dark-mode .reminder-row-card,
   body.dark-mode .settings-list-card,
   body.dark-mode .quran-surah-item,
   body.dark-mode .quran-reader-content {
     background: var(--card-bg) !important;
-    border-color: #333 !important;
+    border-color: #263538 !important;
     color: var(--text) !important;
   }
-  body.dark-mode .stats-inline-row,
+  body.dark-mode .next-up-tile {
+    background: #1E2B2D;
+    border-color: rgba(212, 164, 76, 0.30);
+  }
+  body.dark-mode .next-up-card .progress-bar-bg { background: #233133; }
+  body.dark-mode .daily-goal-icon {
+    background: rgba(47, 158, 155, 0.16);
+    border-color: rgba(47, 158, 155, 0.25);
+    color: #6FD6CE;
+  }
+  body.dark-mode .daily-goal-track::before { background: #28383A; }
+  body.dark-mode .daily-goal-node { background: #1D282A; border-color: #34474A; color: #8A9A9B; }
+  body.dark-mode .stats-inline-row {
+    background: rgba(47, 158, 155, 0.08);
+    border-color: #263538;
+    color: var(--text) !important;
+  }
+  body.dark-mode .stats-inline-item svg { color: #6FD6CE; }
+  body.dark-mode .profile-pill-green { background: rgba(47, 158, 155, 0.22); color: #6FD6CE; }
   body.dark-mode .header-streak-pill,
   body.dark-mode .settings-row,
   body.dark-mode .quran-surah-name-en { color: var(--text) !important; }
-  body.dark-mode .speech-greeting,
   body.dark-mode .next-up-meta,
-  body.dark-mode .quran-surah-meta { color: #A8A29E; }
-  body.dark-mode .settings-row { border-bottom-color: #2C2C2C; }
+  body.dark-mode .quran-surah-meta { color: #9DA9AA; }
+  body.dark-mode .settings-row { border-bottom-color: #233133; }
   body.dark-mode .reminder-bell,
   body.dark-mode .reminder-time-input,
-  body.dark-mode #quran-search { background: #2A2A2A !important; border-color: #3A3A3A !important; color: var(--text) !important; }
+  body.dark-mode #quran-search { background: #202D2F !important; border-color: #304245 !important; color: var(--text) !important; }
   body.dark-mode .quran-surah-name-ar,
   body.dark-mode .quran-reader-content .basmalah,
-  body.dark-mode #quran-reader-title { color: #8FD9A8 !important; }
-  body.dark-mode .quran-continue-card { background: rgba(27, 94, 58, 0.28) !important; border-color: #2E7D4F !important; color: #8FD9A8 !important; }
-  body.dark-mode .quran-verse-num { background: #3A2E1A !important; color: #FCD34D !important; }
-  body.dark-mode .level-video-btn { background: #2A2020 !important; border-color: #4A2828 !important; color: #FCA5A5 !important; }
+  body.dark-mode #quran-reader-title { color: #6FD6CE !important; }
+  body.dark-mode .mushaf-surah-banner { background: #1D2B2D !important; border-color: rgba(212,164,76,0.32) !important; color: #E5BA6B !important; }
+  body.dark-mode .path-start-tag { background: #1D2B2D; color: #6FD6CE; border-color: rgba(111,214,206,0.35); }
+  body.dark-mode .level-title-sub { color: #9DA9AA; }
+  body.dark-mode .path-mascot-badge { background: #1D2B2D; color: #F0EDE6; border-color: rgba(212,164,76,0.35); }
+  body.dark-mode .path-sub-tag.redo { background: rgba(47,158,155,0.20); border-color: rgba(111,214,206,0.35); color: #6FD6CE; }
+  body.dark-mode .quran-continue-card { background: rgba(27, 107, 110, 0.24) !important; border-color: #2F9E9B !important; color: #6FD6CE !important; }
+  body.dark-mode .quran-verse-num { background: #332A19 !important; color: #E8C16F !important; }
+  body.dark-mode .level-video-btn { background: #291E1E !important; border-color: #492A2A !important; color: #FCA5A5 !important; }
   </style>
 </head>
 <body>
@@ -1339,17 +1779,30 @@
   <div id="app-root" style="display:none;">
     <header>
       <div class="header-brand" onclick="showView('student-home')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M2 6s4-2 10 2c6-4 10-2 10-2v12s-4-2-10 2c-6-4-10-2-10-2V6z"/>
           <path d="M12 8v12"/>
         </svg>
         <h1>Sira Quran Academy</h1>
       </div>
       <div class="header-actions">
-        <div class="xp-badge" id="xp-badge">⚡ <span id="total-xp">0</span> XP</div>
-        <span class="header-streak-pill">🔥 <span id="header-streak-num">0</span></span>
-        <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="የገጽታ ቀለም" aria-label="የገጽታ ቀለም">🌙</button>
-        <button id="sound-toggle-btn" class="sound-toggle-btn" onclick="toggleSound()" title="ድምጽ" aria-label="ድምጽ">🔊</button>
+        <div class="header-stats-pill">
+          <div class="xp-badge" id="xp-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            <span id="total-xp">0</span> XP
+          </div>
+          <span class="header-stats-sep" aria-hidden="true"></span>
+          <span class="header-streak-pill" title="Streak">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.3 3.4-1.7 5.2-3 6.9-1.3 1.7-2 3.3-2 5.1 0 3.3 2.7 6 6 6s6-2.7 6-6c0-4.4-3.1-7.8-7-12zm0 15.5c-1.4 0-2.5-1.1-2.5-2.5 0-1.1.6-2 1.6-3 .4 1 .9 1.6 1.8 2 .8.3 1.6 1 1.6 2 0 1.4-1.1 2.5-2.5 2.5z"/></svg>
+            <span id="header-streak-num">0</span>
+          </span>
+        </div>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" title="የገጽታ ቀለም" aria-label="የገጽታ ቀለም">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="sound-toggle-btn" class="sound-toggle-btn" onclick="toggleSound()" title="ድምጽ" aria-label="ድምጽ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
         <!-- Kept hidden so existing JS role checks never error; visible in the "You" tab -->
         <span id="user-email-label" style="display:none !important;"></span>
         <button id="teacher-mode-btn" style="display:none !important;" onclick="showView('teacher-view')"></button>
@@ -1370,50 +1823,123 @@
           <div class="btn">ይቀላቀሉ</div>
         </div>
 
-        <!-- Compact Mascot Companion Row -->
-        <div class="mascot-companion-row">
-          <div class="mascot-avatar-wrap">
-            <img id="mascot-img" class="mascot-img" alt="mascot">
-          </div>
-          <div class="mascot-speech-bubble">
-            <p class="speech-prompt">ዛሬ ለትምህርት ዝግጁ ነዎት?</p>
-            <p class="speech-greeting"><span class="ar">السلام عليكم</span> · <span id="hero-name"></span></p>
-          </div>
-        </div>
-
-        <!-- Star of the Screen: Next Up Card -->
-        <div class="next-up-card">
-          <div class="next-up-top">
-            <div>
-              <div class="next-up-kicker">ቀጣይ ትምህርት · Next Up</div>
-              <h2 class="next-up-title" id="next-up-title">ትምህርትዎን ይቀጥሉ</h2>
+        <!-- Calm Atmospheric Hero Greeting Band -->
+        <div class="home-hero-band">
+          <svg class="hero-arch-motif" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M20 115V56C20 34 60 12 60 12s40 22 40 44v59"/>
+            <path d="M35 115V62c0-15 25-30 25-30s25 15 25 30v53"/>
+            <circle cx="60" cy="48" r="10"/>
+          </svg>
+          <div class="mascot-companion-row">
+            <div class="mascot-avatar-wrap">
+              <img id="mascot-img" class="mascot-img" alt="mascot">
             </div>
-            <div class="next-up-arabic-mark">ح</div>
+            <div class="hero-greeting-content">
+              <div class="hero-greeting-card">
+                <p class="hero-greeting-ar">السلام عليكم</p>
+                <div class="hero-greeting-name-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                  <span id="hero-name"></span>
+                </div>
+              </div>
+              <p class="hero-greeting-sub">ቀጥሉበት! እያንዳንዱ ፊደል ወደ ቁርኣን ያቀርብዎታል።</p>
+            </div>
           </div>
-          <div class="progress-bar-bg">
-            <div id="overall-progress" class="progress-bar-fill"></div>
-          </div>
-          <p id="progress-text" class="next-up-meta">0 / 0 ትምህርቶች ተጠናቅቀዋል</p>
-          <button id="continue-btn" class="btn continue-btn" style="display:none;">
-            <span id="continue-btn-label">ትምህርት ቀጥል</span>
-            <span class="continue-sub" id="continue-btn-sub"></span>
-          </button>
         </div>
 
-        <!-- Condensed High-Contrast Single-Line Stats -->
+        <!-- Star of the Screen: Continue Learning Focus Card -->
+        <div class="next-up-card">
+          <div class="next-up-banner">
+            <div class="next-up-banner-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6s4-2 10 2c6-4 10-2 10-2v12s-4-2-10 2c-6-4-10-2-10-2V6z"/><path d="M12 8v12"/></svg>
+              <span>ትምህርትዎን ይቀጥሉ</span>
+            </div>
+            <span class="next-up-status-pill" id="next-up-status-pill">አዲስ ጉዞ</span>
+          </div>
+          <div class="next-up-body">
+            <div class="next-up-top">
+              <div>
+                <div class="next-up-kicker">ቀጣይ ትምህርት · Next Up</div>
+                <h2 class="next-up-title" id="next-up-title">ትምህርትዎን ይቀጥሉ</h2>
+              </div>
+              <div class="next-up-tile" id="next-up-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6s4-2 10 2c6-4 10-2 10-2v12s-4-2-10 2c-6-4-10-2-10-2V6z"/><path d="M12 8v12"/></svg>
+              </div>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="overall-progress" class="progress-bar-fill"></div>
+            </div>
+            <p id="progress-text" class="next-up-meta">0 / 0 ትምህርቶች ተጠናቅቀዋል</p>
+            <button id="continue-btn" class="btn continue-btn" style="display:none;">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <span id="continue-btn-label">ትምህርት ቀጥል</span>
+              <span class="continue-sub" id="continue-btn-sub"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Today's Learning Goal Card -->
+        <div class="daily-goal-card" id="daily-goal-card">
+          <div class="daily-goal-top">
+            <div class="daily-goal-left">
+              <div class="daily-goal-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <h3 class="daily-goal-title">የዛሬ የትምህርት ግብ</h3>
+                <p class="daily-goal-sub">ዛሬ 3 ትምህርቶችን ያጠናቅቁ</p>
+              </div>
+            </div>
+            <div class="daily-goal-right">
+              <span class="daily-goal-pill" id="daily-goal-pill">0 / 3</span>
+              <div class="daily-goal-status" id="daily-goal-status">ቀጥሉበት!</div>
+            </div>
+          </div>
+          <div class="daily-goal-track" id="daily-goal-track">
+            <div class="daily-goal-track-fill" id="daily-goal-track-fill"></div>
+            <span class="daily-goal-node" data-step="1">1</span>
+            <span class="daily-goal-node" data-step="2">2</span>
+            <span class="daily-goal-node" data-step="3">3</span>
+          </div>
+        </div>
+
+        <!-- Quiet Academic Stats Strip -->
         <div class="stats-inline-row">
-          <span>🔥 <span id="home-streak-num">0</span> ቀን</span>
+          <span class="stats-inline-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.3 3.4-1.7 5.2-3 6.9-1.3 1.7-2 3.3-2 5.1 0 3.3 2.7 6 6 6s6-2.7 6-6c0-4.4-3.1-7.8-7-12z"/></svg>
+            <span id="home-streak-num">0</span> ቀን
+          </span>
           <span class="dot-sep">·</span>
-          <span>⚡ <span id="home-xp-num">0</span> XP</span>
+          <span class="stats-inline-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 4 14 10 14 9 22 20 10 14 10 13 2"/></svg>
+            <span id="home-xp-num">0</span> XP
+          </span>
           <span class="dot-sep">·</span>
-          <span>📚 <span id="home-lessons-num">0</span>/<span id="home-total-lessons-num">0</span> ትምህርቶች</span>
+          <span class="stats-inline-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span id="home-lessons-num">0</span>/<span id="home-total-lessons-num">0</span> ትምህርቶች
+          </span>
           <span id="home-checkpoints-num" style="display:none;">0</span>
         </div>
 
-        <!-- Horizontally Scrollable Badges -->
+        <!-- Labeled Achievements Strip -->
         <div class="badges-section" id="home-badges-section" style="display:none;">
-          <h3 class="section-heading">🏅 ስኬቶች</h3>
+          <div class="section-header-row">
+            <div class="section-title-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+              <h3 class="section-heading">ስኬቶችዎ</h3>
+            </div>
+            <button type="button" class="section-link-btn" onclick="openAllAchievements()">ሁሉንም →</button>
+          </div>
           <div class="home-badges-row" id="home-badges-row"></div>
+        </div>
+
+        <!-- Calm Scholarly Quote Banner -->
+        <div class="home-quote-banner">
+          <div class="home-quote-motif" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M17 4v4"/><path d="M15 6h4"/></svg>
+          </div>
+          <p class="home-quote-text">“በየቀኑ የሚወሰድ ትንሽ እርምጃ ወደ ታላቅ ውጤት ያደርሳል።”</p>
         </div>
 
         <div id="home-extras-wrap"></div>
@@ -1437,7 +1963,7 @@
           <div style="font-size:2.2rem;">🔒</div>
           <h3 style="margin-top:4px;">ገና አልተከፈተም</h3>
           <p style="font-weight:normal;">ቁርኣን ገጽ ለማንበብ ሁሉንም ትምህርቶች መጨረስ እና የመጨረሻውን ፈተና ማለፍ አለብዎት።</p>
-          <div id="quran-locked-progress" style="margin-top:10px; font-weight:700; color:#1B5E3A;"></div>
+          <div id="quran-locked-progress" style="margin-top:10px; font-weight:700; color:var(--primary-dark);"></div>
           <button class="btn" style="margin-top:12px;" onclick="navGoLessons()">ወደ ትምህርቶች ይመለሱ</button>
         </div>
         <div id="quran-unlocked-content" style="display:none;">
@@ -1623,7 +2149,7 @@
             <span style="font-weight:800; font-size:1.1rem; color:#4B5563; min-width: 20px; text-align:center;" id="quran-page-num-label">1</span>
             <button class="btn-icon sm" onclick="teacherChangePage(1)">→</button>
             <div class="v-divider"></div>
-            <button id="mushaf-btn" class="btn-icon sm" onclick="toggleMushafMode()" title="ምስል / ጽሑፍ ቀይር" aria-label="ምስል / ጽሑፍ ቀይር" style="background:#E8F5E9; color:#1B5E3A; box-shadow: 0 3px 0 #A5D6A7;">📖</button>
+            <button id="mushaf-btn" class="btn-icon sm" onclick="toggleMushafMode()" title="ምስል / ጽሑፍ ቀይር" aria-label="ምስል / ጽሑፍ ቀይር" style="background:#E3F1EF; color:var(--primary-dark); box-shadow: 0 2px 0 #B6D7D5;">📖</button>
             <div class="v-divider"></div>
             <div class="dock-timer"><span class="live-dot"></span><span id="quran-session-timer" class="session-timer-text">00:00</span></div>
           </div>
@@ -2720,7 +3246,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
 
       // The Clickable Surah Title Badge (clickable for the teacher only)
       let html = `
-        <div ${liveSessionState.isTeacher ? 'onclick="promptPageChange()"' : ''} style="text-align:center; font-family:var(--font-arabic); font-size:1.4rem; color:var(--primary-dark); margin: 0 auto 12px auto; padding: 6px 16px; background: linear-gradient(135deg, #fffdf5, #fbf3de); border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #ecdfb8; display:inline-block; cursor:${liveSessionState.isTeacher ? 'pointer' : 'default'}; font-weight:bold;">
+        <div ${liveSessionState.isTeacher ? 'onclick="promptPageChange()"' : ''} style="text-align:center; font-family:'Amiri Quran', 'Amiri', serif; font-size:1.4rem; color:var(--primary-dark); margin: 0 auto 12px auto; padding: 6px 16px; background: linear-gradient(135deg, #FBF6E8, #F4E9C9); border-radius: 16px; box-shadow: 0 4px 12px rgba(17,74,77,0.06); border: 1px solid #D9C38C; display:inline-block; cursor:${liveSessionState.isTeacher ? 'pointer' : 'default'}; font-weight:400;">
           ${firstSurah}${liveSessionState.isTeacher ? ' ▾' : ''} <span style="font-size:1rem; opacity:0.8; margin-right:8px;">(ገጽ ${liveSessionState.page})</span>
         </div>
       `;
@@ -3495,14 +4021,15 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       const s = quranData.surahs[currentSurahNum - 1];
       document.getElementById('quran-reader-title').innerText = `${s.number}. ${s.name} (${s.nameArabic})`;
       const needsBasmalah = s.number !== 1 && s.number !== 9;
+      const surahBannerHtml = `<div class="mushaf-surah-banner">سُورَةُ ${escHtml(s.nameArabic)}</div>`;
       const basmalahHtml = needsBasmalah
         ? `<span class="basmalah">${escHtml(quranData.surahs[0].verses[0])}</span>`
         : '';
       const versesHtml = s.verses.map((v, i) =>
-        `${escHtml(v)}<span class="quran-verse-num">${i + 1}</span> `
+        `${escHtml(v)}<span class="quran-ayah-end len${String(i + 1).length}"><span class="n">${toArabicDigits(i + 1)}</span></span> `
       ).join('');
-      document.getElementById('quran-reader-content').innerHTML = basmalahHtml + versesHtml;
-      document.getElementById('quran-reader-content').style.fontSize = (1.1 + quranFontStep * 0.15) + 'rem';
+      document.getElementById('quran-reader-content').innerHTML = surahBannerHtml + basmalahHtml + versesHtml;
+      document.getElementById('quran-reader-content').style.fontSize = (1.45 + quranFontStep * 0.16) + 'rem';
       document.getElementById('quran-prev-surah-btn').disabled = s.number === 1;
       document.getElementById('quran-next-surah-btn').disabled = s.number === 114;
       document.getElementById('quran-reader-box').scrollIntoView({ block: 'start' });
@@ -3512,7 +4039,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       quranFontStep = Math.max(-2, Math.min(4, quranFontStep + delta));
       localStorage.setItem('quranFontStep', String(quranFontStep));
       const el = document.getElementById('quran-reader-content');
-      if (el) el.style.fontSize = (1.1 + quranFontStep * 0.15) + 'rem';
+      if (el) el.style.fontSize = (1.45 + quranFontStep * 0.16) + 'rem';
     }
 
 const MASCOT_IMAGES = { boy: {}, girl: {} };
@@ -3761,6 +4288,79 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       return Math.max(10, Math.min(100, stage));
     }
 
+    const DAILY_GOAL_TARGET = 3;
+    const DAILY_GOAL_CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const NEXT_UP_DEFAULT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6s4-2 10 2c6-4 10-2 10-2v12s-4-2-10 2c-6-4-10-2-10-2V6z"/><path d="M12 8v12"/></svg>';
+    const NEXT_UP_DONE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function getLocalDateKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function getDailyGoalCount() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('ll_daily_goal') || 'null');
+        if (raw && raw.date === getLocalDateKey() && typeof raw.count === 'number') return raw.count;
+      } catch (e) {}
+      return 0;
+    }
+
+    function incrementDailyGoal() {
+      const nextCount = getDailyGoalCount() + 1;
+      try {
+        localStorage.setItem('ll_daily_goal', JSON.stringify({ date: getLocalDateKey(), count: nextCount }));
+      } catch (e) {}
+      renderDailyGoal();
+    }
+
+    function renderDailyGoal() {
+      const pill = document.getElementById('daily-goal-pill');
+      const status = document.getElementById('daily-goal-status');
+      const fill = document.getElementById('daily-goal-track-fill');
+      const nodes = document.querySelectorAll('#daily-goal-track .daily-goal-node');
+      if (!pill || !status || !fill) return;
+      const rawCount = getDailyGoalCount();
+      const clamped = Math.min(rawCount, DAILY_GOAL_TARGET);
+      pill.innerText = `${clamped} / ${DAILY_GOAL_TARGET}`;
+      pill.classList.toggle('done', rawCount >= DAILY_GOAL_TARGET);
+      status.innerText = rawCount >= DAILY_GOAL_TARGET
+        ? 'የዛሬ ግብዎ ተሳክቷል!'
+        : (rawCount > 0 ? 'በጥሩ ሁኔታ እየቀጠሉ ነው!' : 'ዛሬ 1ኛውን ትምህርት ይጀምሩ');
+      fill.style.width = clamped <= 1 ? '0%' : (clamped === 2 ? 'calc(50% - 20px)' : 'calc(100% - 40px)');
+      nodes.forEach((node, idx) => {
+        const done = rawCount >= (idx + 1);
+        node.classList.toggle('done', done);
+        node.innerHTML = done ? DAILY_GOAL_CHECK_SVG : String(idx + 1);
+      });
+    }
+
+    function openAllAchievements() {
+      navGoAccount();
+      setTimeout(() => {
+        const el = document.getElementById('account-achievements');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
+    }
+
+    function extractArabicGlyph(lesson) {
+      if (!lesson) return '';
+      if (lesson.title) {
+        const m = String(lesson.title).match(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/);
+        if (m && m[0] && m[0].length <= 6) return m[0];
+      }
+      if (Array.isArray(lesson.items)) {
+        for (const item of lesson.items) {
+          const sym = item && (item.symbol || item.ar || item.letter || '');
+          if (typeof sym === 'string' && !/^https?:|^data:|\.png$|\.jpg$/i.test(sym)) {
+            const m = sym.match(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+/);
+            if (m && m[0] && m[0].length <= 6) return m[0];
+          }
+        }
+      }
+      return '';
+    }
+
     function renderStudentHome() {
       document.getElementById('hero-name').innerText = currentUser.displayName || currentUser.email.split('@')[0];
       document.getElementById('header-streak-num').innerText = userProgress.currentStreak || 0;
@@ -3787,6 +4387,19 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       document.getElementById('overall-progress').style.width = `${progressPct}%`;
       document.getElementById('progress-text').innerText = `${stats.clearedCount} / ${stats.totalLessons} ትምህርቶች ተጠናቅቀዋል`;
 
+      const statusPill = document.getElementById('next-up-status-pill');
+      if (statusPill) {
+        if (stats.totalLessons > 0 && stats.clearedCount >= stats.totalLessons) {
+          statusPill.innerText = 'ተጠናቅቋል!';
+        } else if (progressPct >= 75) {
+          statusPill.innerText = 'ሊጨርሱ ነው!';
+        } else if (stats.clearedCount > 0) {
+          statusPill.innerText = 'መልካም ጉዞ';
+        } else {
+          statusPill.innerText = 'አዲስ ጉዞ';
+        }
+      }
+
       const badgesSection = document.getElementById('home-badges-section');
       const badgesRow = document.getElementById('home-badges-row');
       const earned = (userProgress.achievements || []);
@@ -3794,20 +4407,27 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       badgesRow.innerHTML = earned.map(id => {
         const a = ACHIEVEMENT_DEFS.find(x => x.id === id);
         if (!a) return '';
-        return `<span class="home-badge" title="${escHtml(a.title)}" onclick="showInfoToast('${escHtml(a.icon)}','${escHtml(a.title)}','${escHtml(a.desc || '')}')">${a.icon}</span>`;
+        return `<button type="button" class="home-badge-item" title="${escHtml(a.title)}" onclick="showInfoToast('${escHtml(a.icon)}','${escHtml(a.title)}','${escHtml(a.desc || '')}')"><span class="home-badge">${a.icon}</span><span class="home-badge-label">${escHtml(a.title)}</span></button>`;
       }).join('');
 
       const continueBtn = document.getElementById('continue-btn');
+      const tile = document.getElementById('next-up-tile');
       if (stats.nextLesson) {
         continueBtn.style.display = 'flex';
         document.getElementById('next-up-title').innerText = stats.nextLesson.title;
         document.getElementById('continue-btn-label').innerText = 'ትምህርት ቀጥል';
         continueBtn.onclick = () => startLesson(stats.nextLesson.id);
+        if (tile) {
+          const glyph = extractArabicGlyph(stats.nextLesson);
+          tile.innerHTML = glyph ? `<span class="ar-glyph">${escHtml(glyph)}</span>` : NEXT_UP_DEFAULT_SVG;
+        }
       } else {
         document.getElementById('next-up-title').innerText = 'ሁሉንም ትምህርቶች አጠናቀዋል!';
         continueBtn.style.display = 'none';
+        if (tile) tile.innerHTML = NEXT_UP_DONE_SVG;
       }
 
+      renderDailyGoal();
       renderHomeExtras(stats);
       const liveWrap = document.getElementById('home-live-class-wrap');
       liveWrap.innerHTML = '';
@@ -3823,23 +4443,23 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
           if (pay && pay.status === 'pending') {
             // STEP 1b: payment sent, waiting for the admin to check it
             liveWrap.innerHTML = `
-              <div class="live-class-card" style="background: linear-gradient(135deg, #1E1E1E, #2B2B28); border: 2px solid var(--gold);">
-                <div style="font-size:2.5rem;">⏳</div>
-                <h3 style="color: var(--gold); margin-bottom: 5px;">ክፍያዎ በመረጋገጥ ላይ ነው</h3>
+              <div class="live-class-card" style="background: linear-gradient(135deg, #112A2C, #173C3E); border: 1.5px solid var(--gold);">
+                <div style="font-size:2.3rem;">⏳</div>
+                <h3 style="color: #E5BA6B; margin-bottom: 5px;">ክፍያዎ በመረጋገጥ ላይ ነው</h3>
                 <p style="font-size: 0.9rem; margin-bottom: 6px;">የላኩት የማረጋገጫ ቁጥር፦ <strong>${escHtml(pay.ref)}</strong></p>
-                <p style="font-size: 0.85rem; opacity:0.8; margin-bottom: 0;">አስተዳዳሪው ክፍያውን እንዳረጋገጠ እዚህ ያያሉ።</p>
+                <p style="font-size: 0.85rem; opacity:0.85; margin-bottom: 0;">አስተዳዳሪው ክፍያውን እንዳረጋገጠ እዚህ ያያሉ።</p>
               </div>`;
           } else {
             // STEP 1: THE GATEKEEPER (not paid yet, or last payment was rejected)
             const rejected = pay && pay.status === 'rejected';
             liveWrap.innerHTML = `
-              <div class="live-class-card" style="background: linear-gradient(135deg, #1E1E1E, #2B2B28); border: 2px solid var(--gold);">
-                <div style="font-size:2.5rem;">${rejected ? '⚠️' : '💎'}</div>
-                <h3 style="color: var(--gold); margin-bottom: 5px;">${rejected ? 'ክፍያዎ አልተረጋገጠም' : 'ፕሪሚየም የቀጥታ ክፍል'}</h3>
+              <div class="live-class-card" style="background: linear-gradient(135deg, #112A2C, #173C3E); border: 1.5px solid var(--gold);">
+                <div style="font-size:2.3rem;">${rejected ? '⚠️' : '💎'}</div>
+                <h3 style="color: #E5BA6B; margin-bottom: 5px;">${rejected ? 'ክፍያዎ አልተረጋገጠም' : 'ፕሪሚየም የቀጥታ ክፍል'}</h3>
                 <p style="font-size: 0.9rem; margin-bottom: 15px;">${rejected
                   ? (pay.rejectReason ? escHtml(pay.rejectReason) + ' — ' : '') + 'እባክዎ የማረጋገጫ ቁጥሩን አስተካክለው እንደገና ይላኩ።'
                   : 'መምህር እንዲመደብልዎ እና የቁርኣን ትምህርት ለመጀመር ክፍያ ይፈጽሙ።'}</p>
-                <button class="btn" onclick="showPaymentModal()" style="background: var(--gold); color: #1E1E1E;">${rejected ? 'እንደገና ላክ' : 'ክፍያ ፈጽም / Pay Now'}</button>
+                <button class="btn" onclick="showPaymentModal()" style="background: var(--gold); color: #FFFDF8;">${rejected ? 'እንደገና ላክ' : 'ክፍያ ፈጽም / Pay Now'}</button>
               </div>`;
           }
         } else if (!userProgress.assignedTeacher) {
@@ -3894,21 +4514,28 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       }
 
       let previousLessonCleared = true, nodeIdx = 0;
+      const totalLevels = appData.levels.length;
+      const mascotSet = userProgress.gender === 'girl' ? 'girl' : 'boy';
 
-      appData.levels.forEach((level) => {
+      appData.levels.forEach((level, levelIdx) => {
+        const realLessons = (level.lessons || []).filter(l => l.type !== 'placement');
+        const levelClearedCount = realLessons.filter(l => isLessonCleared(l)).length;
         const levelHeader = document.createElement('div');
         levelHeader.className = 'level-title';
-        levelHeader.innerHTML = `<span>${escHtml(level.name)}</span>` +
+        levelHeader.innerHTML = `<div class="level-title-meta"><span>${escHtml(level.name)}</span>${realLessons.length ? `<span class="level-title-sub">${levelClearedCount} / ${realLessons.length} ትምህርቶች</span>` : ''}</div>` +
           (level.videoUrl ? `<button class="level-video-btn" onclick="showLevelVideo('${level.id}')"><span class="yt-icon-pill">▶</span> ቪዲዮ ይመልከቱ</button>` : '');
         container.appendChild(levelHeader);
 
         const path = document.createElement('div');
         path.className = 'lesson-path';
+        const firstNodeSideIsLeft = (nodeIdx % 2 === 0);
+        let levelReached = false;
 
         level.lessons.forEach((lesson) => {
           if (lesson.type === 'placement') return;
           const cleared = isLessonCleared(lesson);
           const isUnlocked = previousLessonCleared;
+          if (cleared || isUnlocked) levelReached = true;
           const attempted = lesson.isCheckpoint && typeof userProgress.checkpointScores[lesson.id] === 'number';
 
           const stateClass = cleared ? 'completed' : (!isUnlocked ? 'locked' : 'current');
@@ -3927,10 +4554,13 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
           if (cleared) subText = '<span class="path-sub-tag redo">↻ ድገም</span>';
           else if (isUnlocked && lesson.isCheckpoint && attempted) subText = `<span class="path-sub-tag">${userProgress.checkpointScores[lesson.id]}% (85% ያስፈልጋል)</span>`;
 
+          const startBadgeHtml = (!cleared && isUnlocked) ? '<span class="path-start-tag">ጀምር</span>' : '';
+
           const node = document.createElement('div');
           node.className = `path-node ${nodeIdx % 2 === 0 ? 'align-left' : 'align-right'}`;
           node.innerHTML = `
             <div class="path-node-inner ${stateClass} ${lesson.isCheckpoint ? 'checkpoint' : ''}">
+              ${startBadgeHtml}
               <div class="path-bubble">${icon}</div>
               <div class="path-label">${escHtml(lesson.title)}</div>
               ${starsHtml}
@@ -3943,6 +4573,21 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
           previousLessonCleared = cleared;
           nodeIdx++;
         });
+
+        if (realLessons.length > 0) {
+          const levelRatio = totalLevels > 1 ? (levelIdx / (totalLevels - 1)) : 1;
+          const growthStage = Math.max(10, Math.min(100, Math.round(((levelIdx + 1) / Math.max(1, totalLevels)) * 10) * 10));
+          const avatarPx = Math.round(66 + levelRatio * 28);
+          const companion = document.createElement('div');
+          companion.className = `path-mascot-companion ${firstNodeSideIsLeft ? 'side-right' : 'side-left'} ${realLessons.length === 1 ? 'centered' : ''} ${levelReached ? '' : 'locked'}`;
+          companion.innerHTML = `
+            <div class="path-mascot-frame" style="width:${avatarPx}px; height:${avatarPx}px;">
+              <img src="${MASCOT_IMAGES[mascotSet][growthStage]}" alt="Level ${levelIdx + 1} mascot">
+            </div>
+            <span class="path-mascot-badge">ደረጃ ${levelIdx + 1}</span>
+          `;
+          path.appendChild(companion);
+        }
 
         if (level.lessons.length === 0 && level.videoUrl) {
           const note = document.createElement('p');
@@ -4150,6 +4795,7 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       }
 
       const streakResult = recordDailyActivity();
+      incrementDailyGoal();
       const newlyUnlocked = checkAchievements(pct);
 
       const delta = {
@@ -4264,12 +4910,14 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
         });
       } catch (e) { console.warn('Sound playback unavailable:', e); }
     }
+    const SOUND_SVG_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+    const SOUND_SVG_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
     let soundEnabled = localStorage.getItem('soundEnabled') !== 'off';
-    if (document.getElementById('sound-toggle-btn')) document.getElementById('sound-toggle-btn').innerText = soundEnabled ? '🔊' : '🔇';
+    if (document.getElementById('sound-toggle-btn')) document.getElementById('sound-toggle-btn').innerHTML = soundEnabled ? SOUND_SVG_ON : SOUND_SVG_OFF;
     function toggleSound() {
       soundEnabled = !soundEnabled;
       localStorage.setItem('soundEnabled', soundEnabled ? 'on' : 'off');
-      document.getElementById('sound-toggle-btn').innerText = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-toggle-btn').innerHTML = soundEnabled ? SOUND_SVG_ON : SOUND_SVG_OFF;
     }
     // Like playTone, but each note can overlap the others (delay from the chime's start),
     // so chords/harmonies are possible instead of one flat note after another.
@@ -4402,6 +5050,7 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       }
 
       const streakResult = recordDailyActivity();
+      incrementDailyGoal();
       const newlyUnlocked = checkAchievements(pct);
 
       const delta = {
@@ -5331,6 +5980,9 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
     }
   </script>
   <script>
+    const THEME_SVG_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    const THEME_SVG_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+
     // Function to switch themes and save the choice
     function toggleTheme() {
       const body = document.body;
@@ -5342,10 +5994,10 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       // Check if it is currently dark mode and save preference
       if (body.classList.contains('dark-mode')) {
         localStorage.setItem('alif_theme', 'dark');
-        if (themeBtn) themeBtn.innerText = '☀️'; // Change icon to Sun
+        if (themeBtn) themeBtn.innerHTML = THEME_SVG_SUN; // Change icon to Sun
       } else {
         localStorage.setItem('alif_theme', 'light');
-        if (themeBtn) themeBtn.innerText = '🌙'; // Change icon back to Moon
+        if (themeBtn) themeBtn.innerHTML = THEME_SVG_MOON; // Change icon back to Moon
       }
     }
   
@@ -5356,7 +6008,9 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       
       if (savedTheme === 'dark') {
         document.body.classList.add('dark-mode');
-        if (themeBtn) themeBtn.innerText = '☀️';
+        if (themeBtn) themeBtn.innerHTML = THEME_SVG_SUN;
+      } else if (themeBtn) {
+        themeBtn.innerHTML = THEME_SVG_MOON;
       }
     }
     
