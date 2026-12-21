@@ -128,16 +128,22 @@
     .lesson-card.checkpoint { border-color: var(--warning); background: #FFF8E1; }
     .lesson-icon { font-size: 2rem; margin-bottom: 5px; }
 
-    .quiz-card { background: var(--card-bg); padding: 25px; border-radius: 20px; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.08); animation: cardFadeIn 0.3s ease; }
+    .quiz-progress-track { width: 100%; height: 7px; background: #EAE5D9; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .quiz-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary-dark), var(--primary) 80%, var(--gold)); border-radius: 999px; transition: width 0.35s ease; }
+    .quiz-card { background: var(--card-bg); padding: 20px 18px; border-radius: 22px; text-align: center; border: 1px solid rgba(17,74,77,0.11); box-shadow: 0 8px 24px rgba(17,74,77,0.06); animation: cardFadeIn 0.3s ease; }
     @keyframes cardFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .checkpoint-banner { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); color: #B45309; padding: 8px 14px; border-radius: 10px; font-weight: bold; font-size: 0.85rem; margin-bottom: 12px; }
-    .big-symbol-box { min-height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 20px; position: relative; }
-    .big-symbol { font-size: 5.5rem; font-weight: bold; color: #222; text-shadow: 0 4px 12px rgba(0,0,0,0.12); }
-    .symbol-img { width: 100%; max-width: 280px; height: 160px; border-radius: 12px; object-fit: contain; }
-    .audio-btn { background: #E3F2FD; color: #1976D2; border: none; padding: 12px 24px; border-radius: 30px; font-size: 1rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; }
+    .checkpoint-banner { background: linear-gradient(135deg, #FBF4E2, #F3E5BE); color: #8A611C; border: 1px solid rgba(184,134,53,0.30); padding: 8px 14px; border-radius: 12px; font-weight: 800; font-size: 0.85rem; margin-bottom: 12px; }
+    .big-symbol-box { min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; }
+    .big-symbol { font-size: 5.2rem; font-weight: bold; color: var(--text); text-shadow: 0 4px 12px rgba(17,74,77,0.10); }
+    .symbol-img { width: 100%; max-width: 280px; height: 166px; border-radius: 16px; object-fit: contain; border: 1px solid rgba(17,74,77,0.12); box-shadow: 0 6px 16px rgba(17,74,77,0.08); background: #FAF8F2; padding: 6px; }
+    @keyframes audioBtnPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(27, 107, 110, 0.34); } 50% { box-shadow: 0 0 0 8px rgba(27, 107, 110, 0); } }
+    .audio-btn { background: #E3F1EF; color: var(--primary-dark); border: 1.5px solid rgba(27,107,110,0.26); padding: 11px 22px; border-radius: 999px; font-size: 0.96rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; box-shadow: 0 3px 10px rgba(17,74,77,0.08); transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease; }
+    .audio-btn:hover { background: #D4EAE7; }
+    .audio-btn:active { transform: scale(0.97); }
+    .audio-btn.playing { background: var(--primary-dark); color: #FFFDF8; border-color: var(--primary-dark); animation: audioBtnPulse 1.1s ease-in-out infinite; }
 
-    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
-    .option-btn { background: #fff; border: 2px solid #E5E7EB; padding: 18px 12px; border-radius: 18px; font-size: 1.25rem; font-weight: 800; color: var(--text); cursor: pointer; box-shadow: 0 5px 0 #D1D5DB, 0 8px 14px rgba(0,0,0,0.04); transition: transform 0.1s ease, box-shadow 0.1s ease; }
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .option-btn { background: var(--card-bg); border: 1.5px solid #DFD9CA; padding: 16px 12px; min-height: 62px; display: flex; align-items: center; justify-content: center; border-radius: 16px; font-family: 'Amiri', 'Noto Naskh Arabic', var(--font-sans); font-size: 1.25rem; font-weight: 800; color: var(--text); cursor: pointer; box-shadow: 0 4px 0 #D5CEBD, 0 6px 12px rgba(17,74,77,0.04); transition: transform 0.1s ease, box-shadow 0.1s ease; }
 
     .match-grid { display: flex; gap: 16px; margin-top: 15px; }
     .match-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
@@ -148,9 +154,9 @@
     .match-tile.matched { background: #e8f5e9; border-color: var(--primary); color: #2e7d32; opacity: 0.6; cursor: default; box-shadow: none; }
     .match-tile.wrong-flash { background: #ffebee; border-color: var(--danger); box-shadow: 0 4px 0 0 #EF9A9A; }
 
-    .stat-box { display: flex; justify-content: space-around; margin: 25px 0; }
-    .stat-item { background: #F5F5F5; padding: 15px; border-radius: 12px; width: 45%; }
-    .stat-val { font-size: 1.6rem; font-weight: bold; color: var(--primary); }
+    .stat-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 12px 0; }
+    .stat-item { background: #F7F5EE; border: 1px solid #E6E0D2; padding: 12px 10px; border-radius: 14px; }
+    .stat-val { font-size: 1.45rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
 
     .admin-card { background: var(--card-bg); padding: 20px; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: box-shadow 0.18s ease; }
     .admin-card:hover { box-shadow: 0 8px 18px rgba(0,0,0,0.08); }
@@ -255,14 +261,14 @@
     @keyframes activePulse { 0%,100% { box-shadow: 0 5px 0 #8A611C, 0 0 0 5px rgba(184,134,53,0.26); } 50% { box-shadow: 0 5px 0 #8A611C, 0 0 0 10px rgba(184,134,53,0.10); } }
     .path-node-inner.checkpoint .path-bubble { width: 84px; height: 84px; background: linear-gradient(180deg, #DFB15B, #A47224); border-color: #FAF0D7; box-shadow: 0 6px 0 #785114, 0 12px 22px rgba(164,114,36,0.28); font-size: 2.2rem; }
     .path-node-inner.locked .path-bubble { opacity: 0.58; filter: grayscale(0.5); }
-    .path-mascot-companion { position: absolute; top: 20px; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: none; text-align: center; max-width: 96px; }
-    .path-mascot-companion.centered { top: 50%; transform: translateY(-50%); }
-    .path-mascot-companion.side-right { right: 4px; }
-    .path-mascot-companion.side-left { left: 4px; }
-    .path-mascot-companion.locked { opacity: 0.62; filter: grayscale(0.28); }
-    .path-mascot-frame { border-radius: 50%; padding: 3px; background: linear-gradient(145deg, #D9B467, #B88635); box-shadow: 0 6px 16px rgba(17,74,77,0.14); overflow: hidden; }
-    .path-mascot-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; background: #F6F4EE; }
-    .path-mascot-badge { background: rgba(255,255,255,0.92); border: 1px solid rgba(184,134,53,0.35); color: var(--primary-dark); border-radius: 999px; padding: 2px 9px; font-size: 0.68rem; font-weight: 800; box-shadow: 0 2px 6px rgba(17,74,77,0.08); white-space: nowrap; }
+    .lessons-sticky-topbar { position: sticky; top: 72px; z-index: 40; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; pointer-events: none; }
+    .lessons-floating-back { pointer-events: auto; box-shadow: 0 4px 14px rgba(17,74,77,0.14); }
+    .lessons-sticky-title { pointer-events: auto; font-weight: bold; color: #666; background: var(--bg); padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .lessons-path-stage { position: relative; }
+    .lessons-sticky-layer { position: sticky; bottom: 88px; z-index: 6; pointer-events: none; height: 0; overflow: visible; display: flex; justify-content: flex-end; align-items: flex-end; }
+    .lessons-sticky-mascot { pointer-events: none; margin-right: 2px; }
+    .path-mascot-frame { width: 110px; height: 122px; background: transparent; border: none; box-shadow: none; padding: 0; }
+    .path-mascot-frame img { width: 100%; height: 100%; object-fit: contain; display: block; background: transparent; border: none; box-shadow: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15)); }
     .path-label { font-family: 'Amiri', 'Noto Naskh Arabic', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-top: 2px; background: var(--bg); padding: 2px 10px; border-radius: 10px; direction: rtl; unicode-bidi: isolate; }
     .path-stars-pill { display: inline-flex; align-items: center; justify-content: center; background: #FFFFFF; padding: 3px 10px; border-radius: 999px; border: 1px solid #E4DDD0; box-shadow: 0 2px 6px rgba(0,0,0,0.05); margin-top: 2px; gap: 2px; }
     .path-stars-pill .star { font-size: 1.05rem; line-height: 1; }
@@ -279,11 +285,49 @@
     .quran-surah-meta { font-size: 0.75rem; color: #6B7B7C; }
     .quran-surah-name-ar { font-family: var(--font-arabic); font-weight: 400; font-size: 1.45rem; color: var(--primary-dark); direction: rtl; flex-shrink: 0; }
     .quran-continue-card { background: linear-gradient(135deg,#E3F1EF,#D1E7E4); border: 1px solid #B2D4D0; border-radius: 14px; padding: 14px; margin-bottom: 14px; cursor: pointer; font-weight: 700; color: var(--primary-dark); }
-    .quran-reader-content { direction: rtl; text-align: justify; text-align-last: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; line-height: 2.4; padding: 20px 16px; background: #FFFDF6; border-radius: 16px; border: 1px solid #DFD5BA; box-shadow: 0 2px 4px rgba(0,0,0,0.03), 0 10px 24px rgba(17,74,77,0.06), inset 0 0 0 6px #FFF9EA; font-size: 1.45rem; color: #182324; }
-    .quran-reader-content span { font-family: 'Amiri Quran', 'Amiri', serif; }
-    .mushaf-surah-banner { text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.25em; color: var(--primary-dark); background: linear-gradient(135deg, #FBF6E8, #F4E9C9); border: 1px solid #D9C38C; border-radius: 12px; padding: 6px 14px; margin: 0 auto 14px auto; }
-    .quran-reader-content .basmalah { display: block; text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.15em; line-height: 2.4; margin-bottom: 14px; color: var(--primary-dark); }
+    .quran-list-actions { display: flex; gap: 8px; margin-bottom: 12px; }
+    .quran-list-actions .btn { flex: 1; font-size: 0.85rem; padding: 9px 12px; }
+    .quran-toolbar-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .quran-toolbar-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .quran-toolbar-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .quran-toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .quran-reader-title-btn { background: none; border: none; padding: 4px 8px; border-radius: 10px; font-weight: 800; color: var(--primary-dark); font-size: 0.9rem; text-align: right; flex: 1; min-width: 150px; cursor: pointer; line-height: 1.35; }
+    .quran-reader-title-btn:hover { background: rgba(17,74,77,0.06); }
+    .tajweed-legend-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; background: rgba(255,253,246,0.94); border: 1px solid #DFD5BA; border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 0.78rem; font-weight: 700; color: #3D494A; text-align: left; }
+    .tajweed-legend-chips { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+    .tajweed-legend-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .tj-chip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .tj-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .tj-dot-ghunnah { background: #1B7A43; }
+    .tj-dot-madd { background: #A62639; }
+    .tj-dot-qalqalah { background: #1D6396; }
+    .tj-dot-silent { background: #9A9A9A; }
+    .tajweed-toggle-pill { border-radius: 999px; border: 1px solid rgba(17,74,77,0.22); background: var(--primary-dark); color: #fff; padding: 3px 10px; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .tajweed-toggle-pill.off { background: #EAE6DC; color: #556465; border-color: #D1CBC0; }
+    .tj-ghunnah { color: #1B7A43; }
+    .tj-madd { color: #A62639; }
+    .tj-qalqalah { color: #1D6396; }
+    .tj-silent { color: #9A9A9A; }
+    .tajweed-off .tj-ghunnah, .tajweed-off .tj-madd, .tajweed-off .tj-qalqalah, .tajweed-off .tj-silent { color: inherit !important; }
+    .quran-reader-content { direction: rtl; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; padding: 0; background: transparent; border: none; box-shadow: none; font-size: 1.45rem; color: #1E2426; }
+    .mushaf-pages-stack { display: flex; flex-direction: column; gap: 16px; }
+    .mushaf-page-card { background: #FFFDF6; border-radius: 16px; border: 1px solid #DFD5BA; box-shadow: 0 2px 4px rgba(0,0,0,0.03), 0 10px 24px rgba(17,74,77,0.06), inset 0 0 0 5px #FFF9EA; padding: 14px 15px 12px; color: #1E2426; touch-action: pan-y; }
+    .mushaf-page-card.active-live-page { box-shadow: 0 0 0 2px rgba(184,134,53,0.48), 0 10px 24px rgba(17,74,77,0.08), inset 0 0 0 5px #FFF9EA; }
+    .mushaf-page-meta-bar { direction: ltr; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid rgba(184,134,53,0.28); font-size: 0.78rem; font-weight: 800; color: var(--primary-dark); }
+    .mushaf-page-meta-ar { font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.08rem; direction: rtl; }
+    .mushaf-page-body { direction: rtl; text-align: justify; text-align-last: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; line-height: 2.4; color: #1E2426; }
+    .mushaf-page-body span:not(.quran-ayah-end) { font-family: 'Amiri Quran', 'Amiri', serif; }
+    .mushaf-page-footer { direction: ltr; margin-top: 12px; padding-top: 7px; border-top: 1px solid rgba(184,134,53,0.24); text-align: center; font-size: 0.82rem; font-weight: 800; color: #7C6A46; }
+    .mushaf-surah-banner { text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.2em; color: var(--primary-dark); background: linear-gradient(135deg, #FBF6E8, #F4E9C9); border: 1px solid #D9C38C; border-radius: 12px; padding: 5px 14px; margin: 10px auto 12px auto; }
+    .basmalah { display: block; text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-weight: 400; font-size: 1.12em; line-height: 2.4; margin-bottom: 10px; color: #1E2426; }
     .quran-verse-num { display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: #FFF3E0; color: #B45309; font-size: 0.55em; font-family: var(--font-sans); font-weight: 800; margin: 0 2px; vertical-align: middle; }
+    .jump-tabs { display: flex; gap: 6px; margin-bottom: 12px; background: #EFECE4; padding: 4px; border-radius: 12px; }
+    .jump-tab-btn { flex: 1; border: none; background: none; padding: 7px 6px; border-radius: 9px; font-weight: 800; font-size: 0.8rem; color: #5E6E6F; cursor: pointer; }
+    .jump-tab-btn.active { background: var(--card-bg); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .jump-grid-list { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; text-align: left; }
+    .jump-grid-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; border: 1px solid #E6E0D2; background: var(--card-bg); cursor: pointer; font-weight: 700; font-size: 0.84rem; color: var(--text); }
+    .jump-juz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-height: 230px; overflow-y: auto; margin-bottom: 10px; }
+    .jump-juz-btn { border: 1px solid #E6E0D2; background: var(--card-bg); border-radius: 10px; padding: 9px 4px; font-weight: 800; font-size: 0.8rem; color: var(--primary-dark); cursor: pointer; }
     /* --- end refreshed block --- */
     /* Live session mode: slim top bar, bottom palette, no app header */
     body.live-mode main { padding-left: 6px; padding-right: 6px; max-width: 100%; }
@@ -479,24 +523,23 @@
     .bottom-nav-btn { flex: 1; background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 6px 4px; border-radius: 14px; font-size: 0.72rem; font-weight: 800; color: #7C8788; transition: color 0.15s ease, background 0.15s ease; }
     .bottom-nav-btn .icon { font-size: 1.4rem; transition: transform 0.15s ease; }
     .bottom-nav-btn.active .icon { transform: scale(1.15); }
-    @keyframes starPop{0%{transform:scale(0) rotate(-40deg);opacity:0}70%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
-    .star-pop{display:inline-block;font-size:2.2rem;animation:starPop .5s both}.star-pop.off{color:#D9D9D9}.star-pop.on{color:#E0A800}
-    .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-    .res-tile{background:#F7F3EA;border-radius:14px;padding:10px 6px}.res-tile b{display:block;font-size:1.25rem}.res-tile span{font-size:.72rem;color:#888;font-weight:700}
-    .res-msg{background:#E3F1EF;color:#114A4D;border-radius:12px;padding:10px;font-weight:700;margin-bottom:10px}
-    .res-list{text-align:left;font-size:.85rem;margin-top:8px}.res-list div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eee}
-    @keyframes emojiBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.12)}}
-    #completion-emoji{display:inline-block;animation:emojiBounce 1.4s ease-in-out infinite}
-    .completion-card{padding:30px;border-radius:20px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,0.08);background:linear-gradient(165deg,var(--c1,#fff) 0%,#fff 60%);border-top:6px solid var(--c2,#ccc)}
-    .completion-card.tier-mastered{--c1:#B9F6CA;--c2:#1B8A4B}
-    .completion-card.tier-learning{--c1:#FFF1A8;--c2:#D99A00}
-    .completion-card.tier-practice{--c1:#FFC9C9;--c2:#D9453B}
-    .completion-card.tier-placement{--c1:#DCCBFF;--c2:#6A35C9}
-    .completion-card h2{color:var(--c2,#333)}
-    .completion-card .stat-item{background:rgba(255,255,255,.8);border:2px solid var(--c1,#eee);font-weight:700}
-    .completion-card .stat-val{color:var(--c2,#333);font-size:1.5rem;font-weight:900}
-    .res-tile:nth-child(1){background:#E3F2FD}.res-tile:nth-child(2){background:#E8F5E9}.res-tile:nth-child(3){background:#FFF3E0}.res-tile:nth-child(4){background:#FCE4EC}
-    .res-tile:nth-child(1) b{color:#1565C0}.res-tile:nth-child(2) b{color:#2E7D32}.res-tile:nth-child(3) b{color:#E65100}.res-tile:nth-child(4) b{color:#C2185B}
+    @keyframes starPop{0%{transform:scale(0) rotate(-30deg);opacity:0}70%{transform:scale(1.22)}100%{transform:scale(1);opacity:1}}
+    .star-pop{display:inline-block;font-size:2rem;animation:starPop .45s both}.star-pop.off{color:#DDD6C7}.star-pop.on{color:#D49A2A}
+    .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+    .res-tile{background:#F7F5EE;border:1px solid #E6E0D2;border-radius:14px;padding:11px 8px}.res-tile b{display:block;font-size:1.15rem;color:var(--primary-dark);font-weight:800}.res-tile span{font-size:.73rem;color:#5E6E6F;font-weight:700;display:block;margin-top:2px}
+    .res-msg{background:#E3F1EF;color:#114A4D;border:1px solid #C2DFDC;border-radius:14px;padding:11px 12px;font-weight:800;font-size:0.88rem;margin-bottom:10px}
+    .res-list{text-align:left;font-size:.85rem;margin-top:10px;background:#FAF8F2;border:1px solid #E6E0D2;border-radius:14px;padding:10px 12px}.res-list div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EBE6D9}.res-list div:last-child{border-bottom:none}
+    .support-email-box{background:#F7F5EE;border:1px solid #DFD9CA;border-radius:12px;padding:10px 12px;font-weight:800;font-size:0.9rem;color:var(--primary-dark);word-break:break-all;margin-bottom:12px;user-select:text}
+    .completion-emblem{width:74px;height:74px;margin:0 auto 10px auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c1,#E3F1EF);border:2px solid var(--c2,var(--primary-dark))}
+    #completion-emoji{display:inline-block;font-size:2.4rem !important;line-height:1}
+    .completion-card{background:var(--card-bg);padding:24px 18px;border-radius:22px;text-align:center;border:1px solid rgba(17,74,77,0.13);box-shadow:0 10px 28px rgba(17,74,77,0.08);border-top:5px solid var(--c2,var(--primary-dark))}
+    .completion-card.tier-mastered{--c1:#E3F1EF;--c2:#114A4D}
+    .completion-card.tier-learning{--c1:#FBF3DF;--c2:#B88635}
+    .completion-card.tier-practice{--c1:#FBEAEA;--c2:#C55346}
+    .completion-card.tier-placement{--c1:#EAEFF7;--c2:#3A6EA5}
+    .completion-card h2{color:var(--c2,var(--primary-dark));margin:0 0 4px 0;font-size:1.3rem}
+    .completion-card .stat-item{background:#F7F5EE;border:1px solid #E6E0D2;font-weight:700;font-size:0.82rem;color:#5E6E6F}
+    .completion-card .stat-val{color:var(--c2,var(--primary-dark));font-size:1.4rem;font-weight:800}
       /* Muted icon-button variant */
     .btn-icon.sm.muted { background: #FDE2E2; box-shadow: 0 2px 0 #F5A5A5; }
       /* Full-screen Quran reading view with unified bottom dock */
@@ -715,34 +758,60 @@
     color: var(--text) !important;
   }
 
-  /* Lesson-complete screen: the bright tier-colored card and its boxes stayed light,
-     which is why the ውጤት / XP labels (light text by default) went invisible on them */
+  /* Lesson-complete screen dark mode */
   body.dark-mode .completion-card {
     background: var(--card-bg) !important;
+    border-color: #263538 !important;
+    border-top-color: var(--c2, #2F9E9B) !important;
   }
-  body.dark-mode .completion-card .stat-item {
-    background: rgba(255, 255, 255, 0.06) !important;
-    border-color: #333 !important;
+  body.dark-mode .completion-card.tier-mastered { --c1: rgba(47,158,155,0.20); --c2: #6FD6CE; }
+  body.dark-mode .completion-card.tier-learning { --c1: rgba(212,164,76,0.18); --c2: #E5BA6B; }
+  body.dark-mode .completion-card.tier-practice { --c1: rgba(217,107,90,0.18); --c2: #F08A7A; }
+  body.dark-mode .completion-card.tier-placement { --c1: rgba(99,149,219,0.18); --c2: #7BB0EB; }
+  body.dark-mode .completion-card .stat-item,
+  body.dark-mode .res-tile,
+  body.dark-mode .res-list {
+    background: #1D282A !important;
+    border-color: #2C3E40 !important;
+    color: #9DA9AA !important;
   }
-  body.dark-mode .res-tile {
-    background: rgba(255, 255, 255, 0.07) !important;
+  body.dark-mode .support-email-box {
+    background: #1D282A !important;
+    border-color: #2C3E40 !important;
+    color: #6FD6CE !important;
   }
+  body.dark-mode .res-tile b { color: #6FD6CE !important; }
+  body.dark-mode .res-tile span { color: #9DA9AA !important; }
+  body.dark-mode .res-list div { border-bottom-color: #28383A !important; }
   body.dark-mode .res-msg {
-    background: rgba(27, 94, 58, 0.28) !important;
-    color: #8FD9A8 !important;
+    background: rgba(47, 158, 155, 0.20) !important;
+    border-color: rgba(111, 214, 206, 0.28) !important;
+    color: #6FD6CE !important;
   }
 
-  /* Quiz/lesson letter card: was a bright cream box regardless of theme */
+  /* Quiz/lesson dark mode */
+  body.dark-mode .quiz-progress-track { background: #233133; }
   body.dark-mode .big-symbol-box {
-    background: linear-gradient(160deg, var(--card-bg), #151515) !important;
-    border-color: #665420 !important;
+    background: transparent !important;
+    border: none !important;
   }
-
-  /* Image frame inside the letter card: keep it a soft fill in dark mode too,
-     instead of the bright cream showing through. */
   body.dark-mode .symbol-img {
-    background: linear-gradient(160deg, #2a2a2a, #1c1c1c) !important;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08) !important;
+    background: #1C2729 !important;
+    border-color: rgba(255,255,255,0.10) !important;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28) !important;
+  }
+  body.dark-mode .audio-btn {
+    background: rgba(47, 158, 155, 0.18);
+    color: #6FD6CE;
+    border-color: rgba(111, 214, 206, 0.30);
+  }
+  body.dark-mode .audio-btn.playing {
+    background: var(--primary);
+    color: #0F1516;
+    border-color: var(--primary);
+  }
+  body.dark-mode .option-btn {
+    box-shadow: 0 4px 0 #0B1112 !important;
   }
 
   /* Correct/wrong answer flash: the pale green/red was too bright against the dark UI */
@@ -1700,11 +1769,44 @@
   body.dark-mode .reminder-row-card,
   body.dark-mode .settings-list-card,
   body.dark-mode .quran-surah-item,
-  body.dark-mode .quran-reader-content {
+  body.dark-mode .mushaf-page-card {
     background: var(--card-bg) !important;
     border-color: #263538 !important;
-    color: var(--text) !important;
+    color: #ECEAE2 !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.28) !important;
   }
+  body.dark-mode .quran-reader-content {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ECEAE2 !important;
+  }
+  body.dark-mode .mushaf-page-body,
+  body.dark-mode .basmalah { color: #ECEAE2 !important; }
+  body.dark-mode .mushaf-page-meta-bar { color: #6FD6CE; border-bottom-color: rgba(212,164,76,0.24); }
+  body.dark-mode .mushaf-page-footer { color: #C2B495; border-top-color: rgba(212,164,76,0.22); }
+  body.dark-mode .tajweed-legend-bar { background: var(--card-bg); border-color: #263538; color: #C9D2D3; }
+  body.dark-mode .tajweed-toggle-pill.off { background: #223032; color: #9DA9AA; border-color: #324447; }
+  body.dark-mode .tj-ghunnah { color: #4CC382; }
+  body.dark-mode .tj-madd { color: #F27485; }
+  body.dark-mode .tj-qalqalah { color: #64B5F6; }
+  body.dark-mode .tj-silent { color: #9A9A9A; }
+  body.dark-mode .tj-dot-ghunnah { background: #4CC382; }
+  body.dark-mode .tj-dot-madd { background: #F27485; }
+  body.dark-mode .tj-dot-qalqalah { background: #64B5F6; }
+  body.dark-mode .tj-dot-silent { background: #9A9A9A; }
+  body.dark-mode .quran-reader-title-btn { color: #6FD6CE; }
+  body.dark-mode .jump-tabs { background: #1D282A; }
+  body.dark-mode .jump-tab-btn { color: #9DA9AA; }
+  body.dark-mode .jump-tab-btn.active { background: #263638; color: #6FD6CE; }
+  body.dark-mode .jump-grid-item,
+  body.dark-mode .jump-juz-btn { background: #1D282A; border-color: #2C3E40; color: #ECEAE2; }
+  body.dark-mode .quran-word.point,
+  body.dark-mode .quran-word.mistake,
+  body.dark-mode .quran-word.ghunnah,
+  body.dark-mode .quran-word.madd,
+  body.dark-mode .quran-word.good,
+  body.dark-mode .quran-word.stumble { color: #182324 !important; }
   body.dark-mode .next-up-tile {
     background: #1E2B2D;
     border-color: rgba(212, 164, 76, 0.30);
@@ -1739,7 +1841,6 @@
   body.dark-mode .mushaf-surah-banner { background: #1D2B2D !important; border-color: rgba(212,164,76,0.32) !important; color: #E5BA6B !important; }
   body.dark-mode .path-start-tag { background: #1D2B2D; color: #6FD6CE; border-color: rgba(111,214,206,0.35); }
   body.dark-mode .level-title-sub { color: #9DA9AA; }
-  body.dark-mode .path-mascot-badge { background: #1D2B2D; color: #F0EDE6; border-color: rgba(212,164,76,0.35); }
   body.dark-mode .path-sub-tag.redo { background: rgba(47,158,155,0.20); border-color: rgba(111,214,206,0.35); color: #6FD6CE; }
   body.dark-mode .quran-continue-card { background: rgba(27, 107, 110, 0.24) !important; border-color: #2F9E9B !important; color: #6FD6CE !important; }
   body.dark-mode .quran-verse-num { background: #332A19 !important; color: #E8C16F !important; }
@@ -1757,19 +1858,21 @@
         <div id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">ግባ</div>
         <div id="tab-signup" class="auth-tab" onclick="switchAuthTab('signup')">ተመዝገብ</div>
       </div>
-      <div class="form-group">
-        <label>ኢሜይል</label>
-        <input type="email" id="auth-email" placeholder="you@example.com">
-      </div>
-      <div class="form-group">
-        <label>የይለፍ ቃል</label>
-        <input type="password" id="auth-password" placeholder="ቢያንስ 6 ቁምፊዎች">
-      </div>
-      <div id="signup-name-group" class="form-group" style="display:none;">
-        <label>ስምዎ</label>
-        <input type="text" id="auth-name" placeholder="ለምሳሌ፦ አበበ">
-      </div>
-      <button id="auth-submit-btn" class="btn" style="width:100%; padding:12px;" onclick="handleAuthSubmit()">ግባ</button>
+      <form id="auth-form" onsubmit="handleAuthSubmit(event); return false;">
+        <div class="form-group">
+          <label for="auth-email">ኢሜይል</label>
+          <input type="email" id="auth-email" name="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label for="auth-password">የይለፍ ቃል</label>
+          <input type="password" id="auth-password" name="password" autocomplete="current-password" placeholder="ቢያንስ 6 ቁምፊዎች">
+        </div>
+        <div id="signup-name-group" class="form-group" style="display:none;">
+          <label for="auth-name">ስምዎ</label>
+          <input type="text" id="auth-name" name="name" autocomplete="name" placeholder="ለምሳሌ፦ አበበ">
+        </div>
+        <button id="auth-submit-btn" type="submit" class="btn" style="width:100%; padding:12px;">ግባ</button>
+      </form>
       <p id="forgot-password-link" style="text-align:center; margin:10px 0 0 0;"><a href="#" onclick="handleForgotPassword(); return false;" style="color:var(--primary); font-size:0.85rem;">የይለፍ ቃል ረስተዋል?</a></p>
       <div id="auth-error" class="auth-error"></div>
       <div style="text-align:center;margin-top:10px;font-size:.8rem;"><a href="privacy.html" target="_blank" onclick="return openPrivacyPolicy(event)" style="color:#888;">🔒 የግላዊነት መመሪያ</a></div>
@@ -1947,11 +2050,20 @@
       </div>
 
       <div id="lessons-view" class="view">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
-          <button class="btn btn-outline" onclick="navGoHome()">← ወደ ቤት</button>
-          <span style="font-weight:bold; color:#666;">📚 ትምህርቶች</span>
+        <div class="lessons-sticky-topbar">
+          <button class="btn btn-outline lessons-floating-back" onclick="navGoHome()">← ወደ ቤት</button>
+          <span class="lessons-sticky-title">📚 ትምህርቶች</span>
         </div>
-        <div id="levels-container"></div>
+        <div class="lessons-path-stage">
+          <div id="levels-container"></div>
+          <div class="lessons-sticky-layer" aria-hidden="true">
+            <div class="lessons-sticky-mascot">
+              <div class="path-mascot-frame">
+                <img id="lessons-mascot-img" alt="mascot">
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div id="quran-view" class="view">
@@ -1968,30 +2080,45 @@
         </div>
         <div id="quran-unlocked-content" style="display:none;">
           <div id="quran-surah-list-box">
-            <input type="text" id="quran-search" placeholder="🔍 ሱራ ፈልግ…" oninput="filterSurahList(this.value)" style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid #ECE4CD; margin-bottom:12px; font-size:0.95rem; background:#fff;">
-            <div id="quran-continue-card" class="quran-continue-card" style="display:none;" onclick="resumeLastSurah()"></div>
+            <input type="text" id="quran-search" placeholder="🔍 ሱራ ፈልግ…" oninput="filterSurahList(this.value)" style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid #ECE4CD; margin-bottom:10px; font-size:0.95rem; background:#fff;">
+            <div class="quran-list-actions">
+              <button type="button" class="btn btn-outline" onclick="openQuranJumpModal('offline')">📖 ገጽ / ሱራ / ጁዝ ይምረጡ (1–604)</button>
+            </div>
+            <div id="quran-continue-card" class="quran-continue-card" style="display:none;" onclick="resumeLastPage()"></div>
             <div id="quran-surah-list"></div>
           </div>
           <div id="quran-reader-box" style="display:none;">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="closeSurahReader()">← ተመለስ</button>
-              <div id="quran-reader-title" style="text-align:center; flex:1; font-weight:800; color:var(--primary-dark); font-size:0.95rem;"></div>
-              <div style="display:flex; gap:4px;">
-                <button class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(-1)">A-</button>
-                <button class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(1)">A+</button>
+            <div class="quran-toolbar-stack">
+              <div class="quran-toolbar-row">
+                <button class="btn btn-outline btn-sm" onclick="closeSurahReader()">← ተመለስ</button>
+                <button type="button" id="quran-reader-title" class="quran-reader-title-btn" onclick="openQuranJumpModal('offline')"></button>
+              </div>
+              <div class="quran-toolbar-controls">
+                <div class="quran-toolbar-group">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openQuranJumpModal('offline')">ገጽ ▾</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="offline-scroll-btn" onclick="toggleQuranScrollMode('offline')">ማሸብለል</button>
+                </div>
+                <div class="quran-toolbar-group">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(-1)">A-</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="adjustQuranFontSize(1)">A+</button>
+                </div>
               </div>
             </div>
+            <div id="offline-tajweed-bar"></div>
             <div id="quran-reader-content" class="quran-reader-content"></div>
-            <div style="display:flex; justify-content:space-between; margin-top:16px; gap:10px;">
-              <button class="btn btn-outline" id="quran-prev-surah-btn" onclick="navigateSurah(-1)">‹ የቀድሞ ሱራ</button>
-              <button class="btn btn-outline" id="quran-next-surah-btn" onclick="navigateSurah(1)">ቀጣይ ሱራ ›</button>
+            <div id="quran-reader-nav-row" style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; gap:10px;">
+              <button class="btn btn-outline" id="quran-prev-surah-btn" onclick="navigateQuranPage(-1)">‹ የቀድሞ ገጽ</button>
+              <button type="button" class="btn btn-outline btn-sm" id="quran-bottom-page-pill" onclick="openQuranJumpModal('offline')">1 / 604</button>
+              <button class="btn btn-outline" id="quran-next-surah-btn" onclick="navigateQuranPage(1)">ቀጣይ ገጽ ›</button>
             </div>
           </div>
         </div>
       </div>
 
       <div id="help-view" class="view">
-        <button class="btn btn-outline btn-sm" style="margin-bottom:12px;" onclick="goBack()">← ተመለስ</button>
+        <div style="position:sticky; top:72px; z-index:40; margin-bottom:12px; pointer-events:none;">
+          <button class="btn btn-outline btn-sm" style="pointer-events:auto; box-shadow:0 4px 14px rgba(17,74,77,0.14);" onclick="goBack()">← ተመለስ</button>
+        </div>
         <h2>❓ እገዛ</h2>
         <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">የይለፍ ቃሌን ረሳሁ</summary><p style="margin-top:8px;">በመግቢያ ገጹ ላይ «የይለፍ ቃል ረሳሁ» ን ይጫኑ። ኢሜይልዎን ያስገቡ፤ የመቀየሪያ ሊንክ ይላክልዎታል (Spam አቃፊም ይመልከቱ)።</p></details>
 <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">ቀጥታ የቁርኣን ክፍል እንዴት እገባለሁ?</summary><p style="margin-top:8px;">ሁሉንም ፊደላት ሲጨርሱ፣ ወይም ልዩ ፈተናውን ሲያልፉ፣ የቀጥታ ክፍል ካርድ በመነሻ ገጽ ይከፈታል። መምህርዎ ክፍሉን ሲጀምር «ግባ» ይጫኑ።</p></details>
@@ -2000,9 +2127,9 @@
 <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">ፊደላትን አውቃለሁ፣ መጀመሪያ መማር አለብኝ?</summary><p style="margin-top:8px;">አይ። የመነሻ ገጹ ላይ ያለውን የልዩ ፈተና ካርድ ይውሰዱ። 90% እና ከዚያ በላይ ካገኙ በቀጥታ ወደ ቀጥታ ክፍል ይገባሉ።</p></details>
 <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">ማስታወሻ እንዴት አበራለሁ?</summary><p style="margin-top:8px;">መለያ ትር ላይ «ዕለታዊ ማስታወሻ» ን ያብሩ፣ ሰዓት ይምረጡ፣ ማሳወቂያ ይፍቀዱ።</p></details>
 <details class="extra-card" style="cursor:pointer;"><summary style="font-weight:800;">መለያዬን እንዴት እሰርዛለሁ?</summary><p style="margin-top:8px;">መለያ ትር ታች ላይ «መለያዬን ሰርዝ» ን ይጫኑ። እድገትዎ በሙሉ ይጠፋል።</p></details>
-        <div class="extra-card"><h3>መልስ አላገኙም?</h3><p>ኢሜይል ይላኩልን — siraquranacademy@gmail.com</p>
+        <div class="extra-card"><h3>መልስ አላገኙም?</h3><p>ኢሜይል ይላኩልን — mohammedseidmusteffa@gmail.com</p>
           <button class="btn" onclick="contactSupport()">✉️ ድጋፍ ያግኙ</button>
-          <button class="btn btn-outline" style="margin-top:8px;" onclick="navigator.clipboard&&navigator.clipboard.writeText('siraquranacademy@gmail.com').then(()=>showInfoToast('📋','ተቀድቷል','ኢሜይሉ ተቀድቷል'))">📋 ኢሜይል ቅዳ</button></div>
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="copySupportEmail()">📋 ኢሜይል ቅዳ</button></div>
       </div>
       <div id="account-view" class="view">
         <!-- Profile Identity Card -->
@@ -2069,10 +2196,10 @@
           <button class="settings-row" onclick="openPrivacyPolicy()">
             <span class="settings-row-left">🔒 የግላዊነት መመሪያ</span><span class="chev">›</span>
           </button>
-          <button class="settings-row danger" onclick="doLogout()">
-            <span class="settings-row-left">🚪 ውጣ (Log Out)</span><span class="chev">›</span>
+          <button id="account-logout-btn" class="settings-row danger" onclick="doLogout()">
+            <span id="account-logout-label" class="settings-row-left">🚪 ውጣ (Log Out)</span><span class="chev">›</span>
           </button>
-          <button class="settings-row danger" onclick="deleteMyAccount()">
+          <button id="account-delete-btn" class="settings-row danger" onclick="deleteMyAccount()">
             <span class="settings-row-left">🗑 መለያዬን ሰርዝ</span><span class="chev">›</span>
           </button>
         </div>
@@ -2087,10 +2214,13 @@
       </div>
 
       <div id="quiz-view" class="view">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
           <button class="btn btn-outline" onclick="exitActiveLesson()">← ተመለስ</button>
           <span id="quiz-timer" class="timer-pill">⏱ 0:00</span>
           <span id="quiz-progress-num" style="font-weight:bold; color:#666;">Question 1/1</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div id="quiz-progress-bar" class="quiz-progress-fill"></div>
         </div>
 
         <div class="quiz-card">
@@ -2192,7 +2322,9 @@
           <span style="font-weight:bold; color:#666;">🏁 ውጤት</span>
         </div>
         <div class="completion-card">
-          <div id="completion-emoji" style="font-size:4rem;">🎉</div>
+          <div class="completion-emblem">
+            <div id="completion-emoji">🎉</div>
+          </div>
           <h2 id="completion-title">ትምህርቱ ተጠናቋል!</h2>
           <p id="completion-subtext" style="color:#888;"></p>
           <div class="stat-box">
@@ -2421,19 +2553,19 @@
     <nav class="bottom-nav" id="bottom-nav">
       <button class="bottom-nav-btn" id="nav-home-btn" onclick="navGoHome()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-        Home
+        ዋና ገጽ
       </button>
       <button class="bottom-nav-btn" id="nav-lessons-btn" onclick="navGoLessons()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>
-        Lessons
+        ትምህርቶች
       </button>
       <button class="bottom-nav-btn" id="nav-quran-btn" onclick="navGoQuran()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Quran
+        ቁርአን
       </button>
       <button class="bottom-nav-btn" id="nav-you-btn" onclick="navGoAccount()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        You
+        እኔ
       </button>
     </nav>
   </div>
@@ -2443,6 +2575,7 @@
     import {
       getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
       onAuthStateChanged, signOut, updateProfile, sendPasswordResetEmail,
+      setPersistence, indexedDBLocalPersistence, browserLocalPersistence,
       EmailAuthProvider, reauthenticateWithCredential, deleteUser
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
@@ -2468,13 +2601,19 @@
     const auth = getAuth(firebaseApp);
     const db = getFirestore(firebaseApp);
 
-    window.__fb = {
-      auth, db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, onSnapshot, increment, arrayUnion, arrayRemove,
-      createUserWithEmailAndPassword, signInWithEmailAndPassword,
-      onAuthStateChanged, signOut, updateProfile, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, deleteUser, ADMIN_EMAILS, TEACHER_EMAILS
-    };
-
-    window.dispatchEvent(new Event('fb-ready'));
+    (async () => {
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+      } catch (e) {
+        try { await setPersistence(auth, indexedDBLocalPersistence); } catch (e2) {}
+      }
+      window.__fb = {
+        auth, db, doc, getDoc, setDoc, deleteDoc, collection, getDocs, onSnapshot, increment, arrayUnion, arrayRemove,
+        createUserWithEmailAndPassword, signInWithEmailAndPassword,
+        onAuthStateChanged, signOut, updateProfile, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, deleteUser, ADMIN_EMAILS, TEACHER_EMAILS
+      };
+      window.dispatchEvent(new Event('fb-ready'));
+    })();
   </script>
 
   <script>
@@ -2568,6 +2707,7 @@
     // Fires the completion email exactly once per student — guarded by the
     // adminNotified flag saved on their own progress doc.
     async function checkAndNotifyAllCleared() {
+      if (!currentUser) return;
       const total = getTotalLessonCount();
       if (total === 0) return;
       if (userProgress.completedLessons.length >= total && !userProgress.adminNotified) {
@@ -2589,15 +2729,19 @@
       document.getElementById('tab-login').classList.toggle('active', mode === 'login');
       document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
       document.getElementById('signup-name-group').style.display = mode === 'signup' ? 'block' : 'none';
+      const pwInput = document.getElementById('auth-password');
+      if (pwInput) pwInput.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
       document.getElementById('auth-submit-btn').innerText = mode === 'signup' ? 'መለያ ፍጠር' : 'ግባ';
       document.getElementById('auth-error').innerText = '';
     }
 
-    async function handleAuthSubmit() {
+    async function handleAuthSubmit(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
       const email = document.getElementById('auth-email').value.trim();
       const password = document.getElementById('auth-password').value;
       const name = document.getElementById('auth-name').value.trim();
       const errEl = document.getElementById('auth-error');
+      errEl.style.color = '';
       errEl.innerText = '';
 
       if (!email || !password) { errEl.innerText = 'Please enter both email and password.'; return; }
@@ -2624,13 +2768,21 @@
       const errEl = document.getElementById('auth-error');
       errEl.style.color = '';
       errEl.innerText = '';
-      if (!email) { errEl.innerText = 'እባክዎ መጀመሪያ ከላይ ያለውን ኢሜይልዎን ያስገቡ፣ ከዚያም "የይለፍ ቃል ረስተዋል?" የሚለውን እንደገና ይጫኑ።'; return; }
+      if (!email) {
+        const msg = 'እባክዎ መጀመሪያ ከላይ ኢሜይልዎን ያስገቡ፣ ከዚያም "የይለፍ ቃል ረስተዋል?" የሚለውን ይጫኑ።';
+        errEl.innerText = msg;
+        await appAlert(msg);
+        return;
+      }
       try {
         await fb.sendPasswordResetEmail(fb.auth, email);
         errEl.style.color = 'var(--primary)';
         errEl.innerText = 'የይለፍ ቃል መቀየሪያ ኢሜይል ወደ ' + email + ' ተልኳል።';
+        await appAlert('✅ የይለፍ ቃል መቀየሪያ ሊንክ ወደ ' + email + ' ተልኳል።\n\nእባክዎ የገቢ መልዕክት ሳጥንዎን እና Spam / Junk አቃፊውንም ይመልከቱ።');
       } catch (e) {
-        errEl.innerText = friendlyAuthError(e.code);
+        const exactMsg = (e && e.message) ? e.message : friendlyAuthError(e && e.code);
+        errEl.innerText = exactMsg;
+        await appAlert('❌ ኢሜይሉን መላክ አልተቻለም፦\n' + exactMsg);
       }
     }
 
@@ -2651,11 +2803,41 @@
       }
     }
 
+    const SUPPORT_EMAIL = 'mohammedseidmusteffa@gmail.com';
+    async function copySupportEmail() {
+      try {
+        await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      } catch (e) {
+        const t = document.createElement('textarea');
+        t.value = SUPPORT_EMAIL;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); } catch (e2) {}
+        t.remove();
+      }
+      showInfoToast('✅', 'ተቀድቷል', SUPPORT_EMAIL);
+    }
+
     function contactSupport() {
+      if (document.getElementById('support-modal')) return;
       const userEmail = (currentUser && currentUser.email) || '';
       const subject = encodeURIComponent('Sira Quran Academy – ድጋፍ');
       const body = encodeURIComponent(`ሰላም፣\n\nየሚከተለው እርዳታ እፈልጋለሁ፦\n\n\n---\nየገባሁበት መለያ: ${userEmail}`);
-      window.location.href = `mailto:siraquranacademy@gmail.com?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+      const m = document.createElement('div');
+      m.className = 'modal-back';
+      m.id = 'support-modal';
+      m.innerHTML = `<div class="modal-card">
+        <div style="font-size:2.2rem;">✉️</div>
+        <h3 style="margin:6px 0 4px 0;">ድጋፍ ያግኙ · Support</h3>
+        <p style="font-size:0.86rem; color:#6B7B7C; margin:0 0 12px 0;">ማንኛውም ጥያቄ ወይም እገዛ ካስፈለገዎት በዚህ ኢሜይል ያግኙን፦</p>
+        <div class="support-email-box">${SUPPORT_EMAIL}</div>
+        <button type="button" class="btn" style="width:100%; margin-bottom:8px;" onclick="copySupportEmail()">📋 ኢሜይል ቅዳ · Copy Email</button>
+        <a href="${mailtoHref}" class="btn btn-outline" style="width:100%; margin-bottom:8px; text-decoration:none; box-sizing:border-box;">✉️ የኢሜይል መተግበሪያ ክፈት · Open Email App</a>
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('support-modal').remove()">ዝጋ</button>
+      </div>`;
+      m._dismissModal = () => m.remove();
+      document.body.appendChild(m);
     }
 
     function friendlyAuthError(code) {
@@ -3113,168 +3295,394 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
 
     async function fetchQuranPage(pageNum) {
       if (quranPageCache[pageNum]) return quranPageCache[pageNum];
-      // Tajweed-coloured text. Safari/iPhone break Arabic letter-joining when text has inline tags, so they get plain text.
+      // Tajweed-coloured text. Safari/iPhone fallback or offline fallback cleanly uses Uthmani rules on quran-ar.json.
       const isWebKit = /iPhone|iPad|iPod/.test(navigator.userAgent) || /^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
       let ayahs = null;
-      if (!isWebKit) {
+      if (!isWebKit && navigator.onLine) {
         try {
           const r = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-tajweed`);
           const j = await r.json();
           if (j && j.data && j.data.ayahs && j.data.ayahs.length) ayahs = j.data.ayahs;
         } catch (e) { /* fall back below */ }
       }
+      if (!ayahs && navigator.onLine) {
+        try {
+          const res = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
+          const json = await res.json();
+          if (json && json.data && json.data.ayahs && json.data.ayahs.length) ayahs = json.data.ayahs;
+        } catch (e) { /* fall back offline below */ }
+      }
       if (!ayahs) {
-        const res = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/quran-uthmani`);
-        const json = await res.json();
-        ayahs = json.data.ayahs;
+        await ensureQuranData();
+        ayahs = getOfflinePageAyahs(pageNum);
       }
       quranPageCache[pageNum] = ayahs;
       return ayahs;
     }
 
-    // Tajweed colours (alquran.cloud rule letters). Text looks like: [h:1[ٱ]للَّهِ [n[ـٰ]نِ
-    const TAJWEED_COLORS = { h:'#AAAAAA', s:'#AAAAAA', l:'#AAAAAA', n:'#537FFF', p:'#4050FF', m:'#000EBC', o:'#2144C1', q:'#DD0008', c:'#D500B7', f:'#9400A8', w:'#58B800', i:'#26BFFD', a:'#169777', u:'#169200', d:'#A1A1A1', b:'#A1A1A1', g:'#FF7E1E' };
-    // true  = only the small marks (fatha, kasra, shadda...) get the tajweed colour, letters stay black (like a printed tajweed Mushaf)
-    // false = the whole coloured letter group is coloured
-    const TAJWEED_MARKS_ONLY = false; // keep false: browsers cannot colour a mark separately from its letter
-    function tajweedColorize(t, color) {
-      if (!color) return t;
-      if (!TAJWEED_MARKS_ONLY || !/\p{Mn}/u.test(t)) return `<span style="color:${color}">${t}</span>`;
-      return t.replace(/\p{Mn}+/gu, (mm) => `<span style="color:${color}">${mm}</span>`);
-    }
-    // Colour for every harakah, so the page is colourful like a printed tajweed Mushaf.
-    // (Where a tajweed rule applies, the rule colour above is used instead.)
-    const HARAKAT_COLORS = {
-      '\u064E': '#C47F00', '\u064B': '#C47F00', '\u0670': '#C47F00',   // fatha, fathatan, dagger alif  = gold
-      '\u0650': '#2F6FD6', '\u064D': '#2F6FD6',                         // kasra, kasratan               = blue
-      '\u064F': '#B0306A', '\u064C': '#B0306A',                         // damma, dammatan               = magenta
-      '\u0652': '#1E8E5A',                                              // sukun                         = green
-      '\u0651': '#8E44AD',                                              // shadda                        = purple
-      '\u0653': '#E5632B'                                               // maddah                        = orange
+    // Unified 4-Color Tajweed Rule Engine (Ghunnah, Long Madd 4-6, Qalqalah, Silent/Unread)
+    const TAJWEED_RULE_CLASS = {
+      g: 'tj-ghunnah', c: 'tj-ghunnah', f: 'tj-ghunnah', a: 'tj-ghunnah', w: 'tj-ghunnah', i: 'tj-ghunnah',
+      p: 'tj-madd', m: 'tj-madd', o: 'tj-madd',
+      q: 'tj-qalqalah',
+      h: 'tj-silent', s: 'tj-silent', l: 'tj-silent', u: 'tj-silent', d: 'tj-silent', b: 'tj-silent'
+      // 'n' (2-count Madd) is intentionally omitted
     };
-    const HARAKAT_COLORS_ON = true;
-    // A browser paints a letter and its marks as ONE unit, so we colour the whole letter by its harakah.
-    // Priority when a letter has several marks: vowel/tanween first, then shadda, sukun, maddah.
-    const HARAKAT_PRIORITY = ['\u064E','\u0650','\u064F','\u064B','\u064D','\u064C','\u0651','\u0652','\u0653','\u0670'];
-    function harakatColorize(t) {
-      if (!HARAKAT_COLORS_ON) return t;
-      return t.replace(/(\P{Mn})(\p{Mn}*)/gu, (all, base, marks) => {
-        if (!marks) return all;
-        const key = HARAKAT_PRIORITY.find(k => marks.includes(k));
-        return key ? `<span style="color:${HARAKAT_COLORS[key]}">${all}</span>` : all;
+    let tajweedColorsEnabled = localStorage.getItem('quranTajweedColors') !== 'off';
+
+    function renderTajweedLegendBarHtml(scope) {
+      const scrollActive = scope === 'live' ? liveScrollMode : quranScrollMode;
+      return `
+        <div class="tajweed-legend-bar">
+          <div class="tajweed-legend-chips">
+            <span class="tj-chip"><i class="tj-dot tj-dot-ghunnah"></i>ጉና</span>
+            <span class="tj-chip"><i class="tj-dot tj-dot-madd"></i>ረጅም መድ</span>
+            <span class="tj-chip"><i class="tj-dot tj-dot-qalqalah"></i>ቀልቀላ</span>
+            <span class="tj-chip"><i class="tj-dot tj-dot-silent"></i>የማይነበብ</span>
+          </div>
+          <div class="tajweed-legend-actions">
+            ${scope === 'live' ? `<button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.72rem;" onclick="adjustQuranFontSize(-1)">A-</button><button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.72rem;" onclick="adjustQuranFontSize(1)">A+</button><button type="button" class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:0.72rem;" onclick="toggleQuranScrollMode('live')">${scrollActive ? 'ገጽ በገጽ' : 'ማሸብለል'}</button>` : ''}
+            <button type="button" class="tajweed-toggle-pill ${tajweedColorsEnabled ? '' : 'off'}" onclick="toggleTajweedColors()">የተጅዊድ ቀለማት: ${tajweedColorsEnabled ? 'በርቷል' : 'ጠፍቷል'}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyTajweedVisualState() {
+      const rc = document.getElementById('quran-reader-content');
+      if (rc) rc.classList.toggle('tajweed-off', !tajweedColorsEnabled);
+      const lc = document.getElementById('quran-page-container');
+      if (lc) lc.classList.toggle('tajweed-off', !tajweedColorsEnabled);
+      document.querySelectorAll('.tajweed-toggle-pill').forEach(btn => {
+        btn.classList.toggle('off', !tajweedColorsEnabled);
+        btn.innerText = 'የተጅዊድ ቀለማት: ' + (tajweedColorsEnabled ? 'በርቷል' : 'ጠፍቷል');
       });
     }
+
+    function toggleTajweedColors() {
+      tajweedColorsEnabled = !tajweedColorsEnabled;
+      try { localStorage.setItem('quranTajweedColors', tajweedColorsEnabled ? 'on' : 'off'); } catch (e) {}
+      applyTajweedVisualState();
+    }
+
+    function tajweedUthmaniCore(text, perWord) {
+      const clusters = [];
+      const re = /(\P{Mn})(\p{Mn}*)/gu;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        clusters.push({ base: m[1], marks: m[2] || '', raw: m[0] });
+      }
+      const isArabicLetter = (ch) => /[\u0621-\u064A\u0671-\u06D3]/.test(ch);
+      const SUN_LETTERS = new Set(['ت','ث','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ل','ن']);
+      const IKHFA_LETTERS = new Set(['ت','ث','ج','د','ذ','ز','س','ش','ص','ض','ط','ظ','ف','ق','ك']);
+      const IDGHAM_GHUNNAH_LETTERS = new Set(['ي','ن','م','و']);
+      const IDGHAM_NO_GHUNNAH_LETTERS = new Set(['ل','ر']);
+      const QALQALAH_LETTERS = new Set(['ق','ط','ب','ج','د']);
+
+      const nextArabicIndex = (fromIdx) => {
+        for (let j = fromIdx + 1; j < clusters.length; j++) {
+          if (isArabicLetter(clusters[j].base)) return j;
+        }
+        return -1;
+      };
+      const prevArabicIndex = (fromIdx) => {
+        for (let j = fromIdx - 1; j >= 0; j--) {
+          if (isArabicLetter(clusters[j].base)) return j;
+        }
+        return -1;
+      };
+
+      const classes = new Array(clusters.length).fill('');
+      let seenArabic = false;
+
+      for (let i = 0; i < clusters.length; i++) {
+        const { base, marks } = clusters[i];
+        if (!isArabicLetter(base)) continue;
+
+        const hasShaddah = marks.includes('\u0651');
+        const hasMaddah = marks.includes('\u0653') || marks.includes('\u06E4');
+        const hasZero = marks.includes('\u06DF');
+        const hasSukun = marks.includes('\u0652') || marks.includes('\u06E1');
+        const hasTanween = /[\u064B\u064C\u064D]/.test(marks);
+        const hasVowel = /[\u064E\u064F\u0650\u064B\u064C\u064D]/.test(marks);
+        const hasIqlabMeem = marks.includes('\u06E2') || marks.includes('\u06ED');
+
+        let nIdx = nextArabicIndex(i);
+        if (hasTanween && nIdx !== -1 && (clusters[nIdx].base === 'ى' || clusters[nIdx].base === 'ا') && clusters[nIdx].marks === '') {
+          nIdx = nextArabicIndex(nIdx);
+        }
+        const nextBase = nIdx !== -1 ? clusters[nIdx].base : '';
+        const nextMarks = nIdx !== -1 ? clusters[nIdx].marks : '';
+        const pIdx = prevArabicIndex(i);
+
+        if (hasZero || (base === '\u0671' && seenArabic)) {
+          classes[i] = 'tj-silent';
+          seenArabic = true;
+          continue;
+        }
+        if (base === 'ل' && !hasVowel && !hasSukun && !hasShaddah && pIdx !== -1 && (clusters[pIdx].base === '\u0671' || clusters[pIdx].base === 'ا' || clusters[pIdx].base === 'ل') && SUN_LETTERS.has(nextBase) && nextMarks.includes('\u0651')) {
+          classes[i] = 'tj-silent';
+          seenArabic = true;
+          continue;
+        }
+        const isBareNoonSakin = (base === 'ن' && !hasVowel && !hasShaddah && !marks.includes('\u06E1'));
+        if ((isBareNoonSakin || (hasTanween && !hasIqlabMeem)) && IDGHAM_NO_GHUNNAH_LETTERS.has(nextBase)) {
+          classes[i] = 'tj-silent';
+          seenArabic = true;
+          continue;
+        }
+
+        if ((base === 'ن' || base === 'م') && hasShaddah) {
+          classes[i] = 'tj-ghunnah';
+        } else if (hasIqlabMeem || ((isBareNoonSakin || hasTanween) && nextBase === 'ب')) {
+          classes[i] = 'tj-ghunnah';
+        } else if ((isBareNoonSakin || hasTanween) && (IDGHAM_GHUNNAH_LETTERS.has(nextBase) || IKHFA_LETTERS.has(nextBase))) {
+          classes[i] = 'tj-ghunnah';
+        } else if (base === 'م' && !hasVowel && !hasShaddah && !marks.includes('\u06E1') && (nextBase === 'م' || nextBase === 'ب')) {
+          classes[i] = 'tj-ghunnah';
+        } else if (hasMaddah) {
+          classes[i] = 'tj-madd';
+        } else if (QALQALAH_LETTERS.has(base) && hasSukun) {
+          classes[i] = 'tj-qalqalah';
+        }
+
+        seenArabic = true;
+      }
+
+      if (!perWord) {
+        let out = '', runCls = '', runBuf = '';
+        const flush = () => {
+          if (!runBuf) return;
+          const safe = escHtml(runBuf);
+          out += runCls ? `<span class="${runCls}">${safe}</span>` : safe;
+          runBuf = '';
+        };
+        for (let i = 0; i < clusters.length; i++) {
+          const cls = classes[i];
+          if (cls !== runCls) { flush(); runCls = cls; }
+          runBuf += clusters[i].raw;
+        }
+        flush();
+        return out;
+      }
+
+      const wordsOut = [];
+      let curOut = '', runCls = '', runBuf = '';
+      const flushWordRun = () => {
+        if (!runBuf) return;
+        const safe = escHtml(runBuf);
+        curOut += runCls ? `<span class="${runCls}">${safe}</span>` : safe;
+        runBuf = '';
+      };
+      for (let i = 0; i < clusters.length; i++) {
+        if (clusters[i].raw === ' ') {
+          flushWordRun();
+          runCls = '';
+          wordsOut.push(curOut);
+          curOut = '';
+          continue;
+        }
+        const cls = classes[i];
+        if (cls !== runCls) { flushWordRun(); runCls = cls; }
+        runBuf += clusters[i].raw;
+      }
+      flushWordRun();
+      wordsOut.push(curOut);
+      return wordsOut;
+    }
+
+    function tajweedUthmaniHtml(text) {
+      return tajweedUthmaniCore(text, false);
+    }
+
+    function renderAyahWordsInteractive(ayah, marks) {
+      const cleanRaw = (ayah.text || '').replace(/\[[a-z](?::\d+)?\[([^\]]*)\]/gi, '$1').replace(/\[|\]/g, '');
+      const hasTags = /\[[a-z]/i.test(ayah.text || '');
+      if (hasTags) {
+        const words = (ayah.text || '').split(' ').filter(Boolean);
+        return words.map((w, i) => {
+          const loc = `${ayah.number}-${i}`;
+          const markType = marks[loc] || '';
+          return `<span class="quran-word ${markType}" data-loc="${loc}">${tajweedHtml(w)} </span>`;
+        }).join('');
+      }
+      const words = cleanRaw.split(' ').filter(Boolean);
+      const wordHtmlParts = tajweedUthmaniCore(words.join(' '), true);
+      return words.map((w, i) => {
+        const loc = `${ayah.number}-${i}`;
+        const markType = marks[loc] || '';
+        const inner = wordHtmlParts[i] !== undefined ? wordHtmlParts[i] : escHtml(w);
+        return `<span class="quran-word ${markType}" data-loc="${loc}">${inner} </span>`;
+      }).join('');
+    }
+
     function tajweedHtml(w) {
-      // Strip stray Latin letters, digits and colons that leak from the API, plus any brackets.
       const clean = (t) => t.replace(/[a-zA-Z0-9:]/g, '').replace(/[\[\]]/g, '');
       let out = '', last = 0, m;
       const re = /\[([a-z])[^\[]*\[([^\]]*)\]/gi;
       while ((m = re.exec(w)) !== null) {
-        out += harakatColorize(clean(w.slice(last, m.index)));
-        out += tajweedColorize(clean(m[2]), TAJWEED_COLORS[m[1].toLowerCase()]);
+        const plainSeg = clean(w.slice(last, m.index));
+        if (plainSeg) out += escHtml(plainSeg);
+        const code = m[1].toLowerCase();
+        const cls = TAJWEED_RULE_CLASS[code] || '';
+        const inner = escHtml(clean(m[2]));
+        out += cls ? `<span class="${cls}">${inner}</span>` : inner;
         last = re.lastIndex;
       }
-      return out + harakatColorize(clean(w.slice(last)));
+      const tail = clean(w.slice(last));
+      if (tail) out += escHtml(tail);
+      return out;
     }
     const toArabicDigits = (n) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
-    // NEW: Allows teacher to jump by Page OR by Surah
+    // Unified Jump Modal (Page 1–604, Surah 1–114, Juz 1–30) for both Live Teacher & Offline Reader
     function promptPageChange() {
       if (!liveSessionState.isTeacher) return;
-      if (document.getElementById('page-jump-modal')) return;
-      const m = document.createElement('div');
-      m.className = 'modal-back';
-      m.id = 'page-jump-modal';
-      m.innerHTML = `<div class="modal-card">
-        <div style="font-size:2rem;">📖</div>
-        <h3 style="margin:8px 0;">ወደ የትኛው ገጽ ወይም ሱራ መሄድ ይፈልጋሉ?</h3>
-        <p style="color:#666; font-size:0.85rem; text-align:right;">- ገጽ ቁጥር ብቻ ይጻፉ (ለምሳሌ: 45)<br>- ወይም ለሱራ 's' ብለው ቁጥሩን ይጻፉ (ለምሳሌ ሱራ አል-ካህፍ: s18)</p>
-        <input type="text" id="page-jump-input" value="${liveSessionState.page}" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmPageJump();}" style="width:100%; padding:10px; border-radius:10px; border:1px solid #ccc; text-align:center; font-size:1rem; margin:10px 0;">
-        <button class="btn" style="width:100%; margin-bottom:8px;" onclick="confirmPageJump()">ሂድ</button>
-        <button class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('page-jump-modal').remove()">ይቅር</button>
-      </div>`;
-      m._dismissModal = () => m.remove();
-      document.body.appendChild(m);
-      setTimeout(() => { const el = document.getElementById('page-jump-input'); if (el) { el.focus(); el.select(); } }, 50);
+      openQuranJumpModal('live');
     }
 
-    async function confirmPageJump() {
-      const inputEl = document.getElementById('page-jump-input');
-      const input = inputEl ? inputEl.value : '';
+    async function confirmPageJump(targetPageOverride, modeOverride) {
+      const mode = modeOverride || 'live';
       const modal = document.getElementById('page-jump-modal');
-      if (!input || !input.trim()) { if (modal) modal.remove(); return; }
+      let targetPage = targetPageOverride || null;
+      if (!targetPage) {
+        const inputEl = document.getElementById('page-jump-input');
+        const input = inputEl ? inputEl.value : '';
+        if (!input || !input.trim()) { if (modal) modal.remove(); return; }
+        const trimmed = input.trim();
+        if (trimmed.toLowerCase().startsWith('s')) {
+          const surahNum = parseInt(trimmed.substring(1), 10);
+          if (surahNum >= 1 && surahNum <= 114) targetPage = await getSurahStartPageSafe(surahNum);
+        } else if (trimmed.toLowerCase().startsWith('j')) {
+          const juzNum = parseInt(trimmed.substring(1), 10);
+          if (juzNum >= 1 && juzNum <= 30) targetPage = getJuzStartPageSafe(juzNum);
+        } else {
+          const pageNum = parseInt(trimmed, 10);
+          if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= 604) targetPage = pageNum;
+        }
+      }
       if (modal) modal.remove();
 
-      let targetPage = null;
-      const trimmed = input.trim();
-
-      if (trimmed.toLowerCase().startsWith('s')) {
-        const surahNum = parseInt(trimmed.substring(1), 10);
-        if (surahNum >= 1 && surahNum <= 114) {
-          try {
-            const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}`);
-            const json = await res.json();
-            if (json.data && json.data.ayahs && json.data.ayahs.length > 0) {
-              targetPage = json.data.ayahs[0].page;
-            }
-          } catch (e) {
-            showInfoToast('⚠️', 'ስህተት', 'የሱራ መረጃ ማምጣት አልተቻለም — እባክዎ ኢንተርኔት ያረጋግጡ።');
-            return;
-          }
-        }
-      } else {
-        const pageNum = parseInt(trimmed, 10);
-        if (!isNaN(pageNum) && pageNum >= 1 && pageNum <= 604) {
-          targetPage = pageNum;
-        }
+      if (!targetPage || targetPage < 1 || targetPage > 604) {
+        showInfoToast('⚠️', 'ስህተት', 'እባክዎ ከ 1 እስከ 604 ያለ ትክክለኛ ገጽ ያስገቡ።');
+        return;
       }
 
-      if (targetPage) {
+      if (mode === 'offline') {
+        openQuranPage(targetPage);
+      } else {
         fb.setDoc(fb.doc(fb.db, 'liveSessions', liveSessionState.studentUid), { page: targetPage, marks: {}, drawings: [] }, { mergeFields: ['page', 'marks', 'drawings'] });
         saveStudentLastPage(liveSessionState.studentUid, targetPage);
-      } else {
-        showInfoToast('⚠️', 'ስህተት', 'እባክዎ ከ 1 እስከ 604 ያለ ትክክለኛ ገጽ ወይም ከ s1 እስከ s114 ያለ ሱራ ያስገቡ።');
       }
     }
 
-    // UPDATED: Renders the Clickable Surah title inside the scrolling view
-    function renderQuranPage(ayahs, marks, interactive) {
+    function buildMushafCardHtml(pageNum, ayahs, opts) {
+      const options = opts || {};
+      const first = ayahs[0] || {};
+      const firstSNum = (first.surah && first.surah.number) || first.surahNum || 0;
+      const amSurahTitle = getAmharicSurahName(firstSNum, '');
+      const surahTitle = (first.surah && (first.surah.name || first.surah.nameArabic)) || '';
+      const juzNum = first.juz || (quranData ? getJuzForGlobalAyah(first.number || MUSHAF_PAGE_STARTS[pageNum - 1]) : '');
+      const headerClick = options.clickableHeader ? 'onclick="promptPageChange()" style="cursor:pointer;"' : (options.offlineHeader ? 'onclick="openQuranJumpModal(\'offline\')" style="cursor:pointer;"' : '');
+      const fontPx = (1.45 + quranFontStep * 0.16) + 'rem';
+      let bodyHtml = '';
+      ayahs.forEach((ayah, idx) => {
+        const sNum = (ayah.surah && ayah.surah.number) || ayah.surahNum || 0;
+        const vInSurah = ayah.numberInSurah || ayah.ayahInSurah || 1;
+        const sAr = (ayah.surah && (ayah.surah.name || ayah.surah.nameArabic)) || '';
+        if (vInSurah === 1 && sAr) {
+          bodyHtml += `<div class="mushaf-surah-banner">${escHtml(sAr.startsWith('سورة') || sAr.startsWith('سُورَة') ? sAr : 'سُورَةُ ' + sAr)}</div>`;
+          const rawPlain = (ayah.text || '').replace(/\[[a-z](?::\d+)?\[([^\]]*)\]/gi, '$1').replace(/\[|\]/g, '').trim();
+          if (sNum !== 1 && sNum !== 9 && !rawPlain.startsWith('بِسْمِ')) {
+            const basmalahTxt = (quranData && quranData.surahs && quranData.surahs[0] && quranData.surahs[0].verses[0]) || 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+            bodyHtml += `<span class="basmalah">${tajweedUthmaniHtml(basmalahTxt)}</span>`;
+          }
+        }
+        if (options.interactiveWords) {
+          bodyHtml += renderAyahWordsInteractive(ayah, options.marks || {});
+        } else {
+          bodyHtml += `${tajweedUthmaniHtml(ayah.text)} `;
+        }
+        bodyHtml += `<span class="quran-ayah-end len${String(vInSurah).length}"><span class="n">${toArabicDigits(vInSurah)}</span></span> `;
+      });
+
+      return `
+        <div class="mushaf-page-card ${options.activeLive ? 'active-live-page' : ''}" data-page="${pageNum}" ${options.touchLock ? 'style="touch-action:none;"' : ''}>
+          <div class="mushaf-page-meta-bar" ${headerClick}>
+            <span>${amSurahTitle ? escHtml(amSurahTitle) + ' · ' : ''}${juzNum ? 'ጁዝ ' + juzNum + ' · ' : ''}ገጽ ${pageNum} / 604</span>
+            <span class="mushaf-page-meta-ar">${escHtml(surahTitle)}${options.clickableHeader ? ' ▾' : ''}</span>
+          </div>
+          <div class="mushaf-page-body" style="font-size:${fontPx};">${bodyHtml}</div>
+          <div class="mushaf-page-footer">— ${toArabicDigits(pageNum)} (${pageNum}) —</div>
+        </div>
+      `;
+    }
+
+    // UPDATED: Renders unified Mushaf page card (or scrollable stack) + 4-color legend + swipe
+    async function renderQuranPage(ayahs, marks, interactive) {
       const container = document.getElementById('quran-page-container');
-      const firstSurah = (ayahs[0] && ayahs[0].surah && ayahs[0].surah.name) || '';
+      container.classList.toggle('tajweed-off', !tajweedColorsEnabled);
       document.body.classList.toggle('mushaf-mode', !!liveSessionState.mushafMode);
       const mb = document.getElementById('mushaf-btn'); if (mb) mb.classList.toggle('on', !!liveSessionState.mushafMode);
 
-      // The Clickable Surah Title Badge (clickable for the teacher only)
-      let html = `
-        <div ${liveSessionState.isTeacher ? 'onclick="promptPageChange()"' : ''} style="text-align:center; font-family:'Amiri Quran', 'Amiri', serif; font-size:1.4rem; color:var(--primary-dark); margin: 0 auto 12px auto; padding: 6px 16px; background: linear-gradient(135deg, #FBF6E8, #F4E9C9); border-radius: 16px; box-shadow: 0 4px 12px rgba(17,74,77,0.06); border: 1px solid #D9C38C; display:inline-block; cursor:${liveSessionState.isTeacher ? 'pointer' : 'default'}; font-weight:400;">
-          ${firstSurah}${liveSessionState.isTeacher ? ' ▾' : ''} <span style="font-size:1rem; opacity:0.8; margin-right:8px;">(ገጽ ${liveSessionState.page})</span>
-        </div>
-      `;
-
       if (liveSessionState.mushafMode) {
-        // IMAGE MODE: the real Mushaf page (no painting here)
+        const firstSurah = (ayahs[0] && ayahs[0].surah && ayahs[0].surah.name) || '';
         const t = liveSessionState.isTeacher;
-        html += `
+        container.innerHTML = `
+          <div ${t ? 'onclick="promptPageChange()"' : ''} style="text-align:center; font-family:'Amiri Quran', 'Amiri', serif; font-size:1.35rem; color:var(--primary-dark); margin: 0 auto 12px auto; padding: 6px 16px; background: linear-gradient(135deg, #FBF6E8, #F4E9C9); border-radius: 16px; box-shadow: 0 4px 12px rgba(17,74,77,0.06); border: 1px solid #D9C38C; display:inline-block; cursor:${t ? 'pointer' : 'default'}; font-weight:400;">
+            ${escHtml(firstSurah)}${t ? ' ▾' : ''} <span style="font-size:0.95rem; opacity:0.8; margin-right:8px;">(ገጽ ${liveSessionState.page} / 604)</span>
+          </div>
           <div style="position:relative; display:inline-block; width:100%; max-width:550px; margin:0 auto;">
             <img data-idx="0" id="mushaf-bg" src="${MUSHAF_IMG_SOURCES[0](liveSessionState.page)}" onload="initMushafCanvas()" onerror="mushafImgError(this)" alt="Mushaf page ${liveSessionState.page}" style="width:100%; border-radius:8px; box-shadow:0 4px 16px rgba(0,0,0,0.15); background:#fff; display:block;">
             <canvas id="mushaf-canvas" style="position:absolute; top:0; left:0; width:100%; height:100%; z-index:10; touch-action:${t && currentTajweedTool !== 'hand' ? 'none' : 'auto'}; pointer-events:${t ? 'auto' : 'none'};"></canvas>
           </div>`;
-      } else {
-        // TEXT MODE: text with the painting tools
-        const lockScroll = liveSessionState.isTeacher && currentTajweedTool !== 'hand';
-        html += `<div class="quran-page" style="touch-action: ${lockScroll ? 'none' : 'auto'}">`;
-        ayahs.forEach(ayah => {
-          const words = ayah.text.split(' ').filter(Boolean);
-          words.forEach((w, i) => {
-            const loc = `${ayah.number}-${i}`;
-            const markType = marks[loc] || '';
-            html += `<span class="quran-word ${markType}" data-loc="${loc}">${tajweedHtml(w)} </span>`;
+        return;
+      }
+
+      const lockScroll = liveSessionState.isTeacher && currentTajweedTool !== 'hand';
+      let html = renderTajweedLegendBarHtml('live');
+
+      if (liveScrollMode) {
+        try { await ensureQuranData(); } catch (e) {}
+        const startP = Math.max(1, liveSessionState.page - 1);
+        const endP = Math.min(604, liveSessionState.page + 2);
+        html += `<div class="mushaf-pages-stack">`;
+        for (let p = startP; p <= endP; p++) {
+          const isCurrent = (p === liveSessionState.page);
+          const pAyahs = isCurrent ? ayahs : (quranData ? getOfflinePageAyahs(p) : []);
+          if (!pAyahs.length) continue;
+          html += buildMushafCardHtml(p, pAyahs, {
+            clickableHeader: liveSessionState.isTeacher,
+            interactiveWords: isCurrent,
+            activeLive: isCurrent,
+            marks: isCurrent ? marks : {},
+            touchLock: isCurrent && lockScroll
           });
-          html += `<span class="quran-ayah-end len${String(ayah.numberInSurah).length}"><span class="n">${toArabicDigits(ayah.numberInSurah)}</span></span> `;
+        }
+        html += `</div>`;
+      } else {
+        html += buildMushafCardHtml(liveSessionState.page, ayahs, {
+          clickableHeader: liveSessionState.isTeacher,
+          interactiveWords: true,
+          marks: marks,
+          touchLock: lockScroll
         });
-        html += '</div>';
+      }
+
+      if (liveSessionState.isTeacher && !liveScrollMode) {
+        html += `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:10px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="teacherChangePage(-1)" ${liveSessionState.page <= 1 ? 'disabled' : ''}>‹ የቀድሞ ገጽ</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="promptPageChange()">ገጽ ${liveSessionState.page} / 604 ▾</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="teacherChangePage(1)" ${liveSessionState.page >= 604 ? 'disabled' : ''}>ቀጣይ ገጽ ›</button>
+          </div>
+        `;
       }
       container.innerHTML = html;
+      if (liveScrollMode) {
+        const activeCard = container.querySelector('.mushaf-page-card.active-live-page');
+        if (activeCard) activeCard.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
     }
 
     // ---- Swipe-to-paint engine (teacher) ----
@@ -3288,11 +3696,12 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       const pen = document.getElementById('pen-' + tool); if (pen) pen.classList.add('selected');
       const cv = document.getElementById('mushaf-canvas');
       if (cv) cv.style.touchAction = (liveSessionState.isTeacher && tool !== 'hand') ? 'none' : 'auto';
-      const page = document.querySelector('.quran-page');
-      if (page) page.style.touchAction = (liveSessionState.isTeacher && tool !== 'hand') ? 'none' : 'auto';
+      const page = document.querySelector('.mushaf-page-card.active-live-page, .mushaf-page-card, .quran-page');
+      if (page) page.style.touchAction = (liveSessionState.isTeacher && tool !== 'hand') ? 'none' : 'pan-y';
     }
 
     function paintWord(el) {
+      el = el && el.closest ? el.closest('.quran-word') : el;
       if (!liveSessionState.isTeacher || currentTajweedTool === 'hand' || !el || !el.classList || !el.classList.contains('quran-word')) return;
       const loc = el.getAttribute('data-loc'); if (!loc) return;
       const target = currentTajweedTool === 'eraser' ? '' : currentTajweedTool;
@@ -3311,15 +3720,32 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
 
     (function initQuranPainting() {
       const box = document.getElementById('quran-page-container');
+      let swipeX = 0, swipeY = 0;
       const stop = () => { if (isPainting) { isPainting = false; syncQuranMarks(); } };
       box.addEventListener('mousedown', (e) => { isPainting = true; paintWord(e.target); });
       box.addEventListener('mouseover', (e) => { if (isPainting) paintWord(e.target); });
       window.addEventListener('mouseup', stop);
-      box.addEventListener('touchstart', (e) => { isPainting = true; paintWord(e.target); }, { passive: true });
+      box.addEventListener('touchstart', (e) => {
+        if (currentTajweedTool === 'hand' && e.touches && e.touches.length === 1) {
+          swipeX = e.touches[0].clientX; swipeY = e.touches[0].clientY;
+        }
+        isPainting = true; paintWord(e.target);
+      }, { passive: true });
       box.addEventListener('touchmove', (e) => {
         if (!isPainting || currentTajweedTool === 'hand') return;
         const t = e.touches[0];
         paintWord(document.elementFromPoint(t.clientX, t.clientY));
+      }, { passive: true });
+      box.addEventListener('touchend', (e) => {
+        if (liveSessionState.isTeacher && currentTajweedTool === 'hand' && !liveScrollMode && swipeX && e.changedTouches && e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - swipeX;
+          const dy = e.changedTouches[0].clientY - swipeY;
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            teacherChangePage(dx < 0 ? 1 : -1);
+          }
+        }
+        swipeX = 0; swipeY = 0;
+        stop();
       }, { passive: true });
       window.addEventListener('touchend', stop);
       window.addEventListener('touchcancel', stop);
@@ -3534,6 +3960,7 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
         }
         appData = snap.data();
         if (!appData.levels) appData.levels = [];
+        try { localStorage.setItem('ll_cached_app_data', JSON.stringify(appData)); } catch (e) {}
         if (currentUser && !isAdmin) {
           const nowTeacher = isDynamicTeacher(currentUser.email) || fb.TEACHER_EMAILS.map(e => e.toLowerCase()).includes((currentUser.email || '').toLowerCase());
           if (nowTeacher !== isTeacher) {
@@ -3544,12 +3971,21 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
         if (document.getElementById('student-home').classList.contains('active')) renderStudentHome();
         if (document.getElementById('lessons-view').classList.contains('active')) renderLessonsView();
       }, (err) => {
-        // Without this, a dropped connection or a slow/failed first fetch left the
-        // Lessons screen permanently blank with no explanation and no way to recover
-        // short of force-closing the app.
         console.error('Content listener failed:', err);
-        contentLoadFailed = true;
-        if (document.getElementById('lessons-view').classList.contains('active')) renderLessonsView();
+        let loadedFromCache = false;
+        try {
+          const cached = JSON.parse(localStorage.getItem('ll_cached_app_data') || 'null');
+          if (cached && cached.levels && cached.levels.length) {
+            appData = cached;
+            loadedFromCache = true;
+            if (document.getElementById('student-home').classList.contains('active')) renderStudentHome();
+            if (document.getElementById('lessons-view').classList.contains('active')) renderLessonsView();
+          }
+        } catch (e) {}
+        if (!loadedFromCache) {
+          contentLoadFailed = true;
+          if (document.getElementById('lessons-view').classList.contains('active')) renderLessonsView();
+        }
       });
     }
 
@@ -3697,10 +4133,22 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
 
     async function fetchLessonQuestions(lessonId, forceRefresh = false) {
       if (!forceRefresh && lessonQuestionsCache[lessonId]) return lessonQuestionsCache[lessonId];
-      const snap = await fb.getDoc(fb.doc(fb.db, 'content', 'main', 'lessons', lessonId));
-      const questions = snap.exists() ? (snap.data().questions || []) : [];
-      lessonQuestionsCache[lessonId] = questions;
-      return questions;
+      try {
+        const snap = await fb.getDoc(fb.doc(fb.db, 'content', 'main', 'lessons', lessonId));
+        const questions = snap.exists() ? (snap.data().questions || []) : [];
+        lessonQuestionsCache[lessonId] = questions;
+        try { localStorage.setItem('ll_q_' + lessonId, JSON.stringify(questions)); } catch (e) {}
+        return questions;
+      } catch (e) {
+        try {
+          const cached = JSON.parse(localStorage.getItem('ll_q_' + lessonId) || 'null');
+          if (Array.isArray(cached) && cached.length) {
+            lessonQuestionsCache[lessonId] = cached;
+            return cached;
+          }
+        } catch (e2) {}
+        return [];
+      }
     }
 
     async function saveLessonQuestions(lessonId, questions) {
@@ -3929,11 +4377,17 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       initQuranReader();
     }
 
-    // --- Offline Quran reader: 114 surahs / 6236 verses bundled in quran-ar.json
-    // next to index.html, so once unlocked it reads with zero network/data use.
+    // --- Offline & Unified 604-Page Medina Mushaf Reader ---
+    const MUSHAF_PAGE_STARTS = [1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222];
+    const MUSHAF_JUZ_STARTS = [1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,2215,2484,2674,2876,3215,3386,3564,3733,4090,4265,4511,4706,5105,5242,5673];
     let quranData = null;
+    let mushafSurahGlobalStarts = null;
     let quranReaderInited = false;
     let currentSurahNum = null;
+    let currentQuranPage = 1;
+    let quranScrollEndPage = 1;
+    let quranScrollMode = localStorage.getItem('quranScrollMode') === 'scroll';
+    let liveScrollMode = false;
     let quranFontStep = parseInt(localStorage.getItem('quranFontStep') || '0', 10);
 
     async function ensureQuranData() {
@@ -3941,7 +4395,117 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       const res = await fetch('quran-ar.json');
       if (!res.ok) throw new Error('quran-ar.json fetch failed: ' + res.status);
       quranData = await res.json();
+      let g = 1;
+      mushafSurahGlobalStarts = quranData.surahs.map(s => { const start = g; g += s.verses.length; return start; });
       return quranData;
+    }
+
+    function getBinaryRangeIndex(arr, val) {
+      let lo = 0, hi = arr.length - 1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (arr[mid] <= val) lo = mid + 1; else hi = mid - 1;
+      }
+      return Math.max(0, hi);
+    }
+
+    function getPageForGlobalAyah(g) { return getBinaryRangeIndex(MUSHAF_PAGE_STARTS, g) + 1; }
+    function getJuzForGlobalAyah(g) { return getBinaryRangeIndex(MUSHAF_JUZ_STARTS, g) + 1; }
+
+    function globalToSurahAyah(g) {
+      const idx = getBinaryRangeIndex(mushafSurahGlobalStarts, g);
+      return { surahIdx: idx, surahNum: idx + 1, ayahInSurah: (g - mushafSurahGlobalStarts[idx]) + 1 };
+    }
+
+    async function getSurahStartPageSafe(surahNum) {
+      try {
+        await ensureQuranData();
+        return getPageForGlobalAyah(mushafSurahGlobalStarts[surahNum - 1]);
+      } catch (e) {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahNum}`);
+        const json = await res.json();
+        return (json && json.data && json.data.ayahs && json.data.ayahs[0] && json.data.ayahs[0].page) || 1;
+      }
+    }
+
+    function getJuzStartPageSafe(juzNum) {
+      const g = MUSHAF_JUZ_STARTS[Math.max(0, Math.min(29, juzNum - 1))];
+      return getPageForGlobalAyah(g);
+    }
+
+    function getOfflinePageAyahs(pageNum) {
+      if (!quranData || !mushafSurahGlobalStarts) return [];
+      const p = Math.max(1, Math.min(604, pageNum));
+      const startG = MUSHAF_PAGE_STARTS[p - 1];
+      const endG = p < 604 ? (MUSHAF_PAGE_STARTS[p] - 1) : 6236;
+      const juz = getJuzForGlobalAyah(startG);
+      const out = [];
+      for (let g = startG; g <= endG; g++) {
+        const { surahIdx, surahNum, ayahInSurah } = globalToSurahAyah(g);
+        const s = quranData.surahs[surahIdx];
+        out.push({
+          number: g,
+          numberInSurah: ayahInSurah,
+          text: s.verses[ayahInSurah - 1],
+          surah: { number: surahNum, name: 'سورة ' + s.nameArabic, englishName: s.name, nameArabic: s.nameArabic },
+          juz
+        });
+      }
+      return out;
+    }
+
+    function getOfflinePageMeta(pageNum) {
+      const p = Math.max(1, Math.min(604, pageNum));
+      const startG = MUSHAF_PAGE_STARTS[p - 1];
+      const { surahIdx, surahNum } = globalToSurahAyah(startG);
+      const s = quranData.surahs[surahIdx];
+      return { pageNum: p, juzNum: getJuzForGlobalAyah(startG), surahNum, surahName: s.name, surahNameArabic: s.nameArabic };
+    }
+
+    function saveOfflinePageBookmark(pageNum) {
+      const p = Math.max(1, Math.min(604, pageNum));
+      currentQuranPage = p;
+      try { localStorage.setItem('quranLastPage', String(p)); } catch (e) {}
+      if (quranData) {
+        const meta = getOfflinePageMeta(p);
+        currentSurahNum = meta.surahNum;
+        try { localStorage.setItem('quranLastSurah', String(meta.surahNum)); } catch (e) {}
+        refreshContinueReadingCard();
+      }
+    }
+
+    const AMHARIC_SURAH_NAMES = [
+      'አል-ፋቲሃ','አል-በቀራህ','አል-ዒምራን','አን-ኒሳእ','አል-ማኢዳህ','አል-አንዓም','አል-አዕራፍ','አል-አንፋል','አት-ተውባህ','ዩኑስ',
+      'ሁድ','ዩሱፍ','አር-ረዕድ','ኢብራሂም','አል-ሒጅር','አን-ነሕል','አል-ኢስራእ','አል-ከህፍ','መርየም','ጣሃ',
+      'አል-አንቢያእ','አል-ሐጅ','አል-ሙእሚኑን','አን-ኑር','አል-ፉርቃን','አሽ-ሹዓራእ','አን-ነምል','አል-ቀሶስ','አል-ዐንከቡት','አር-ሩም',
+      'ሉቅማን','አስ-ሰጅዳህ','አል-አሕዛብ','ሰበእ','ፋጢር','ያሲን','አስ-ሷፋት','ሷድ','አዝ-ዙመር','ጋፊር',
+      'ፉሲለት','አሽ-ሹራ','አዝ-ዙኽሩፍ','አድ-ዱኻን','አል-ጃሲያህ','አል-አሕቃፍ','ሙሐመድ','አል-ፈትሕ','አል-ሑጁራት','ቃፍ',
+      'አዝ-ዛሪያት','አጥ-ጡር','አን-ነጅም','አል-ቀመር','አር-ረሕማን','አል-ዋቂዐህ','አል-ሐዲድ','አል-ሙጃደላህ','አል-ሐሽር','አል-ሙምተሒናህ',
+      'አስ-ሶፍ','አል-ጁሙዓህ','አል-ሙናፊቁን','አት-ተጋቡን','አጥ-ጦላቅ','አት-ተሕሪም','አል-ሙልክ','አል-ቀለም','አል-ሓቃህ','አል-መዓሪጅ',
+      'ኑሕ','አል-ጂን','አል-ሙዘሚል','አል-ሙደሲር','አል-ቂያማህ','አል-ኢንሳን','አል-ሙርሰላት','አን-ነበእ','አን-ናዚዓት','ዐበሰ',
+      'አት-ተክዊር','አል-ኢንፊጧር','አል-ሙጦፊፊን','አል-ኢንሺቃቅ','አል-ቡሩጅ','አጥ-ጧሪቅ','አል-አዕላ','አል-ጋሺያህ','አል-ፈጅር','አል-በለድ',
+      'አሽ-ሸምስ','አል-ለይል','አድ-ዱሓ','አሽ-ሸርሕ','አት-ቲን','አል-ዐለቅ','አል-ቀድር','አል-በዪናህ','አዝ-ዘልዘላህ','አል-ዓዲያት',
+      'አል-ቃሪዓህ','አት-ተካሱር','አል-ዐስር','አል-ሁመዛህ','አል-ፊል','ቁረይሽ','አል-ማዑን','አል-ከውሰር','አል-ካፊሩን','አን-ነስር',
+      'አል-መሰድ','አል-ኢኽላስ','አል-ፈለቅ','አን-ናስ'
+    ];
+    function getAmharicSurahName(num, fallback) {
+      return (num >= 1 && num <= 114 && AMHARIC_SURAH_NAMES[num - 1]) || fallback || '';
+    }
+
+    function refreshContinueReadingCard() {
+      const continueCard = document.getElementById('quran-continue-card');
+      if (!continueCard || !quranData) return;
+      const savedPage = parseInt(localStorage.getItem('quranLastPage') || '0', 10);
+      const savedSurah = parseInt(localStorage.getItem('quranLastSurah') || '0', 10);
+      const pageToShow = (savedPage >= 1 && savedPage <= 604) ? savedPage : (savedSurah >= 1 && savedSurah <= 114 ? getPageForGlobalAyah(mushafSurahGlobalStarts[savedSurah - 1]) : 0);
+      if (pageToShow >= 1) {
+        const meta = getOfflinePageMeta(pageToShow);
+        const amName = getAmharicSurahName(meta.surahNum, meta.surahName);
+        continueCard.style.display = 'block';
+        continueCard.innerHTML = `📖 ንባብዎን ይቀጥሉ — ገጽ ${meta.pageNum} · ${escHtml(amName)} <span style="font-family:var(--font-arabic); direction:rtl; display:inline-block;">${escHtml(meta.surahNameArabic)}</span>`;
+      } else {
+        continueCard.style.display = 'none';
+      }
     }
 
     async function initQuranReader() {
@@ -3950,20 +4514,22 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
         await ensureQuranData();
         quranReaderInited = true;
         renderSurahList('');
-        const lastNum = parseInt(localStorage.getItem('quranLastSurah') || '0', 10);
-        const continueCard = document.getElementById('quran-continue-card');
-        if (lastNum >= 1 && lastNum <= 114) {
-          const s = quranData.surahs[lastNum - 1];
-          continueCard.style.display = 'block';
-          continueCard.innerHTML = `📖 ንባብዎን ይቀጥሉ — ${s.number}. ${escHtml(s.name)} <span style="font-family:var(--font-arabic); direction:rtl; display:inline-block;">${escHtml(s.nameArabic)}</span>`;
-        } else {
-          continueCard.style.display = 'none';
-        }
+        refreshContinueReadingCard();
+        const savedPage = parseInt(localStorage.getItem('quranLastPage') || '0', 10);
+        const savedSurah = parseInt(localStorage.getItem('quranLastSurah') || '0', 10);
+        const resumeP = (savedPage >= 1 && savedPage <= 604) ? savedPage : (savedSurah >= 1 && savedSurah <= 114 ? getPageForGlobalAyah(mushafSurahGlobalStarts[savedSurah - 1]) : 0);
+        if (resumeP >= 1) openQuranPage(resumeP);
       } catch (e) {
         console.error('Quran data load failed', e);
         document.getElementById('quran-surah-list').innerHTML =
           '<p style="color:#C62828; text-align:center;">ይቅርታ፣ የቁርኣን ጽሑፉን መጫን አልተቻለም። እንደገና ይሞክሩ።</p>';
       }
+    }
+
+    function resumeLastPage() {
+      const savedPage = parseInt(localStorage.getItem('quranLastPage') || '0', 10);
+      if (savedPage >= 1 && savedPage <= 604) { openQuranPage(savedPage); return; }
+      resumeLastSurah();
     }
 
     function resumeLastSurah() {
@@ -3975,23 +4541,28 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       const rawTrimmed = (filter || '').trim();
       const q = rawTrimmed.toLowerCase();
       const list = document.getElementById('quran-surah-list');
-      const rows = quranData.surahs.filter(s =>
-        !q || s.name.toLowerCase().includes(q) || s.nameArabic.includes(rawTrimmed) || String(s.number) === q
-      );
+      const rows = quranData.surahs.filter(s => {
+        const amName = getAmharicSurahName(s.number, s.name);
+        return !q || amName.includes(rawTrimmed) || s.name.toLowerCase().includes(q) || s.nameArabic.includes(rawTrimmed) || String(s.number) === q;
+      });
       if (rows.length === 0) {
         list.innerHTML = '<p style="color:#888; text-align:center;">ምንም አልተገኘም</p>';
         return;
       }
-      list.innerHTML = rows.map(s => `
+      list.innerHTML = rows.map(s => {
+        const startPage = mushafSurahGlobalStarts ? getPageForGlobalAyah(mushafSurahGlobalStarts[s.number - 1]) : 1;
+        const amName = getAmharicSurahName(s.number, s.name);
+        return `
         <div class="quran-surah-item" onclick="openSurah(${s.number})">
           <div class="quran-surah-num">${s.number}</div>
           <div class="quran-surah-info">
-            <div class="quran-surah-name-en">${escHtml(s.name)}</div>
-            <div class="quran-surah-meta">${s.place === 'Mecca' ? '🕋 መካ' : '🕌 መዲና'} · ${s.verseCount} አንቀጾች</div>
+            <div class="quran-surah-name-en">${escHtml(amName)}</div>
+            <div class="quran-surah-meta">${s.place === 'Mecca' ? '🕋 መካ' : '🕌 መዲና'} · ${s.verseCount} አንቀጾች · ገጽ ${startPage}</div>
           </div>
           <div class="quran-surah-name-ar">${escHtml(s.nameArabic)}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function filterSurahList(value) {
@@ -3999,11 +4570,17 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
     }
 
     function openSurah(num) {
-      currentSurahNum = num;
-      localStorage.setItem('quranLastSurah', String(num));
+      if (!quranData || !mushafSurahGlobalStarts) return;
+      const startPage = getPageForGlobalAyah(mushafSurahGlobalStarts[Math.max(0, Math.min(113, num - 1))]);
+      openQuranPage(startPage);
+    }
+
+    function openQuranPage(pageNum) {
+      const p = Math.max(1, Math.min(604, pageNum || 1));
+      saveOfflinePageBookmark(p);
       document.getElementById('quran-surah-list-box').style.display = 'none';
       document.getElementById('quran-reader-box').style.display = 'block';
-      renderSurahReader();
+      renderOfflineMushaf();
     }
 
     function closeSurahReader() {
@@ -4011,35 +4588,200 @@ unsubLiveSession = fb.onSnapshot(fb.doc(fb.db, 'liveSessions', studentUid), asyn
       document.getElementById('quran-surah-list-box').style.display = 'block';
     }
 
-    function navigateSurah(delta) {
-      const next = currentSurahNum + delta;
-      if (next < 1 || next > 114) return;
-      openSurah(next);
+    function navigateQuranPage(delta) {
+      const next = currentQuranPage + delta;
+      if (next < 1 || next > 604) return;
+      openQuranPage(next);
     }
 
-    function renderSurahReader() {
-      const s = quranData.surahs[currentSurahNum - 1];
-      document.getElementById('quran-reader-title').innerText = `${s.number}. ${s.name} (${s.nameArabic})`;
-      const needsBasmalah = s.number !== 1 && s.number !== 9;
-      const surahBannerHtml = `<div class="mushaf-surah-banner">سُورَةُ ${escHtml(s.nameArabic)}</div>`;
-      const basmalahHtml = needsBasmalah
-        ? `<span class="basmalah">${escHtml(quranData.surahs[0].verses[0])}</span>`
-        : '';
-      const versesHtml = s.verses.map((v, i) =>
-        `${escHtml(v)}<span class="quran-ayah-end len${String(i + 1).length}"><span class="n">${toArabicDigits(i + 1)}</span></span> `
-      ).join('');
-      document.getElementById('quran-reader-content').innerHTML = surahBannerHtml + basmalahHtml + versesHtml;
-      document.getElementById('quran-reader-content').style.fontSize = (1.45 + quranFontStep * 0.16) + 'rem';
-      document.getElementById('quran-prev-surah-btn').disabled = s.number === 1;
-      document.getElementById('quran-next-surah-btn').disabled = s.number === 114;
+    function navigateSurah(delta) { navigateQuranPage(delta); }
+
+    function toggleQuranScrollMode(scope) {
+      if (scope === 'live') {
+        liveScrollMode = !liveScrollMode;
+        const container = document.getElementById('quran-page-container');
+        if (container) {
+          const cached = quranPageCache[liveSessionState.page];
+          if (cached) renderQuranPage(cached, liveSessionState.marks, liveSessionState.isTeacher);
+        }
+        return;
+      }
+      quranScrollMode = !quranScrollMode;
+      try { localStorage.setItem('quranScrollMode', quranScrollMode ? 'scroll' : 'flip'); } catch (e) {}
+      renderOfflineMushaf();
+    }
+
+    function updateOfflineHeaderMeta(pageNum) {
+      const meta = getOfflinePageMeta(pageNum);
+      const amName = getAmharicSurahName(meta.surahNum, meta.surahName);
+      const titleEl = document.getElementById('quran-reader-title');
+      if (titleEl) titleEl.innerText = `${amName} (${meta.surahNameArabic}) · ጁዝ ${meta.juzNum} · ገጽ ${meta.pageNum}`;
+      const pill = document.getElementById('quran-bottom-page-pill');
+      if (pill) pill.innerText = `${meta.pageNum} / 604 ▾`;
+      const prevBtn = document.getElementById('quran-prev-surah-btn');
+      const nextBtn = document.getElementById('quran-next-surah-btn');
+      if (prevBtn) prevBtn.disabled = meta.pageNum <= 1;
+      if (nextBtn) nextBtn.disabled = meta.pageNum >= 604;
+    }
+
+    function renderOfflineMushaf() {
+      const contentEl = document.getElementById('quran-reader-content');
+      const barEl = document.getElementById('offline-tajweed-bar');
+      const scrollBtn = document.getElementById('offline-scroll-btn');
+      const navRow = document.getElementById('quran-reader-nav-row');
+      if (barEl) barEl.innerHTML = renderTajweedLegendBarHtml('offline');
+      if (scrollBtn) scrollBtn.innerText = quranScrollMode ? 'ገጽ በገጽ' : 'ማሸብለል';
+      if (navRow) navRow.style.display = quranScrollMode ? 'none' : 'flex';
+      contentEl.classList.toggle('tajweed-off', !tajweedColorsEnabled);
+      updateOfflineHeaderMeta(currentQuranPage);
+
+      if (quranScrollMode) {
+        quranScrollEndPage = Math.min(604, currentQuranPage + 3);
+        let html = '';
+        if (currentQuranPage > 1) {
+          html += `<button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:12px;" onclick="loadMoreOfflineScroll(-3)">▲ ቀድሞ ገጾችን ጫን</button>`;
+        }
+        html += `<div class="mushaf-pages-stack" id="offline-pages-stack">`;
+        for (let p = currentQuranPage; p <= quranScrollEndPage; p++) {
+          html += buildMushafCardHtml(p, getOfflinePageAyahs(p), { offlineHeader: true });
+        }
+        html += `</div>`;
+        if (quranScrollEndPage < 604) {
+          html += `<button type="button" class="btn btn-outline btn-sm" id="offline-load-more-btn" style="width:100%; margin-top:12px;" onclick="loadMoreOfflineScroll(4)">▼ ተጨማሪ ገጾችን ጫን</button>`;
+        }
+        contentEl.innerHTML = html;
+      } else {
+        contentEl.innerHTML = buildMushafCardHtml(currentQuranPage, getOfflinePageAyahs(currentQuranPage), { offlineHeader: true });
+      }
       document.getElementById('quran-reader-box').scrollIntoView({ block: 'start' });
+    }
+
+    function loadMoreOfflineScroll(step) {
+      if (step < 0) {
+        const prevStart = Math.max(1, currentQuranPage + step);
+        openQuranPage(prevStart);
+        return;
+      }
+      const stack = document.getElementById('offline-pages-stack');
+      if (!stack || quranScrollEndPage >= 604) return;
+      const newEnd = Math.min(604, quranScrollEndPage + step);
+      let extra = '';
+      for (let p = quranScrollEndPage + 1; p <= newEnd; p++) {
+        extra += buildMushafCardHtml(p, getOfflinePageAyahs(p), { offlineHeader: true });
+      }
+      quranScrollEndPage = newEnd;
+      stack.insertAdjacentHTML('beforeend', extra);
+      const moreBtn = document.getElementById('offline-load-more-btn');
+      if (moreBtn && quranScrollEndPage >= 604) moreBtn.style.display = 'none';
+    }
+
+    // Auto-append pages and auto-bookmark current visible page during Scroll Mode + swipe in Flip Mode
+    (function initOfflineQuranInteractions() {
+      let sx = 0, sy = 0, scrollTick = false;
+      window.addEventListener('scroll', () => {
+        if (!quranScrollMode || scrollTick) return;
+        const qView = document.getElementById('quran-view');
+        const rBox = document.getElementById('quran-reader-box');
+        if (!qView || !qView.classList.contains('active') || !rBox || rBox.style.display === 'none') return;
+        scrollTick = true;
+        requestAnimationFrame(() => {
+          scrollTick = false;
+          const cards = document.querySelectorAll('#offline-pages-stack .mushaf-page-card');
+          let visiblePage = currentQuranPage;
+          for (const card of cards) {
+            const rect = card.getBoundingClientRect();
+            if (rect.bottom > 110 && rect.top < window.innerHeight * 0.6) {
+              visiblePage = parseInt(card.getAttribute('data-page'), 10) || visiblePage;
+              break;
+            }
+          }
+          if (visiblePage !== currentQuranPage) {
+            saveOfflinePageBookmark(visiblePage);
+            updateOfflineHeaderMeta(visiblePage);
+          }
+          if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 450) && quranScrollEndPage < 604) {
+            loadMoreOfflineScroll(3);
+          }
+        });
+      }, { passive: true });
+
+      const content = document.getElementById('quran-reader-content');
+      if (content) {
+        content.addEventListener('touchstart', (e) => {
+          if (quranScrollMode || !e.touches || e.touches.length !== 1) return;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        }, { passive: true });
+        content.addEventListener('touchend', (e) => {
+          if (quranScrollMode || !sx || !e.changedTouches || e.changedTouches.length !== 1) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          sx = 0; sy = 0;
+          if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            navigateQuranPage(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+      }
+    })();
+
+    async function openQuranJumpModal(mode) {
+      if (document.getElementById('page-jump-modal')) return;
+      if (!quranData) { try { await ensureQuranData(); } catch (e) {} }
+      const curPage = mode === 'live' ? (liveSessionState.page || 1) : (currentQuranPage || 1);
+      const surahRows = (quranData && quranData.surahs) ? quranData.surahs.map(s => {
+        const sp = mushafSurahGlobalStarts ? getPageForGlobalAyah(mushafSurahGlobalStarts[s.number - 1]) : 1;
+        const amName = getAmharicSurahName(s.number, s.name);
+        return `<div class="jump-grid-item" onclick="confirmPageJump(${sp}, '${mode}')"><span>${s.number}. ${escHtml(amName)}</span><span style="font-family:var(--font-arabic); font-size:1.05rem;">${escHtml(s.nameArabic)} · ገጽ ${sp}</span></div>`;
+      }).join('') : '<p style="color:#888; font-size:0.8rem;">Type s1–s114 in the Page tab.</p>';
+      let juzHtml = '';
+      for (let j = 1; j <= 30; j++) {
+        const jp = getJuzStartPageSafe(j);
+        juzHtml += `<button type="button" class="jump-juz-btn" onclick="confirmPageJump(${jp}, '${mode}')">ጁዝ ${j}<br><small style="font-weight:700; opacity:0.7;">ገጽ ${jp}</small></button>`;
+      }
+
+      const m = document.createElement('div');
+      m.className = 'modal-back';
+      m.id = 'page-jump-modal';
+      m.innerHTML = `<div class="modal-card" style="max-width:390px;">
+        <h3 style="margin:0 0 10px 0;">📖 ወደ ገጽ / ሱራ / ጁዝ ይሂዱ</h3>
+        <div class="jump-tabs">
+          <button type="button" class="jump-tab-btn active" onclick="switchJumpTab('page', this)">ገጽ (1–604)</button>
+          <button type="button" class="jump-tab-btn" onclick="switchJumpTab('surah', this)">ሱራ (114)</button>
+          <button type="button" class="jump-tab-btn" onclick="switchJumpTab('juz', this)">ጁዝ (30)</button>
+        </div>
+        <div id="jump-panel-page">
+          <p style="color:#666; font-size:0.82rem; margin:0 0 8px 0;">ገጽ (1–604)፣ ሱራ (s18) ወይም ጁዝ (j15) ይጻፉ</p>
+          <input type="text" id="page-jump-input" value="${curPage}" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmPageJump(null, '${mode}');}" style="width:100%; padding:10px; border-radius:10px; border:1px solid #ccc; text-align:center; font-size:1rem; margin-bottom:10px;">
+          <button type="button" class="btn" style="width:100%; margin-bottom:8px;" onclick="confirmPageJump(null, '${mode}')">ሂድ</button>
+        </div>
+        <div id="jump-panel-surah" style="display:none;">
+          <div class="jump-grid-list">${surahRows}</div>
+        </div>
+        <div id="jump-panel-juz" style="display:none;">
+          <div class="jump-juz-grid">${juzHtml}</div>
+        </div>
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="document.getElementById('page-jump-modal').remove()">ይቅር</button>
+      </div>`;
+      m._dismissModal = () => m.remove();
+      document.body.appendChild(m);
+      setTimeout(() => { const el = document.getElementById('page-jump-input'); if (el) { el.focus(); el.select(); } }, 50);
+    }
+
+    function switchJumpTab(tab, btn) {
+      document.querySelectorAll('.jump-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      ['page', 'surah', 'juz'].forEach(t => {
+        const el = document.getElementById('jump-panel-' + t);
+        if (el) el.style.display = (t === tab) ? 'block' : 'none';
+      });
     }
 
     function adjustQuranFontSize(delta) {
       quranFontStep = Math.max(-2, Math.min(4, quranFontStep + delta));
       localStorage.setItem('quranFontStep', String(quranFontStep));
-      const el = document.getElementById('quran-reader-content');
-      if (el) el.style.fontSize = (1.45 + quranFontStep * 0.16) + 'rem';
+      const newSize = (1.45 + quranFontStep * 0.16) + 'rem';
+      document.querySelectorAll('.mushaf-page-body').forEach(el => { el.style.fontSize = newSize; });
+      const rc = document.getElementById('quran-reader-content');
+      if (rc) rc.style.fontSize = newSize;
     }
 
 const MASCOT_IMAGES = { boy: {}, girl: {} };
@@ -4514,10 +5256,30 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       }
 
       let previousLessonCleared = true, nodeIdx = 0;
-      const totalLevels = appData.levels.length;
+      const stats = computeProgressStats();
+      const progressPct = stats.totalLessons > 0 ? (stats.clearedCount / stats.totalLessons) * 100 : 0;
+      const stage = mascotStageFor(progressPct);
       const mascotSet = userProgress.gender === 'girl' ? 'girl' : 'boy';
+      const lessonsMascotImg = document.getElementById('lessons-mascot-img');
+      if (lessonsMascotImg) {
+        const mascotKey = mascotSet + stage;
+        if (lessonsMascotImg.dataset.stage !== mascotKey) {
+          const pngSrc = `mascot/${mascotSet}/${stage}.png`;
+          const doublePngSrc = `mascot/${mascotSet}/${stage}.png.png`;
+          const jpgSrc = `mascot/${mascotSet}/${stage}.jpg`;
+          lessonsMascotImg.onerror = () => {
+            lessonsMascotImg.onerror = () => {
+              lessonsMascotImg.onerror = null;
+              lessonsMascotImg.src = jpgSrc;
+            };
+            lessonsMascotImg.src = doublePngSrc;
+          };
+          lessonsMascotImg.src = pngSrc;
+          lessonsMascotImg.dataset.stage = mascotKey;
+        }
+      }
 
-      appData.levels.forEach((level, levelIdx) => {
+      appData.levels.forEach((level) => {
         const realLessons = (level.lessons || []).filter(l => l.type !== 'placement');
         const levelClearedCount = realLessons.filter(l => isLessonCleared(l)).length;
         const levelHeader = document.createElement('div');
@@ -4528,14 +5290,11 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
 
         const path = document.createElement('div');
         path.className = 'lesson-path';
-        const firstNodeSideIsLeft = (nodeIdx % 2 === 0);
-        let levelReached = false;
 
         level.lessons.forEach((lesson) => {
           if (lesson.type === 'placement') return;
           const cleared = isLessonCleared(lesson);
           const isUnlocked = previousLessonCleared;
-          if (cleared || isUnlocked) levelReached = true;
           const attempted = lesson.isCheckpoint && typeof userProgress.checkpointScores[lesson.id] === 'number';
 
           const stateClass = cleared ? 'completed' : (!isUnlocked ? 'locked' : 'current');
@@ -4573,21 +5332,6 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
           previousLessonCleared = cleared;
           nodeIdx++;
         });
-
-        if (realLessons.length > 0) {
-          const levelRatio = totalLevels > 1 ? (levelIdx / (totalLevels - 1)) : 1;
-          const growthStage = Math.max(10, Math.min(100, Math.round(((levelIdx + 1) / Math.max(1, totalLevels)) * 10) * 10));
-          const avatarPx = Math.round(66 + levelRatio * 28);
-          const companion = document.createElement('div');
-          companion.className = `path-mascot-companion ${firstNodeSideIsLeft ? 'side-right' : 'side-left'} ${realLessons.length === 1 ? 'centered' : ''} ${levelReached ? '' : 'locked'}`;
-          companion.innerHTML = `
-            <div class="path-mascot-frame" style="width:${avatarPx}px; height:${avatarPx}px;">
-              <img src="${MASCOT_IMAGES[mascotSet][growthStage]}" alt="Level ${levelIdx + 1} mascot">
-            </div>
-            <span class="path-mascot-badge">ደረጃ ${levelIdx + 1}</span>
-          `;
-          path.appendChild(companion);
-        }
 
         if (level.lessons.length === 0 && level.videoUrl) {
           const note = document.createElement('p');
@@ -4839,7 +5583,7 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
 
     function celebrate() {
       if (typeof confetti !== 'function') return;
-      confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ['#2E7D4F', '#C89B3C', '#FF6F5E', '#FFFDF7'] });
+      confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 }, colors: ['#114A4D', '#1B6B6E', '#B88635', '#FFFDF7'] });
     }
 
     function bumpXpBadge() {
@@ -4854,7 +5598,10 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       const q = currentLesson.questions[currentQuestionIdx];
       const quizCard = document.querySelector('#quiz-view .quiz-card');
       if (quizCard) { quizCard.style.animation = 'none'; void quizCard.offsetWidth; quizCard.style.animation = ''; }
-      document.getElementById('quiz-progress-num').innerText = `ጥያቄ ${currentQuestionIdx + 1}/${currentLesson.questions.length}`;
+      const totalQ = currentLesson.questions.length || 1;
+      document.getElementById('quiz-progress-num').innerText = `ጥያቄ ${currentQuestionIdx + 1}/${totalQ}`;
+      const quizBar = document.getElementById('quiz-progress-bar');
+      if (quizBar) quizBar.style.width = `${Math.round(((currentQuestionIdx + 1) / totalQ) * 100)}%`;
       const nextBtnEl = document.getElementById('next-btn');
       nextBtnEl.style.display = 'none';
       nextBtnEl.disabled = false;
@@ -4868,8 +5615,17 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
       if (q.img) { imgEl.src = q.img; imgEl.style.display = 'block'; } else { imgEl.style.display = 'none'; }
 
       const audioBtn = document.getElementById('quiz-audio-btn');
-      if (q.audio) { audioBtn.style.display = 'inline-flex'; activeAudio = new Audio(q.audio); }
-      else { audioBtn.style.display = 'none'; activeAudio = null; }
+      audioBtn.classList.remove('playing');
+      if (q.audio) {
+        audioBtn.style.display = 'inline-flex';
+        activeAudio = new Audio(q.audio);
+        activeAudio.onended = () => audioBtn.classList.remove('playing');
+        activeAudio.onpause = () => audioBtn.classList.remove('playing');
+        activeAudio.onerror = () => audioBtn.classList.remove('playing');
+      } else {
+        audioBtn.style.display = 'none';
+        activeAudio = null;
+      }
 
       const optionsContainer = document.getElementById('options-container');
       optionsContainer.innerHTML = '';
@@ -4883,7 +5639,14 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
     }
 
     function playQuestionAudio() {
-      if (activeAudio) activeAudio.play().catch(err => console.warn('Audio playback blocked:', err));
+      const audioBtn = document.getElementById('quiz-audio-btn');
+      if (!activeAudio) return;
+      try { activeAudio.currentTime = 0; } catch (e) {}
+      if (audioBtn) audioBtn.classList.add('playing');
+      activeAudio.play().catch(err => {
+        if (audioBtn) audioBtn.classList.remove('playing');
+        console.warn('Audio playback blocked:', err);
+      });
     }
 
     // --- FEEDBACK SOUNDS (generated with Web Audio API, no files needed) ---
