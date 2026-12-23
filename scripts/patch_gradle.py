@@ -12,6 +12,7 @@ Usage: python3 scripts/patch_gradle.py [versionCode] [versionName]
 import re
 import sys
 import os
+import shutil
 
 GRADLE_PATH = os.path.join("android", "app", "build.gradle")
 VARIABLES_PATH = os.path.join("android", "variables.gradle")
@@ -73,19 +74,23 @@ if os.path.exists(MANIFEST_PATH):
             1,
         )
 
-    if "android.intent.action.SET_ALARM" not in mcontent:
+    if "android.intent.action.SET_ALARM" not in mcontent or "android.intent.action.SHOW_ALARMS" not in mcontent:
         queries_block = (
             "    <queries>\n"
             "        <intent>\n"
             '            <action android:name="android.intent.action.SET_ALARM" />\n'
             "        </intent>\n"
+            "        <intent>\n"
+            '            <action android:name="android.intent.action.SHOW_ALARMS" />\n'
+            "        </intent>\n"
             "    </queries>\n"
         )
+        mcontent = re.sub(r"\s*<queries>.*?</queries>\s*", "\n", mcontent, flags=re.DOTALL)
         mcontent = mcontent.replace("</manifest>", queries_block + "</manifest>", 1)
 
     with open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         f.write(mcontent)
-    print("AndroidManifest.xml patched with SET_ALARM permission & query.")
+    print("AndroidManifest.xml patched with SET_ALARM & SHOW_ALARMS permission/queries.")
 
 # --- Inject AlarmPlugin.java + register it in MainActivity.java ---
 JAVA_DIR = os.path.join("android", "app", "src", "main", "java", "academy", "quran", "sira")
@@ -134,6 +139,17 @@ public class AlarmPlugin extends Plugin {
             call.reject("No alarm clock app found on this device", e);
         }
     }
+
+    @PluginMethod
+    public void showAlarms(PluginCall call) {
+        Intent intent = new Intent(AlarmClock.ACTION_SHOW_ALARMS);
+        try {
+            getActivity().startActivity(intent);
+            call.resolve();
+        } catch (ActivityNotFoundException e) {
+            call.reject("No alarm clock app found on this device", e);
+        }
+    }
 }
 """
 
@@ -158,4 +174,39 @@ public class MainActivity extends BridgeActivity {
 with open(os.path.join(JAVA_DIR, "MainActivity.java"), "w", encoding="utf-8") as f:
     f.write(MAIN_ACTIVITY_JAVA)
 print("MainActivity.java patched with AlarmPlugin registration.")
+
+# --- Copy custom app icons & adaptive icon XMLs into android/app/src/main/res ---
+CUSTOM_RES_DIR = "android-res"
+ANDROID_RES_DIR = os.path.join("android", "app", "src", "main", "res")
+if os.path.isdir(CUSTOM_RES_DIR) and os.path.isdir(ANDROID_RES_DIR):
+    for root, _, files in os.walk(CUSTOM_RES_DIR):
+        rel = os.path.relpath(root, CUSTOM_RES_DIR)
+        dest_dir = os.path.join(ANDROID_RES_DIR, rel)
+        os.makedirs(dest_dir, exist_ok=True)
+        for fname in files:
+            shutil.copy2(os.path.join(root, fname), os.path.join(dest_dir, fname))
+
+    values_dir = os.path.join(ANDROID_RES_DIR, "values")
+    os.makedirs(values_dir, exist_ok=True)
+    with open(os.path.join(values_dir, "ic_launcher_background.xml"), "w", encoding="utf-8") as f:
+        f.write(
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            "<resources>\n"
+            '    <color name="ic_launcher_background">#15464A</color>\n'
+            "</resources>\n"
+        )
+
+    anydpi_dir = os.path.join(ANDROID_RES_DIR, "mipmap-anydpi-v26")
+    os.makedirs(anydpi_dir, exist_ok=True)
+    adaptive_xml = (
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '    <background android:drawable="@color/ic_launcher_background"/>\n'
+        '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+        "</adaptive-icon>\n"
+    )
+    for icon_name in ("ic_launcher.xml", "ic_launcher_round.xml"):
+        with open(os.path.join(anydpi_dir, icon_name), "w", encoding="utf-8") as f:
+            f.write(adaptive_xml)
+    print("Custom Sira launcher icons and adaptive icon XMLs applied.")
 

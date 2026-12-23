@@ -266,7 +266,7 @@
     .lessons-sticky-title { pointer-events: auto; font-weight: bold; color: #666; background: var(--bg); padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
     .lessons-path-stage { position: relative; }
     .lessons-sticky-layer { position: sticky; bottom: 88px; z-index: 6; pointer-events: none; height: 0; overflow: visible; display: flex; justify-content: flex-end; align-items: flex-end; }
-    .lessons-sticky-mascot { pointer-events: none; margin-right: 2px; }
+    .lessons-sticky-mascot { pointer-events: none; margin-right: -12px; }
     .path-mascot-frame { width: 110px; height: 122px; background: transparent; border: none; box-shadow: none; padding: 0; }
     .path-mascot-frame img { width: 100%; height: 100%; object-fit: contain; display: block; background: transparent; border: none; box-shadow: none; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15)); }
     .path-label { font-family: 'Amiri', 'Noto Naskh Arabic', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.35; margin-top: 2px; background: var(--bg); padding: 2px 10px; border-radius: 10px; direction: rtl; unicode-bidi: isolate; }
@@ -2170,6 +2170,7 @@
             </div>
           </div>
           <small id="reminder-note" style="color:#888; display:block; margin-top:8px; font-size:0.75rem;"></small>
+          <button type="button" id="manage-clock-alarms-btn" onclick="openClockAlarms()" style="margin-top:6px; background:none; border:none; padding:0; color:var(--primary); font-size:0.78rem; font-weight:700; text-decoration:underline; cursor:pointer; font-family:inherit;">⏰ Manage in Clock App</button>
         </div>
 
         <!-- Achievements Grid -->
@@ -6067,12 +6068,27 @@ const MASCOT_IMAGES = { boy: {}, girl: {} };
         }
       } else if (isNativeApp()) {
         await cancelNativeReminder();
+        await openClockAlarms();
       }
       r.on = on; setReminder(r); initReminderUi();
     }
     async function saveReminderTime(v) {
       const r = getReminder(); r.time = v || '18:00'; setReminder(r);
       if (r.on && isNativeApp()) await scheduleNativeReminder(r.time);
+    }
+    async function openClockAlarms() {
+      const AlarmPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Alarm;
+      if (isNativeApp() && AlarmPlugin && typeof AlarmPlugin.showAlarms === 'function') {
+        try {
+          showInfoToast('⏰', 'Turn off the Sira alarm in your phone\'s Clock app', '');
+          await AlarmPlugin.showAlarms();
+        } catch (e) {
+          console.error('Failed to open phone alarms list:', e);
+          appAlert('Turn off the Sira alarm in your phone\'s Clock app.');
+        }
+      } else {
+        appAlert('Turn off the Sira alarm in your phone\'s Clock app.');
+      }
     }
     async function setPhoneAlarm() {
       const timeVal = (document.getElementById('reminder-time') && document.getElementById('reminder-time').value) || getReminder().time || '18:00';
